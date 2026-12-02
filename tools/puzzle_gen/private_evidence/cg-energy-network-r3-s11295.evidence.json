@@ -1,0 +1,297 @@
+{
+  "puzzleId": "cg-energy-network-r3-s11295",
+  "puzzleDigest": "aebfe36ca38a0f9e820fa07de7b809a4a8d2a01d8d2ba746c73880fe43f00935",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 899,
+  "solveMs": 1734.74,
+  "difficulty": {
+    "tier": "Architect",
+    "proxyScore": 6.03,
+    "minApUsed": 4,
+    "apTightness": 0.571,
+    "eventCount": 1,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 94,
+    "maxJaccardDistance": 0.6,
+    "distinctArchetypes": [
+      "Eco Guardian",
+      "Hydro Engineer",
+      "Resilience Specialist",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4998,
+    "crown3": 5996,
+    "lowestWinningScore": 5332,
+    "bestKnownScore": 6046,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "831c0ee2caa4cb6a73c062df",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a WindTurbine early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place WindTurbine at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 6,
+        "structureType": 1,
+        "rotation": 2
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 25,
+        "currentValue": 760,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 3,
+        "targetValue": 2,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6046,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1071,
+        "biodiversity": 95,
+        "vegetation": 130,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 3,
+      "synergies": [],
+      "archetype": "Resilience Specialist",
+      "finalStateHash": "414fea40ef4949faaae459cb5fcbd21811ef13aaf870dbdef8b439a8d8171ed0",
+      "finalResultHash": "14900a4d4b0d5e2a950084c0a6117c0148458a5dd5967af4a70eab17da1057c7"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6020,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1071,
+        "biodiversity": 69,
+        "vegetation": 130,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 3,
+      "synergies": [],
+      "archetype": "Resilience Specialist",
+      "finalStateHash": "7a5c7e6fb346d77aca600c77316a5a1283968e675e6c1bcde4303fb045bcccd5",
+      "finalResultHash": "d501a94c9b5cf087105cc8a1c914be8ca51a8cdca73fd7e218d353a9d799541f"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5970,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1071,
+        "biodiversity": 52,
+        "vegetation": 97,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 3,
+      "synergies": [],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "7f916a9a8aef7d788d46340095ad7ed8315204503025ab7b3a85794dc548e708",
+      "finalResultHash": "eea17700d258da4525ddc423fe90a17792b35bd4409ca30cb8cbc9a058f1ec70"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 19,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5970,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1071,
+        "biodiversity": 52,
+        "vegetation": 97,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 3,
+      "synergies": [],
+      "archetype": "Resilience Specialist",
+      "finalStateHash": "1ba4fd3b96f5ca9c1e0810165ae5b9383271a4de9ca21720dc447b88e2af4769",
+      "finalResultHash": "08840b6c6027d24020da1d5af9fb0e966dc87ed2f3a4a6017069fb6a58f8f150"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 24,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5970,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1071,
+        "biodiversity": 52,
+        "vegetation": 97,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 3,
+      "synergies": [],
+      "archetype": "Resilience Specialist",
+      "finalStateHash": "461960d6944f41b041f7d6a3a8e144c16f87b2300bebb17ee1ddd69b0754fd27",
+      "finalResultHash": "67fbbad08b4d3c033513ec47c421abdb5c1edc16146a98d804a392845bdbbe50"
+    }
+  ],
+  "paretoCount": 3
+}

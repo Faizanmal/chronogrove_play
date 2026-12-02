@@ -114,7 +114,9 @@ export function serializePuzzleDefinition(puzzle: PuzzleDefinition): string {
   const eventsStr = sortedEvents
     .map((ev) => {
       assertValidIdentifier(ev.id, 'event.id');
-      return `${ev.id},${ev.tick},${ev.eventType},${ev.tileIndex},${ev.paramA},${ev.paramB}`;
+      const effDur = ev.duration !== undefined && ev.duration > 0 ? ev.duration : 2;
+      const durSuffix = effDur !== 2 ? `,${effDur}` : '';
+      return `${ev.id},${ev.tick},${ev.eventType},${ev.tileIndex},${ev.paramA},${ev.paramB}${durSuffix}`;
     })
     .join(';');
 
@@ -234,4 +236,39 @@ export function serializeFinalResult(params: {
     scoreStr,
     params.finalStateHash,
   ].join('|');
+}
+
+export function serializeCausalEvents(
+  events: readonly {
+    readonly tick: number;
+    readonly phase: string;
+    readonly eventId: number;
+    readonly eventType: string;
+    readonly sourceTileIndex: number;
+    readonly targetTileIndex: number;
+    readonly sourceStructureId: number;
+    readonly beforeValue: number;
+    readonly afterValue: number;
+    readonly reasonCode: string;
+  }[]
+): string {
+  return (
+    'CG_CAUSAL_V1|' +
+    events
+      .map((e) =>
+        [
+          e.tick,
+          e.phase,
+          e.eventId,
+          e.eventType,
+          e.sourceTileIndex,
+          e.targetTileIndex,
+          e.sourceStructureId,
+          e.beforeValue,
+          e.afterValue,
+          e.reasonCode,
+        ].join(',')
+      )
+      .join(';')
+  );
 }

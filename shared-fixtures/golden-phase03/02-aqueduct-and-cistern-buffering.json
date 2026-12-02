@@ -350,6 +350,7 @@
         "unallocatedSurplus": 0
       }
     ],
-    "causalEventCount": 7
+    "causalEventCount": 7,
+    "causalEventsHash": "93d8b9da148b205205feaf885f2af7a4a15194698053183616aa31c0d94774ec"
   }
 }

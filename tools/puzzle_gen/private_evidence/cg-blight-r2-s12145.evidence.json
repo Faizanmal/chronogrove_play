@@ -1,0 +1,251 @@
+{
+  "puzzleId": "cg-blight-r2-s12145",
+  "puzzleDigest": "77d07f5d57dca2501b8f2d3c323f40a65e60265ef2758b9620476aff02a3942b",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 2129,
+  "solveMs": 1716.157,
+  "difficulty": {
+    "tier": "Architect",
+    "proxyScore": 5.0,
+    "minApUsed": 6,
+    "apTightness": 1.0,
+    "eventCount": 1,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 3,
+    "maxJaccardDistance": 0.4,
+    "distinctArchetypes": [
+      "Eco Guardian",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4446,
+    "crown3": 4893,
+    "lowestWinningScore": 4943,
+    "bestKnownScore": 4943,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "33f862b2bd00185c3a28dfe2",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SeedShrine early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SeedShrine at (1, -2).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 1,
+        "structureType": 7,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 9,
+        "structureType": 4,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 3,
+        "structureType": 1,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 4,
+        "structureType": 1,
+        "rotation": 1
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 14,
+        "currentValue": 657,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 4,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 13,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Solar Architect",
+      "finalStateHash": "ae8dbca434bc239adc67e71eb431f766eba0f70af5e88c6a8d537d36eb5e3e31",
+      "finalResultHash": "0e58308795ac67e8ffa6498e685f946a8da475d1f82dd0c3e385355a9aa81ca1"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 13,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Eco Guardian",
+      "finalStateHash": "ecf00fe329d7a132f82c675ccc1822618367e0eb20a416287f8ec7a75b23de8a",
+      "finalResultHash": "dd58296791263d170ad90c1105105ccd6a0f874f299e7e57b5e4be5a4c5955e2"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 13,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Eco Guardian",
+      "finalStateHash": "ca7b59599b854ab9cb2b074d742c60f5b7859675087738ab634d0ca13f16f2d9",
+      "finalResultHash": "b88153c083104c44a7ef2004c0ba846b34f3a2e0c7c6f295fd187643cdbf56e0"
+    }
+  ],
+  "paretoCount": 3
+}

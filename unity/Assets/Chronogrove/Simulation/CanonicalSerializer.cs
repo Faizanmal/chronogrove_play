@@ -136,12 +136,14 @@ namespace Chronogrove.Simulation
                 if (i > 0) sb.Append(';');
                 var ev = eventsList[i];
                 AssertValidIdentifier(ev.id, "event.id");
+                int effDur = ev.duration > 0 ? ev.duration : 2;
                 sb.Append(ev.id).Append(',')
                   .Append(Fmt(ev.tick)).Append(',')
                   .Append(Fmt(ev.eventType)).Append(',')
                   .Append(Fmt(ev.tileIndex)).Append(',')
                   .Append(Fmt(ev.paramA)).Append(',')
                   .Append(Fmt(ev.paramB));
+                if (effDur != 2) sb.Append(',').Append(Fmt(effDur));
             }
             sb.Append('|');
 
@@ -249,6 +251,31 @@ namespace Chronogrove.Simulation
               .Append(Fmt(score.infrastructure)).Append(',')
               .Append(Fmt(score.synergy)).Append('|')
               .Append(finalStateHash);
+            return sb.ToString();
+        }
+
+        public static string SerializeCausalEvents(IReadOnlyList<CausalEvent> events)
+        {
+            var sb = new StringBuilder(512);
+            sb.Append("CG_CAUSAL_V1|");
+            if (events != null)
+            {
+                for (int i = 0; i < events.Count; i++)
+                {
+                    if (i > 0) sb.Append(';');
+                    CausalEvent e = events[i];
+                    sb.Append(Fmt(e.Tick)).Append(',')
+                      .Append(e.Phase.ToString()).Append(',')
+                      .Append(Fmt(e.EventId)).Append(',')
+                      .Append(e.EventType).Append(',')
+                      .Append(Fmt(e.SourceTileIndex)).Append(',')
+                      .Append(Fmt(e.TargetTileIndex)).Append(',')
+                      .Append(Fmt(e.SourceStructureId)).Append(',')
+                      .Append(Fmt(e.BeforeValue)).Append(',')
+                      .Append(Fmt(e.AfterValue)).Append(',')
+                      .Append(e.ReasonCode);
+                }
+            }
             return sb.ToString();
         }
     }

@@ -1,0 +1,298 @@
+{
+  "puzzleId": "cg-wildfire-r2-s13097",
+  "puzzleDigest": "7f035cc481fea98781b04b71422ab0ad1b853e159a19e8ec4eaca0b02b45ab65",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1221,
+  "solveMs": 1588.815,
+  "difficulty": {
+    "tier": "Master",
+    "proxyScore": 6.25,
+    "minApUsed": 3,
+    "apTightness": 0.5,
+    "eventCount": 2,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 131,
+    "maxJaccardDistance": 1.0,
+    "distinctArchetypes": [
+      "Hydro Engineer",
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5881,
+    "crown3": 7763,
+    "lowestWinningScore": 6147,
+    "bestKnownScore": 7813,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "f993398d8413144151836f0a",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_STABILITY_BELOW_THRESHOLD).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a Waterwheel early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger COOLING_CANOPY.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place Waterwheel at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 9,
+        "structureType": 3,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 14,
+        "currentValue": 980,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_hab_safe",
+        "objectiveType": 4,
+        "targetTileIndex": 13,
+        "currentValue": 1,
+        "targetValue": 0,
+        "passed": false,
+        "failureReason": "PROTECTED_TILE_BURNED"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 5,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 7813,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 550,
+        "vegetation": 513,
+        "infrastructure": 750,
+        "synergy": 750
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "c3f3b22a8afd9e4473fd25ad23b9a4de35ab351fda3e9f44265875e4f7a439f7",
+      "finalResultHash": "d6b8b93fb3bbc18eda805ae9bbab0de1cdc5bdc79ad14b8bb810252f438b1fd1"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7744,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 521,
+        "vegetation": 473,
+        "infrastructure": 750,
+        "synergy": 750
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "4451450a890de7924bb7f717102efd4de655491d76b0ecafccf1600aa2acf64b",
+      "finalResultHash": "9f192534c91a3e555094b5514598dbf663b87afa4356a9766997405cba06a8e8"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 7563,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 550,
+        "vegetation": 513,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "COOLING_CANOPY",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "81b3166d01668f65af675a489e064a0cc19c6253e3b15ac04ea77bd785e99e62",
+      "finalResultHash": "95f44ca5c98a3e6ecc32a162ac9807adff9f5e378b4eca8be3524ea564b3a8c5"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7494,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 521,
+        "vegetation": 473,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "COOLING_CANOPY",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "0544ca99b1a5bb42b976f2dba70567d854ec2b64220077009eff2e9bccce7ac0",
+      "finalResultHash": "62df1536a999eeece6f7e580472f8110c7d45f228d74d4d9d1f70d5d533a329f"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7411,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 833,
+        "biodiversity": 565,
+        "vegetation": 513,
+        "infrastructure": 750,
+        "synergy": 750
+      },
+      "remainingAP": 2,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "15c097c4bb1a368a7793ddfefec81dde5d04a171bfdf2af5366656c2c57bd65f",
+      "finalResultHash": "0dd41690c62184b202dcbf60b93c96e46d4d950e50f31c45511f68b1f0cf4faa"
+    }
+  ],
+  "paretoCount": 7
+}

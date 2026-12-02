@@ -1,0 +1,171 @@
+{
+  "puzzleId": "cg-storm-resilience-r4-s11975",
+  "puzzleDigest": "fda471ff8aeefd74b3445d986832568376b5ffc8626633134cc5964953632c18",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 724,
+  "solveMs": 1832.186,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 10.0,
+    "minApUsed": 3,
+    "apTightness": 0.273,
+    "eventCount": 2,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 2,
+    "maxJaccardDistance": 0.667,
+    "distinctArchetypes": [
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5311,
+    "crown3": 6622,
+    "lowestWinningScore": 6672,
+    "bestKnownScore": 6672,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "c354c57cec3120b60268f20e",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a WindTurbine early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place WindTurbine at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 30,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 31,
+        "structureType": 1,
+        "rotation": 2
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 39,
+        "currentValue": 640,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 5,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 30,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 14,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 6672,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1818,
+        "biodiversity": 36,
+        "vegetation": 68,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 8,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "7ebe4e8b917dfa368ac7d818d4aaef688e0b8ee1701733f9c543d4f8cd3903e5",
+      "finalResultHash": "1425aee7fb17afb7434dbaa8d9b03471144143f02fc01fd810bb5719e43de7a3"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 30,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 20,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6672,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1818,
+        "biodiversity": 36,
+        "vegetation": 68,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 8,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "f2a63589647dff54957800890d3ba097627b4a8b4b48d0618cf7a091cbafa531",
+      "finalResultHash": "ecbf0a45a86b03eb6f5f538e1df53fe4d3dc49d1ebf7de6ed4618a5cf4f8ba64"
+    }
+  ],
+  "paretoCount": 2
+}

@@ -271,6 +271,7 @@ namespace Chronogrove.Tests.EditMode
             public ScoreBreakdown scoreBreakdown;
             public string[] synergies;
             public int causalEventCount;
+            public string causalEventsHash;
         }
 
         [Serializable]
@@ -313,6 +314,10 @@ namespace Chronogrove.Tests.EditMode
                 Assert.AreEqual(fixture.expected.totalScore, res.TotalScore, $"TotalScore mismatch in {fixture.name}");
                 CollectionAssert.AreEqual(fixture.expected.synergies, res.FinalState.Synergies, $"Synergies mismatch in {fixture.name}");
                 Assert.AreEqual(fixture.expected.causalEventCount, res.CausalEvents.Length, $"CausalEvents mismatch in {fixture.name}");
+                Assert.AreEqual(
+                    fixture.expected.causalEventsHash,
+                    StateHasher.Sha256Utf8Hex(CanonicalSerializer.SerializeCausalEvents(res.CausalEvents)),
+                    $"CausalEventsHash content mismatch in {fixture.name}");
             }
         }
     }

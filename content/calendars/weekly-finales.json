@@ -1,0 +1,37 @@
+{
+  "count": 4,
+  "finales": [
+    {
+      "day": 7,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-flood-r3-s10632",
+      "puzzleDigest": "1efe635ea6655b952d8eb15969b29043cdc7fba2cda95148b74b0321eb7bfa6b",
+      "crisisFamily": "flood",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 14,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-flood-r4-s10836",
+      "puzzleDigest": "afd9de1df10424e75ac34eef0d413057f7ed387e141cd6d326ae878f035f3ec8",
+      "crisisFamily": "flood",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 21,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-storm-resilience-r4-s10955",
+      "puzzleDigest": "1fecd566be9913edc6f8b5b977c7cdbf48cb2f9f319c007fc3cf554af854acaa",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 28,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-combined-restoration-r3-s11210",
+      "puzzleDigest": "d16764371f4adcbd331c25ab6930e8c106c6ff8695120ad1a7d72b638cb6a50a",
+      "crisisFamily": "combined_restoration",
+      "difficultyTier": "Legendary"
+    }
+  ]
+}

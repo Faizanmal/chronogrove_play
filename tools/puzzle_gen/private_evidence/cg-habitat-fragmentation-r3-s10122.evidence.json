@@ -1,0 +1,279 @@
+{
+  "puzzleId": "cg-habitat-fragmentation-r3-s10122",
+  "puzzleDigest": "f3b0d49cbe24cf10365b46407f06584583a81f2e27c4e54207cd9324c26a0ba7",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 547,
+  "solveMs": 1686.35,
+  "difficulty": {
+    "tier": "Architect",
+    "proxyScore": 5.97,
+    "minApUsed": 4,
+    "apTightness": 0.667,
+    "eventCount": 0,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 3,
+    "maxJaccardDistance": 0.667,
+    "distinctArchetypes": [
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4983,
+    "crown3": 5966,
+    "lowestWinningScore": 5708,
+    "bestKnownScore": 6016,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "2533008c68fabfd3d6ff755d",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_STABILITY_BELOW_THRESHOLD).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (1, 0).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger SKYLINE_CONDUIT.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (1, -1).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 12,
+        "structureType": 4,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 19,
+        "currentValue": 1000,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_islets",
+        "objectiveType": 6,
+        "targetTileIndex": -1,
+        "currentValue": 2,
+        "targetValue": 1,
+        "passed": false,
+        "failureReason": "ISLETS_DISCONNECTED"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 3,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6016,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 833,
+        "biodiversity": 83,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 2,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Solar Architect",
+      "finalStateHash": "50661847d7a2d88f8240a83226a1ddb344ebf56fe19cf31d4abe0e23e9dec4af",
+      "finalResultHash": "4ef05405e75b77aa542dc65a28e8310fc270987054a6475b4fc459d4e55baa06"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 5996,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 833,
+        "biodiversity": 63,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 2,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Solar Architect",
+      "finalStateHash": "9e9fe11e22a3805d8536ceb83a6fcbeb5c4c8e60fc4006c0a36ac7b94f2c36fd",
+      "finalResultHash": "9d62ea31485378296fca2dbd243b399c311ec4505f6e121b15db01b720e729e7"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5958,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 833,
+        "biodiversity": 50,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 2,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Solar Architect",
+      "finalStateHash": "ce83c387c3c2f83e4eb4e0d187cbd74c92f999cb2c79939f04a24710422cb839",
+      "finalResultHash": "e88b8e784c907ec3da41c792c2962519027335f76a402b2cfa1c0d21240504f8"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 5,
+          "structureType": 11,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5708,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 833,
+        "biodiversity": 50,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 2,
+      "synergies": [],
+      "archetype": "Solar Architect",
+      "finalStateHash": "efbe29e91ae0eb7cb71b886a38bd1a24b4bac11881624984d83fc6ab7268fe7a",
+      "finalResultHash": "3e0ec0123eb2dbdc442490f0f88d7f5bf85735e1863d9768c243e89d12f1bbe0"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 5,
+          "structureType": 11,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 5708,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 833,
+        "biodiversity": 50,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 2,
+      "synergies": [],
+      "archetype": "Solar Architect",
+      "finalStateHash": "d6462abffff395d1b52ea545d97824fc445fef69880bc21dd5ef7ef8f16ed1b4",
+      "finalResultHash": "19398565ae5fec9d6583940d107820336c49ebd8c999d9b5c8130e714e29f41e"
+    }
+  ],
+  "paretoCount": 1
+}

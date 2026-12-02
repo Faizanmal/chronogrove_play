@@ -1,0 +1,260 @@
+{
+  "puzzleId": "cg-monolith-activation-r2-s52107",
+  "puzzleDigest": "c9cb5738c90f2d3e51954ede8b4733510ba065853724b8bac188dd4c2755b8dc",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1227,
+  "solveMs": 1030.729,
+  "difficulty": {
+    "tier": "Explorer",
+    "proxyScore": 4.21,
+    "minApUsed": 4,
+    "apTightness": 0.444,
+    "eventCount": 1,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 218,
+    "maxJaccardDistance": 0.833,
+    "distinctArchetypes": [
+      "Hydro Engineer",
+      "Minimalist",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5104,
+    "crown3": 6208,
+    "lowestWinningScore": 5425,
+    "bestKnownScore": 6258,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "0e7fc5c2e3c547b67fb14788",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (1, 1).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 15,
+        "structureType": 4,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 14,
+        "currentValue": 1000,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_mono",
+        "objectiveType": 5,
+        "targetTileIndex": 9,
+        "currentValue": 0,
+        "targetValue": 2,
+        "passed": false,
+        "failureReason": "MONOLITH_STREAK_NOT_MET"
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 15,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6258,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 42,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "847330cde26082dbbda1dfa7bad0ac9001fccf0fce683ae013419611212f7916",
+      "finalResultHash": "01be56a24b9bf1412e76b17416bb74f706049a0465e4a5d4b0bccd96dc445e59"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 15,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6258,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 42,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "da0d45885a9c1df2192bcfda906181d4fc9f1f063ab84767c41df566bce8ae62",
+      "finalResultHash": "cc7f5c44572ab4bfe89617183d2617564102c18d644f896d46bc3ca647e14ed0"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 15,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 5,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6258,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 42,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "0654d561e47c135150fda430d92ec448ade59358b9ff309f8e5a59c1cd7b074f",
+      "finalResultHash": "35875037be10218cb1bace6c4dda519f3b77669962453a5a23438af5ae6829b5"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 15,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 5,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6258,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 42,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "e3a302633520c14170a076e716498a4fdc38d15b4233a1b26477b4ec25756a8a",
+      "finalResultHash": "8a36deb2c487bfafcf6ab64e94298289d82cd95d7c4e29f0d6ae273f1fa31c1e"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 15,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 8,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6258,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 42,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "6a25e7ec1115e36b4b0a0500dd02ea63f4229c1b8e1b766a2907cbd5f988f83e",
+      "finalResultHash": "03c0e9eeb4772b3bc9df661ce7dc18d64b8e9471165ed15a1a9610d97458dfc6"
+    }
+  ],
+  "paretoCount": 15
+}

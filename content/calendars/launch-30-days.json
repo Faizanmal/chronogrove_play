@@ -1,0 +1,245 @@
+{
+  "days": 30,
+  "schedule": [
+    {
+      "day": 1,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-freezing-r2-s50107",
+      "puzzleDigest": "d215a6c965c4441de56d08c580728b2aa025805227b13ffcbe7065f42d41fc2f",
+      "crisisFamily": "freezing",
+      "difficultyTier": "Discovery"
+    },
+    {
+      "day": 2,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r2-s10071",
+      "puzzleDigest": "4f374991ee3c4772b4fd5dd865672a2ba2c56682fc84e786afb4387475e789db",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 3,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-blight-r2-s10105",
+      "puzzleDigest": "07b2422d132dc518f0cdafc3be004151bb4a13db8092cf9f4219049c2e8f0d70",
+      "crisisFamily": "blight",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 4,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-flood-r2-s10020",
+      "puzzleDigest": "ea051bdd05e93803ef56b705dde3e5561acf1ed46724628b9a558a70343a7fa1",
+      "crisisFamily": "flood",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 5,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-wildfire-r2-s10037",
+      "puzzleDigest": "df1cf986624bed0293cba456916cb05db9405c2ed3e083dff1f49e57f7f4c7e0",
+      "crisisFamily": "wildfire",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 6,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-volcanic-ash-r2-s10088",
+      "puzzleDigest": "4142137cd497259ae100580d0d498a4c9abb387ab7647c4425b7df4925513694",
+      "crisisFamily": "volcanic_ash",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 7,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-flood-r3-s10632",
+      "puzzleDigest": "1efe635ea6655b952d8eb15969b29043cdc7fba2cda95148b74b0321eb7bfa6b",
+      "crisisFamily": "flood",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 8,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r2-s11091",
+      "puzzleDigest": "ca094ae49a0be81bef66e6b7d8351cd4a5a7b6dd90d57e72c29de9ac4496ef6b",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 9,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-blight-r2-s11125",
+      "puzzleDigest": "e441e8e7d88d967e3fe245a4479e8c5674723e42b825c0e0f2d46055de44f733",
+      "crisisFamily": "blight",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 10,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r2-s12111",
+      "puzzleDigest": "b8cd7884ae1fa8f5c3238a70093321d4187421cbeb1ea77942a2fb3933c33ed6",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 11,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-habitat-fragmentation-r3-s10122",
+      "puzzleDigest": "f3b0d49cbe24cf10365b46407f06584583a81f2e27c4e54207cd9324c26a0ba7",
+      "crisisFamily": "habitat_fragmentation",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 12,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-storm-resilience-r2-s10139",
+      "puzzleDigest": "161847b537cc91390f05c774d19e1bd0692bef21337d00fc298a3d9e56c358d0",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 13,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-inter-island-r3-s10156",
+      "puzzleDigest": "c956053f01354d54c3d5c0f5536f4440d19bbc62559939616d6b3e0e62b627c0",
+      "crisisFamily": "inter_island",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 14,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-flood-r4-s10836",
+      "puzzleDigest": "afd9de1df10424e75ac34eef0d413057f7ed387e141cd6d326ae878f035f3ec8",
+      "crisisFamily": "flood",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 15,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r2-s13131",
+      "puzzleDigest": "9af85d3f9383e194f488f7e1692f9534bd6043b688ec79eebaf3e03fd8beb771",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 16,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-blight-r2-s13165",
+      "puzzleDigest": "1521281217cccb5e22bdb8b86fc67ea7712a3442872df23e3dff8cf9a4fd4f9e",
+      "crisisFamily": "blight",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 17,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r2-s14151",
+      "puzzleDigest": "60dee88e05b1fc637a092b917b57e485d137414897160b4a4c64b3506b92c1a3",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 18,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-inter-island-r3-s10360",
+      "puzzleDigest": "436929d70201445934621b1aebfa84633200506c95ee9866617e0f9977c11bdd",
+      "crisisFamily": "inter_island",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 19,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r3-s10275",
+      "puzzleDigest": "16dabfd95bad74a58825c6c99847f55ee44e53f7508dcf3cde8c2dd2256df415",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 20,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-wildfire-r2-s11057",
+      "puzzleDigest": "b9b5967c8bc1d94e64636354548988234aeffad996da697e121baf1182668984",
+      "crisisFamily": "wildfire",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 21,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-storm-resilience-r4-s10955",
+      "puzzleDigest": "1fecd566be9913edc6f8b5b977c7cdbf48cb2f9f319c007fc3cf554af854acaa",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 22,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-freezing-r3-s51107",
+      "puzzleDigest": "170bb740377e08ed427a4127de032e57d22c81a0a6bdcabe1b723408d42332b0",
+      "crisisFamily": "freezing",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 23,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-monolith-activation-r2-s52107",
+      "puzzleDigest": "c9cb5738c90f2d3e51954ede8b4733510ba065853724b8bac188dd4c2755b8dc",
+      "crisisFamily": "monolith_activation",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 24,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-freezing-r3-s51136",
+      "puzzleDigest": "46a695a132c0af4cd34a580538ac10afec6b1b924115a2e05b3f4056ef10fa58",
+      "crisisFamily": "freezing",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 25,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-storm-resilience-r2-s11159",
+      "puzzleDigest": "e9829b42dcb9338acea4794225845748969ea37e809a693a221f8f0c79861d6f",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 26,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r3-s11295",
+      "puzzleDigest": "aebfe36ca38a0f9e820fa07de7b809a4a8d2a01d8d2ba746c73880fe43f00935",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 27,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-blight-r3-s11329",
+      "puzzleDigest": "aed0fe0ead52576e19ee6dbaa169c77a5b93dd659afcef15569c3378b8a3b3c4",
+      "crisisFamily": "blight",
+      "difficultyTier": "Architect"
+    },
+    {
+      "day": 28,
+      "isWeeklyFinale": true,
+      "puzzleId": "cg-combined-restoration-r3-s11210",
+      "puzzleDigest": "d16764371f4adcbd331c25ab6930e8c106c6ff8695120ad1a7d72b638cb6a50a",
+      "crisisFamily": "combined_restoration",
+      "difficultyTier": "Legendary"
+    },
+    {
+      "day": 29,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-freezing-r3-s51165",
+      "puzzleDigest": "56fe5e46e88f7a9af1fa608fb156d6eb10d7b91d1c2f6e5aa2ff2013074e9547",
+      "crisisFamily": "freezing",
+      "difficultyTier": "Explorer"
+    },
+    {
+      "day": 30,
+      "isWeeklyFinale": false,
+      "puzzleId": "cg-energy-network-r2-s55107",
+      "puzzleDigest": "e2f6ee4380ff5d7edd78121fe42376dacf1a544a9e3a9d1d5732cb2b74e0a9b6",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Explorer"
+    }
+  ]
+}

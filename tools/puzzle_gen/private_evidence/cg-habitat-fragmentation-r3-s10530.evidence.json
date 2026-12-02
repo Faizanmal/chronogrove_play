@@ -1,0 +1,250 @@
+{
+  "puzzleId": "cg-habitat-fragmentation-r3-s10530",
+  "puzzleDigest": "9e97e1d68e7ccd84f3e280ab184120521b3f6a8a12f72d68267db91c2d10fdfc",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 546,
+  "solveMs": 1634.018,
+  "difficulty": {
+    "tier": "Master",
+    "proxyScore": 7.55,
+    "minApUsed": 4,
+    "apTightness": 0.5,
+    "eventCount": 0,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 2,
+    "maxJaccardDistance": 0.667,
+    "distinctArchetypes": [
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5191,
+    "crown3": 6383,
+    "lowestWinningScore": 6375,
+    "bestKnownScore": 6433,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "5376524888269e7118d54bbe",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (1, 0).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger SKYLINE_CONDUIT.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (1, -1).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 12,
+        "structureType": 4,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 19,
+        "currentValue": 880,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_islets",
+        "objectiveType": 6,
+        "targetTileIndex": -1,
+        "currentValue": 2,
+        "targetValue": 1,
+        "passed": false,
+        "failureReason": "ISLETS_DISCONNECTED"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 3,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6433,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 83,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "0bcbe6f5f70d9d8814f21f518d259fef6257dd6dc8dc44fce8e08f4d76ee260c",
+      "finalResultHash": "520d07176894bb489cafd931c5952dd8722bbf577b0659e56c60c1d2a55a81bb"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 6413,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 63,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "e0a444997d3542b6c6c90e7e7d4c75940243510aae1964f225faa6a1dd3d4e9c",
+      "finalResultHash": "e29e9e993c5d6584b9ec7be8b7da2ab30d7d819db947ebaf7e4bf2ca0af1bd12"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 5,
+          "structureType": 11,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6375,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 50,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "3346b95adda96d15082d4853af10540a161b8c184f987b56e4e1a3eaee6ac705",
+      "finalResultHash": "9693b4be72800b06260addc9370ccb78dfaad13d1ae2ebd5984870759debf051"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 5,
+          "structureType": 11,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 6375,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 50,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "6b9f9d043d2cd1bd37e1ac7e072e56d97b0a3f25ff56eb4058978ba50eb5f3f5",
+      "finalResultHash": "88ed8e46193a39f2a0bed80cbeb5532eed7178bf5a9e3417a1ea90bd0571a97f"
+    }
+  ],
+  "paretoCount": 1
+}

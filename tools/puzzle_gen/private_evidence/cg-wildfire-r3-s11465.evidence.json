@@ -1,0 +1,324 @@
+{
+  "puzzleId": "cg-wildfire-r3-s11465",
+  "puzzleDigest": "c9f8baeaaf749b49c9f6d90ff2333f811a4ec640ba60bd4e6c624d8eb1b32196",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 900,
+  "solveMs": 1630.068,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 8.64,
+    "minApUsed": 3,
+    "apTightness": 0.375,
+    "eventCount": 2,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 100,
+    "maxJaccardDistance": 0.75,
+    "distinctArchetypes": [
+      "Hydro Engineer",
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5624,
+    "crown3": 7248,
+    "lowestWinningScore": 6573,
+    "bestKnownScore": 7298,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "4492bf8aab5e4f61ec644799",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a Aqueduct early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger COOLING_CANOPY.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place Aqueduct at (1, -2).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 6,
+        "structureType": 1,
+        "rotation": 2
+      },
+      {
+        "type": "place",
+        "tileIndex": 26,
+        "structureType": 4,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 25,
+        "currentValue": 640,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_hab_safe",
+        "objectiveType": 4,
+        "targetTileIndex": 24,
+        "currentValue": 0,
+        "targetValue": 0,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 7,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7298,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1562,
+        "biodiversity": 158,
+        "vegetation": 228,
+        "infrastructure": 600,
+        "synergy": 750
+      },
+      "remainingAP": 5,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "ce209bd6a8b1222c3cff390fbd5a4a4d5d4f523e92786e95b1195d31032ac781",
+      "finalResultHash": "3708f3b85b35162c1924f201b6147f565696857581193ea297cbdc3a8bf5f80c"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 26,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7294,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 343,
+        "vegetation": 326,
+        "infrastructure": 625,
+        "synergy": 750
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "43e9125599bf4bb614ed9ba8226d5ac9520b7b735513f53c0194c0bc58bc6d3d",
+      "finalResultHash": "ca0b069c4cccbab8f2706767e6fe9fac569b30d93bb91ef5b7f44c1bd877a9fb"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 20,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7144,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 226,
+        "vegetation": 293,
+        "infrastructure": 625,
+        "synergy": 750
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "db651e9bc2ec0d2923e6114f3db57b78d4704a61e24bb24463f819e3cc3481ba",
+      "finalResultHash": "7b45ef01740294b6cced9fbf798c1eaa2bf4121f0173a8b36f5892fbc7e197d5"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 19,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7137,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 219,
+        "vegetation": 293,
+        "infrastructure": 625,
+        "synergy": 750
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "eb180c7471c80f63a69369286e5403674a397217260148a69333165d50e227d1",
+      "finalResultHash": "4f61b8d7fa0f3f1e16ab8ceff4f56afbe3370bd7cd51b530c77aacf3cba05a82"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 29,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7085,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1250,
+        "biodiversity": 232,
+        "vegetation": 228,
+        "infrastructure": 625,
+        "synergy": 750
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE",
+        "LIVING_FIREBREAK"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "b06a18839fcea1db163d5a7a3e3d25c6aa0c2fb6778301998494eda7f1c7432f",
+      "finalResultHash": "72dc791f90cd0804604e50e6127a31e631e310629c6daa8601c6abd54b55d5ab"
+    }
+  ],
+  "paretoCount": 2
+}

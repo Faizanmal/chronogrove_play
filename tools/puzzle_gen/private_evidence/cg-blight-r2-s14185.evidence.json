@@ -1,0 +1,331 @@
+{
+  "puzzleId": "cg-blight-r2-s14185",
+  "puzzleDigest": "c90c1c90c7692a6ce6f07b2e74edf1e18134b866821768c6d2d3931c346f1b57",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1057,
+  "solveMs": 562.733,
+  "difficulty": {
+    "tier": "Architect",
+    "proxyScore": 5.0,
+    "minApUsed": 6,
+    "apTightness": 1.0,
+    "eventCount": 1,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 11,
+    "maxJaccardDistance": 0.857,
+    "distinctArchetypes": [
+      "Hydro Engineer",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4446,
+    "crown3": 4893,
+    "lowestWinningScore": 4868,
+    "bestKnownScore": 4943,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "2c37e88bdd211c8d3c3997d2",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 9,
+        "structureType": 4,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 1,
+        "structureType": 7,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 3,
+        "structureType": 1,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 14,
+        "currentValue": 730,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 4,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "d477170f23fab47911aba9f3f4b4c25d1fbf943f4c11114863308dda7d046c10",
+      "finalResultHash": "9db659c1a9c4ce47fcdfb0824bf5d6c170eed0f48b69160b998ef31654a77c2f"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "01cd46c527c71d7736f21b5178fb977268ffb7c04ff457d01604b75fd565225a",
+      "finalResultHash": "45c9f1cc41774d6f8e52d76e3cbb4e06ff65ad1a98bafd62876ee3aee35a42ab"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Solar Architect",
+      "finalStateHash": "2e2ba3e453ae6f753addc54a84fd075debe6a95dc68be244b415232edfeb1019",
+      "finalResultHash": "bd1849424c8e6abdfcf75ff0fb31382666f915d683b788179b1243753b8121e8"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 13,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "3c599abd5d7bb010d64a6b4c1f5f860ac7b75c2ac8dba1dc420f14a8c9528d2e",
+      "finalResultHash": "4b2e5bcc116ef0d5387fe8181fa9484a12795759640a1756db73e84f6fbbd759"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 13,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4943,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 36,
+        "vegetation": 157,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Solar Architect",
+      "finalStateHash": "fa4a41466b009fea13680855008b8f68e840aa99a704b44a3458925adb81e3cc",
+      "finalResultHash": "1044689cd5a8ebae346138e6e3b1fd032fb7f158567c4729a7dc2dce420f001e"
+    }
+  ],
+  "paretoCount": 6
+}

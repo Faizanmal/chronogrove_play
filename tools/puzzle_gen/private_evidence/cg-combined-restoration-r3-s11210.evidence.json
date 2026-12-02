@@ -1,0 +1,344 @@
+{
+  "puzzleId": "cg-combined-restoration-r3-s11210",
+  "puzzleDigest": "d16764371f4adcbd331c25ab6930e8c106c6ff8695120ad1a7d72b638cb6a50a",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1030,
+  "solveMs": 1421.062,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 8.64,
+    "minApUsed": 6,
+    "apTightness": 0.857,
+    "eventCount": 2,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 62,
+    "maxJaccardDistance": 0.4,
+    "distinctArchetypes": [
+      "Balanced Worldkeeper",
+      "Resilience Specialist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4711,
+    "crown3": 5422,
+    "lowestWinningScore": 5115,
+    "bestKnownScore": 5472,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "c72cddec8fe1d842e4ab845d",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (1, 0).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a WindTurbine early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger SKYLINE_CONDUIT.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place WindTurbine at (1, -1).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 12,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 11,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 19,
+        "currentValue": 1000,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_islets",
+        "objectiveType": 6,
+        "targetTileIndex": -1,
+        "currentValue": 1,
+        "targetValue": 1,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 2,
+        "targetValue": 3,
+        "passed": false,
+        "failureReason": "INSUFFICIENT_LUSH_TILES"
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 5472,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 357,
+        "biodiversity": 40,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 1,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Balanced Worldkeeper",
+      "finalStateHash": "f964c5f90c08f500dae49f5b126a189426674c6e18d16936b22095136fa40c40",
+      "finalResultHash": "1ce233f4acf91c5c2a1da32964a83414535f97d93c9f2ee7e254df32e49c5d7d"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 5115,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 40,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 0,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Balanced Worldkeeper",
+      "finalStateHash": "e5c5cf8899bb2fd02a637bbd9c5fb3d33b7bfcfb811fd0a9fa0cb0281a8ce3fc",
+      "finalResultHash": "e36365167459d7f60ce17f58e8f985549ed57c1ea40697d50eb1b5bde3da7853"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 5115,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 40,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 0,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Balanced Worldkeeper",
+      "finalStateHash": "8f69f71bf1695d3ba111df114bebecf063bdc07f5c90169df092be5e01144e7f",
+      "finalResultHash": "922745630e9c123df40c233260258de7d9c81252ffcd54574eec7e1c6dbf2527"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 6,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5115,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 40,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 0,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Balanced Worldkeeper",
+      "finalStateHash": "eccf9ec504e500ca7df88b1dd2cd385c71c34ad8f35e17b751c3c141c6ce8127",
+      "finalResultHash": "c48e1801378bb5b09a6f675eaddb05dabf780ea7b5e93effaeb43645f3eeec3b"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5115,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 40,
+        "vegetation": 75,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 0,
+      "synergies": [
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Resilience Specialist",
+      "finalStateHash": "d89d78eb79f8e89bbf5a523c6dcf8b9b56f0d56324c4019be649b2045f896361",
+      "finalResultHash": "c23382f4e3233408cfa8f9f7d2c92d66044df5b9a502c84c63a0d642b269a376"
+    }
+  ],
+  "paretoCount": 1
+}

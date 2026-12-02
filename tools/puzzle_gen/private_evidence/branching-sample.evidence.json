@@ -1,0 +1,47 @@
+{
+  "basePuzzleId": "cg-freezing-r2-s50107",
+  "variants": [
+    {
+      "modifierId": "mod-verdant-canopy",
+      "variantPuzzleId": "cg-freezing-r2-s50107-mod-verdant-canopy",
+      "valid": true,
+      "bestKnownScore": 6754,
+      "bestActions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "modifierId": "mod-sky-cisterns",
+      "variantPuzzleId": "cg-freezing-r2-s50107-mod-sky-cisterns",
+      "valid": true,
+      "bestKnownScore": 6810,
+      "bestActions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "modifierId": "mod-ember-bastion",
+      "variantPuzzleId": "cg-freezing-r2-s50107-mod-ember-bastion",
+      "valid": true,
+      "bestKnownScore": 6754,
+      "bestActions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ]
+    }
+  ]
+}

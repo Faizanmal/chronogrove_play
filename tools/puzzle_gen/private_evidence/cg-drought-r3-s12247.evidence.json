@@ -1,0 +1,302 @@
+{
+  "puzzleId": "cg-drought-r3-s12247",
+  "puzzleDigest": "4eda25093e4e8b42f54f5294191691b866a93f25212e55e57dbdba41a56fb484",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1074,
+  "solveMs": 1400.565,
+  "difficulty": {
+    "tier": "Master",
+    "proxyScore": 6.74,
+    "minApUsed": 6,
+    "apTightness": 0.857,
+    "eventCount": 1,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 4,
+    "maxJaccardDistance": 0.857,
+    "distinctArchetypes": [
+      "Hydro Engineer",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4824,
+    "crown3": 5649,
+    "lowestWinningScore": 5647,
+    "bestKnownScore": 5699,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "cc368a858e4d032f69143522",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger COOLING_CANOPY.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 4,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 6,
+        "structureType": 7,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 10,
+        "structureType": 1,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 25,
+        "currentValue": 760,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 4,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 5699,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 357,
+        "biodiversity": 172,
+        "vegetation": 170,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 1,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "57c6e531f8a7aa6fb4c6fa5739839a32c1c648ee183fc53111ebdf1c2bc9a650",
+      "finalResultHash": "7cd3ee0f6cb6b06bb71e6fec44300b190cc40191aa7acd32f84ccb640ad644ae"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 5699,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 357,
+        "biodiversity": 172,
+        "vegetation": 170,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 1,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "7465906589bef924c9abb67d2100d9595faa4db7c85bbefe81a971349235b9d2",
+      "finalResultHash": "9d878ddcf40faaa47aa97de1a722a31860d91ef0309be9bfa063b148d9a6ee4b"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 19,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5647,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 357,
+        "biodiversity": 154,
+        "vegetation": 136,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 1,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Solar Architect",
+      "finalStateHash": "f05bce6d29996148d479f779edf3d39ab4cc46a28a32a4d0ab2df680191f63f7",
+      "finalResultHash": "7331582a9df54bc7b847771293e3e83fbbf05f679ec9727574d79cc0f7418dc3"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 24,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 5647,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 357,
+        "biodiversity": 154,
+        "vegetation": 136,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 1,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Solar Architect",
+      "finalStateHash": "d754ff7762710afa53f31b207a140e6f065dbd513d68a70d40796642cc995838",
+      "finalResultHash": "75e120f0014e4f8052337b40b96775fc4daf430710f0c240c4249005f686c3b1"
+    }
+  ],
+  "paretoCount": 2
+}

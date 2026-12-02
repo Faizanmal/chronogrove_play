@@ -1,0 +1,348 @@
+{
+  "puzzleId": "cg-combined-restoration-r3-s11822",
+  "puzzleDigest": "9a13588aaf894c987f8d2c2088ed674dcb65ce951eb0efafd45756d1e1bb967e",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1083,
+  "solveMs": 1828.083,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 9.8,
+    "minApUsed": 6,
+    "apTightness": 0.6,
+    "eventCount": 2,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 115,
+    "maxJaccardDistance": 0.4,
+    "distinctArchetypes": [
+      "Hydro Engineer"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5186,
+    "crown3": 6373,
+    "lowestWinningScore": 5923,
+    "bestKnownScore": 6423,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "b81d43a8de6b91236bdadc8f",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (1, 0).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SkyBridge early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger HYDRO_ELECTRIC_CASCADE.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SkyBridge at (0, -1).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 11,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 12,
+        "structureType": 3,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 19,
+        "currentValue": 110,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_islets",
+        "objectiveType": 6,
+        "targetTileIndex": -1,
+        "currentValue": 1,
+        "targetValue": 1,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 3,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6423,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1000,
+        "biodiversity": 73,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "HYDRO_ELECTRIC_CASCADE",
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "5f87b12ba82f6b29d32ed525aaea23fe1c2e63e7051ecde394a91b6085f4874e",
+      "finalResultHash": "f39c0e8ed16325f482448afc2a6a623afff369b33b0a0a92c11d99f00504b318"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 6173,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 750,
+        "biodiversity": 73,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "HYDRO_ELECTRIC_CASCADE",
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "8bbe374b2b580e2d6095650acf9d807b42cfbb07be50d7340dcd6e7cb9b7e2d4",
+      "finalResultHash": "a97324facea75e162906f43315c51700efca015f4f1f74091bd330198566237a"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 6173,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 750,
+        "biodiversity": 73,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "HYDRO_ELECTRIC_CASCADE",
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "a6e4616794487e4c62f5e08e64484a6373f9f7bd2a1c3cc76e700211a2f39b3a",
+      "finalResultHash": "7281b0ebab332e6e9927336072afb525dd342d9fe2fba34140c724c47901dcda"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 6,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6173,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 750,
+        "biodiversity": 73,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "HYDRO_ELECTRIC_CASCADE",
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "c773de54e8f3c577581f7b9cf7956f0b17134253caec77dde49ce7e124a54558",
+      "finalResultHash": "69dcaa2d4ed0e6928a4b7377e26f816aae63656eb2a2c23364b1aacef6d2e19b"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 12,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 11,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6173,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 750,
+        "biodiversity": 73,
+        "vegetation": 100,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 3,
+      "synergies": [
+        "HYDRO_ELECTRIC_CASCADE",
+        "SKYLINE_CONDUIT"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "3aab70f80929a7fd52ab2ad509562d91e81b9f1faa0568fd8a8d64a0ed0d4f28",
+      "finalResultHash": "c458a66ceca3129ffbcfbb8fb70cbfe9a61c972995fcbaeaf328f6f7eed652fe"
+    }
+  ],
+  "paretoCount": 2
+}

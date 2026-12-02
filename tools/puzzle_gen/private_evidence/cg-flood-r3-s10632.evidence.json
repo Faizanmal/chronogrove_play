@@ -1,0 +1,233 @@
+{
+  "puzzleId": "cg-flood-r3-s10632",
+  "puzzleDigest": "1efe635ea6655b952d8eb15969b29043cdc7fba2cda95148b74b0321eb7bfa6b",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 726,
+  "solveMs": 2051.116,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 8.01,
+    "minApUsed": 4,
+    "apTightness": 0.444,
+    "eventCount": 2,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 4,
+    "maxJaccardDistance": 1.0,
+    "distinctArchetypes": [
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5438,
+    "crown3": 6876,
+    "lowestWinningScore": 6926,
+    "bestKnownScore": 6926,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "10db94f853286ac55c8a4248",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 4,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 11,
+        "structureType": 1,
+        "rotation": 5
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 25,
+        "currentValue": 550,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 13,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 17,
+          "structureType": 2,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6926,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 365,
+        "vegetation": 423,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "cb970ae211a4c02cd6e3b4c7ff87b40d5d0bceacc455d9b0fa2277c9aeaa10ba",
+      "finalResultHash": "069d0e839f0ec99fdff0ff848106be7977163a795d4a9e0765f623e4e8589ff2"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 19,
+          "structureType": 2,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6926,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 365,
+        "vegetation": 423,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "afef116b8f1d50754388bb486970abce2811ba5510d57533feda69e5ad97d934",
+      "finalResultHash": "7146cc9c9f87ea21828622dc5a7fb876c20b9ea9a6bc6dc3b7c402ec58ee4472"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 17,
+          "structureType": 2,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6926,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 365,
+        "vegetation": 423,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "981bd592d71c325c6427bb58ee5bde0e981c3795c504f136e453c3e34435aad6",
+      "finalResultHash": "b736f93cd8927ed428447e7a17f119c47597efb275c7753d2926e09ab405398a"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 19,
+          "structureType": 2,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6926,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 365,
+        "vegetation": 423,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "8bd6a66410788c4a08e723ad0537986f471449e926ea76056e800d2c65101fd9",
+      "finalResultHash": "cc86d51e5d32f76db541455667948002e6127b22752ff7fb87814db5e0cce070"
+    }
+  ],
+  "paretoCount": 4
+}

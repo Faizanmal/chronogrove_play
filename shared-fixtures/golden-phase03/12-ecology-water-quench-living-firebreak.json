@@ -219,15 +219,15 @@
     "actions": []
   },
   "expected": {
-    "puzzleDigest": "1da83a8b408f1520dd92ddfb702edd45a640d18cbae2494293a8381520aeb281",
-    "planningStateHash": "46717d6bd030e14ac29e56e3f0504bfc69a00e6cbd4bd5b7cf107fc0bedfc0d1",
+    "puzzleDigest": "022b0cc42ef895cbeecf0c753dec120a2c0af59dfea93ae0e2dbad3b358628fd",
+    "planningStateHash": "2c8bac487ee9f0caa2a5bac00e29b10308230d7cda26d39391fa1986b91c1365",
     "tickHashes": [
-      "9321cee40ac4720cee09dfdfc0b10373c4c99dd3fdd30c639c01d31f23d00460",
-      "ec24ec3ef1821fad21b4114b1b666c53078f7dc5be80a8266d745099118a23be",
-      "083d2d263dc81702fd170a6c5d59d7cca4fbbd366949ffa86eaaea42692a1455"
+      "c8c31e6ed8fa5f602ab680f2606a5498688f2b76ca53083bb06b8fb0f65f76c2",
+      "6bfa355c7806cd728924fcc6264ba8ffddcd643cd9efa50ac8a81b8f54ef8aaf",
+      "3b92e04440936fc7f372a3dda20f0c71b8675014ac46880fff769c757bf19fa5"
     ],
-    "finalStateHash": "083d2d263dc81702fd170a6c5d59d7cca4fbbd366949ffa86eaaea42692a1455",
-    "finalResultHash": "2ba853934d75244a546cd182bcff274039db0ce14059663d413cdd85f5c3785e",
+    "finalStateHash": "3b92e04440936fc7f372a3dda20f0c71b8675014ac46880fff769c757bf19fa5",
+    "finalResultHash": "e40f3aa805f15c82cd8d545968d74070a74535b98a0c07f8ce247728e3e29900",
     "isCompleteEngine": true,
     "victory": true,
     "crowns": 2,
@@ -318,6 +318,7 @@
         "unallocatedSurplus": 0
       }
     ],
-    "causalEventCount": 4
+    "causalEventCount": 4,
+    "causalEventsHash": "57cefdb1a06d3db54e48215ffe36d85d297eac50a59f57811856fee54e009a1f"
   }
 }

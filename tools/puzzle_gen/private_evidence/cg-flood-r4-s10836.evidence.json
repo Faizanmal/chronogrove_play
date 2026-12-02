@@ -1,0 +1,236 @@
+{
+  "puzzleId": "cg-flood-r4-s10836",
+  "puzzleDigest": "afd9de1df10424e75ac34eef0d413057f7ed387e141cd6d326ae878f035f3ec8",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 367,
+  "solveMs": 2403.517,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 10.0,
+    "minApUsed": 2,
+    "apTightness": 0.182,
+    "eventCount": 2,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 5,
+    "maxJaccardDistance": 1.0,
+    "distinctArchetypes": [
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5915,
+    "crown3": 7831,
+    "lowestWinningScore": 7631,
+    "bestKnownScore": 7881,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "d43d18d77eb732c78aa513a2",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a Waterwheel early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger HYDRO_ELECTRIC_CASCADE.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place Waterwheel at (1, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 1,
+        "structureType": 1,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 39,
+        "currentValue": 0,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_COLLAPSED_PERMANENTLY"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 28,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 3,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7881,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 2045,
+        "biodiversity": 364,
+        "vegetation": 472,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 9,
+      "synergies": [
+        "HYDRO_ELECTRIC_CASCADE"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "85aa9170a09239d17544878d6a5adb2f69a591b7735c3c4469c9eeaefb5cbfae",
+      "finalResultHash": "0bfd8700cd9dfc6bc48cbde4d50ec4e1b241fbff313fc0918f4d242818e26db9"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 30,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7631,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 2045,
+        "biodiversity": 364,
+        "vegetation": 472,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 9,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "3b2b4fe008e18d22eef3846dcc5ec30b5e13c653f8c5657f83ec11d1aa27e01c",
+      "finalResultHash": "d8c2c5271ccfa1b4aae09eaec5a56de23965953b6054b151e4734d27a958ed03"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 30,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7631,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 2045,
+        "biodiversity": 364,
+        "vegetation": 472,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 9,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "c32d520aa6a9b7c25d87aa7701f5475c6704998eb99c940551b17d3e39726c83",
+      "finalResultHash": "7bdb66cd355aad25474d62e2f41f462d2129df47b7982e8562ac1231d696cd24"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7631,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 2045,
+        "biodiversity": 364,
+        "vegetation": 472,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 9,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "4f8a20f15cf8491dd205b8dade190cf081c87e1d8ab4d5c8005b7552d9b6ec6a",
+      "finalResultHash": "2b19a9ee2afcae900d6fd483bb0be47aff1ac7c14ec687ff7fce60bc602e9b35"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7631,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 2045,
+        "biodiversity": 364,
+        "vegetation": 472,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 9,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "0c48152ca0a10983eddaeae135c319b994b37eb229953a8af66e6dba611367df",
+      "finalResultHash": "f1aa5ff1ff274a03e01d017fa0dc2cff0a1aeb7169c589d7ed0c262de3a4b4cc"
+    }
+  ],
+  "paretoCount": 1
+}

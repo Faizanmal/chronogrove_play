@@ -1,0 +1,245 @@
+{
+  "puzzleId": "cg-storm-resilience-r3-s10343",
+  "puzzleDigest": "ff855ad9d808b45545d8fe4c650445e366f0e076f1953103c0dd5dd4495987c1",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 545,
+  "solveMs": 10424.991,
+  "difficulty": {
+    "tier": "Master",
+    "proxyScore": 6.41,
+    "minApUsed": 2,
+    "apTightness": 0.286,
+    "eventCount": 2,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 133,
+    "maxJaccardDistance": 1.0,
+    "distinctArchetypes": [
+      "Balanced Worldkeeper",
+      "Eco Guardian",
+      "Hydro Engineer",
+      "Minimalist",
+      "Resilience Specialist",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5301,
+    "crown3": 6603,
+    "lowestWinningScore": 5939,
+    "bestKnownScore": 6653,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "b7086965a0497b6dfc9f0081",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a WindTurbine early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place WindTurbine at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 10,
+        "structureType": 1,
+        "rotation": 2
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 25,
+        "currentValue": 1000,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 2,
+        "targetValue": 3,
+        "passed": false,
+        "failureReason": "INSUFFICIENT_LUSH_TILES"
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6653,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1785,
+        "biodiversity": 41,
+        "vegetation": 77,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "a8f7833eff853cc28a293368a3b8e50d9e6c5ada39a41e203cafce23106b7c9c",
+      "finalResultHash": "332dd78cd5fafe0cef61ddd7ea3ec2bd9cf90fb8f7fcf7d45e19b66877a43c9e"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 19,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6653,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1785,
+        "biodiversity": 41,
+        "vegetation": 77,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "c294b833ec5c022d6bb67a3e80e47f8cae21453469c10dea396f0774f0005aa5",
+      "finalResultHash": "873a4e21af206eaaaa4deebf323291262b90a80a6d921f3567e4d38c27bb439e"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 24,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6653,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1785,
+        "biodiversity": 41,
+        "vegetation": 77,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "b1167901137a771f399e96de47152cf59e0cb353da196ee568da8420e7f34daf",
+      "finalResultHash": "9062dccba67d13c8d378d5546850be6d20b1c28c92e5db9e56d28ffe56e2828d"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 26,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 6653,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1785,
+        "biodiversity": 41,
+        "vegetation": 77,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 5,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "e78b2733c763f6a8073110d82f8c8e2feb3cefd19709a73add98a3e4f2fc5222",
+      "finalResultHash": "07a5017e88ffc9c2607cc3bbbde1bff49f124ecf5510b1b5062f04d8003bb90a"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 11,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 6375,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1428,
+        "biodiversity": 68,
+        "vegetation": 129,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 4,
+      "synergies": [],
+      "archetype": "Minimalist",
+      "finalStateHash": "9c84ebc5760f63db9bd09927393a993a66fa945e370965fee7307f2f31d403cf",
+      "finalResultHash": "8dbf0d325bb6a06a94f55cce551b03518804ddf2d1054e1fc49d19b010a57f77"
+    }
+  ],
+  "paretoCount": 6
+}

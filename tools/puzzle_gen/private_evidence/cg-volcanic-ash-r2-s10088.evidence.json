@@ -1,0 +1,298 @@
+{
+  "puzzleId": "cg-volcanic-ash-r2-s10088",
+  "puzzleDigest": "4142137cd497259ae100580d0d498a4c9abb387ab7647c4425b7df4925513694",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 1050,
+  "solveMs": 1750.985,
+  "difficulty": {
+    "tier": "Architect",
+    "proxyScore": 6.1,
+    "minApUsed": 6,
+    "apTightness": 1.0,
+    "eventCount": 2,
+    "objectiveCount": 2,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 4,
+    "maxJaccardDistance": 0.667,
+    "distinctArchetypes": [
+      "Eco Guardian",
+      "Hydro Engineer"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 4550,
+    "crown3": 5101,
+    "lowestWinningScore": 4901,
+    "bestKnownScore": 5151,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "7ca51808644de14fdf89a2df",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SeedShrine early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger COOLING_CANOPY.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SeedShrine at (-1, -1).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 3,
+        "structureType": 7,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 9,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 1,
+        "structureType": 1,
+        "rotation": 2
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 14,
+        "currentValue": 738,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 2,
+        "targetValue": 2,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 5151,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 73,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 0,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "a583b90b10639a7c48ba4cf71271c782ef24e62f991717b738fc45b3ea9ff5e9",
+      "finalResultHash": "baa8a05fbd24d927b7397cd09c3f1a5c9217b02830898fb257067ea36df7d53a"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 4,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 5151,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 73,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 0,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Hydro Engineer",
+      "finalStateHash": "d23a046229d42c8490f4cd5c32961671a2f77f297d4a782c985ca33a78757bc6",
+      "finalResultHash": "1e5ab7a72e948802aeab2b693b68528e9716040a771de83d476261df5f867f8d"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4901,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 73,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Eco Guardian",
+      "finalStateHash": "4457d1c69aa7ce1fcddc851a2d6a52bdbf7b47ff9d989789a2d200c12ea9b97c",
+      "finalResultHash": "3c374b510b202688025ffe97aab38b9d36a1c45d089ba7461c2a949ff52f273c"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 3,
+          "structureType": 7,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 5,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 1,
+          "structureType": 1,
+          "rotation": 2
+        },
+        {
+          "type": "place",
+          "tileIndex": 13,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 4901,
+      "crowns": 1,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 0,
+        "biodiversity": 73,
+        "vegetation": 78,
+        "infrastructure": 750,
+        "synergy": 0
+      },
+      "remainingAP": 0,
+      "synergies": [],
+      "archetype": "Eco Guardian",
+      "finalStateHash": "ca5d061753a6bf6ed57a5fd060ddd6ffb63e7a22954f32f93b9626cc1f22e942",
+      "finalResultHash": "8a4c6549d1ae3e4179fbebcb5506bb861bb016c1b19a7ac0470b74019c069be9"
+    }
+  ],
+  "paretoCount": 2
+}

@@ -1,0 +1,258 @@
+{
+  "puzzleId": "cg-wildfire-r2-s11057",
+  "puzzleDigest": "b9b5967c8bc1d94e64636354548988234aeffad996da697e121baf1182668984",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 884,
+  "solveMs": 1674.101,
+  "difficulty": {
+    "tier": "Architect",
+    "proxyScore": 5.83,
+    "minApUsed": 2,
+    "apTightness": 0.333,
+    "eventCount": 2,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 234,
+    "maxJaccardDistance": 1.0,
+    "distinctArchetypes": [
+      "Balanced Worldkeeper",
+      "Eco Guardian",
+      "Hydro Engineer",
+      "Minimalist",
+      "Resilience Specialist",
+      "Solar Architect"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 5671,
+    "crown3": 7342,
+    "lowestWinningScore": 6073,
+    "bestKnownScore": 7392,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": true,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "ac6702d5bc8b08b3ec933fe2",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_STABILITY_BELOW_THRESHOLD).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a SunSpire early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger COOLING_CANOPY.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place SunSpire at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 10,
+        "structureType": 4,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 14,
+        "currentValue": 740,
+        "targetValue": 800,
+        "passed": false,
+        "failureReason": "SETTLEMENT_STABILITY_BELOW_THRESHOLD"
+      },
+      {
+        "id": "obj_hab_safe",
+        "objectiveType": 4,
+        "targetTileIndex": 13,
+        "currentValue": 0,
+        "targetValue": 0,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 9,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7392,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1666,
+        "biodiversity": 371,
+        "vegetation": 355,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "9af96db7effc727f83f9ef01f08e6db4ab73503c1ea922fe41c730cfffefd4ac",
+      "finalResultHash": "3ed8914cc5454c7c893538afe1a2c30555ebc7093f8bbf4a93cc6c46a62ad1e3"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 9,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7392,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1666,
+        "biodiversity": 371,
+        "vegetation": 355,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "597d12a2dc206b6c4d74f414bbcd769cf5bf562a788fedb308c7d50774a397a7",
+      "finalResultHash": "dcbfcd24b8c2124c943ad8c4fc6c642c2293d97350a28d7a994ae05903c7344f"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 17,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7392,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1666,
+        "biodiversity": 371,
+        "vegetation": 355,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "70ec6d2c7588a1f810d6a533f65a018afe17b2dd66dd405d7dafa83fcfc41b79",
+      "finalResultHash": "46f579fd32f983cac7c3dfaa64de3d54589b601e1b375dd1d43a9668a6ec61b7"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 17,
+          "structureType": 5,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7392,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1666,
+        "biodiversity": 371,
+        "vegetation": 355,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "c5f9b0d8ee4e64379ff652ec10853e3b456a3ef010098e7f75fe9fc002408666",
+      "finalResultHash": "7d649fa9c403023700a4a87524896a1a980beee0c417b4070bad4c2eda6cba63"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 4,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7392,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1666,
+        "biodiversity": 371,
+        "vegetation": 355,
+        "infrastructure": 750,
+        "synergy": 250
+      },
+      "remainingAP": 4,
+      "synergies": [
+        "COOLING_CANOPY"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "c6de5580d4425acf227b33995f687e062dbf0ff7d6548a7d2d6a33925312230c",
+      "finalResultHash": "488e5f7fc2530ba2e5b258d7e6f879aaa49708a0e27d97a172cb97bd8736dac5"
+    }
+  ],
+  "paretoCount": 13
+}

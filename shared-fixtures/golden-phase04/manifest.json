@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "description": "Ten independently hand-checked Phase 04 puzzle intelligence & solver verification cases.",
+  "cases": [
+    {
+      "id": "01-provably-minimal-small",
+      "category": "PROVEN_OPTIMAL",
+      "description": "Small R=1 board with 1 SunSpire stock and 2 AP; exhaustive search proves optimal 1-action victory.",
+      "expectedSolverStatus": "PROVEN_OPTIMAL"
+    },
+    {
+      "id": "02-structurally-impossible",
+      "category": "PROVEN_INFEASIBLE",
+      "description": "Settlement with 0 AP and no pre-placed power source; OR-Tools CP-SAT pre-filter proves structural infeasibility.",
+      "expectedPrefilterFeasible": false
+    },
+    {
+      "id": "03-structurally-feasible-env-unsuccessful",
+      "category": "PREFILTER_RELAXATION",
+      "description": "CP-SAT finds structurally feasible placement, but frozen -12C spring without ThermalSpire fails real environmental simulation.",
+      "expectedPrefilterFeasible": true,
+      "expectedRealVictory": false
+    },
+    {
+      "id": "04-equivalent-action-permutations",
+      "category": "DIVERSITY_DEDUP",
+      "description": "Reordering independent placements (A,B vs B,A) produces identical Jaccard placement set (distance = 0.0) and is NOT counted as 2 distinct strategies.",
+      "expectedDistinctCount": 1
+    },
+    {
+      "id": "05-meaningfully-distinct-strategies",
+      "category": "STRATEGIC_DIVERSITY",
+      "description": "Parched Terrace Strategy A (Hydro-Electric + SeedShrine) vs Strategy B (Solar-Cistern + Relay) have Jaccard distance > 0.50 and distinct archetypes.",
+      "expectedDistinctCount": 2
+    },
+    {
+      "id": "06-misleading-high-score-candidate",
+      "category": "FAIL_CLOSED_SCORING",
+      "description": "Emberwind Ridge plausibleFail keeps Settlement at 1000/800 and 5 lush tiles, but fails TileNeverBurned -> authoritative score MUST be 0.",
+      "expectedVictory": false,
+      "expectedTotalScore": 0
+    },
+    {
+      "id": "07-delayed-environmental-effect",
+      "category": "DELAYED_CRISIS",
+      "description": "Parched Terrace Heatwave fires at Tick 4; solutions that survive Ticks 1-3 without water/power buffering collapse at Ticks 4-6.",
+      "expectedCrisisTick": 4
+    },
+    {
+      "id": "08-timeout-returns-timeout",
+      "category": "SEARCH_SOUNDNESS",
+      "description": "0.0001s timeout on Split Meridian returns TIMEOUT (never falsely reports PROVEN_INFEASIBLE).",
+      "forbiddenStatus": "PROVEN_INFEASIBLE"
+    },
+    {
+      "id": "09-detected-near-duplicate",
+      "category": "NOVELTY_GATE",
+      "description": "Two puzzles with identical terrain, landmarks, events, and objectives produce identical topology_fingerprint and trigger QG_DUPLICATE_TOPOLOGY.",
+      "expectedRejectionCode": "QG_DUPLICATE_TOPOLOGY"
+    },
+    {
+      "id": "10-world-modified-revalidation",
+      "category": "WORLD_MODIFIER",
+      "description": "Applying WorldModifier (+1 AP, +1 Cistern) mutates puzzleDigest and passes full solver revalidation without weakening objectives.",
+      "expectedVariantValid": true
+    }
+  ]
+}

@@ -779,20 +779,20 @@
     ]
   },
   "expected": {
-    "puzzleDigest": "bb36f861eca4aa89cc26ea99a8acb6bba266063b58fa5f973bfe75fab821b7a6",
-    "planningStateHash": "24a5de38decd3cc5ea6628896dc4577f1a91f8944560b3a3ea07de389aaafa81",
+    "puzzleDigest": "aa9437b27a8561ec9540c7e16fd321656be99d59661d4e513e02edf349a7a1cf",
+    "planningStateHash": "924c5bf4a2719827bc4bb7d63573dfb1985a9c0f9f6a0a27c21db3c3f861ba1b",
     "tickHashes": [
-      "16eee29bbe6aca4514248d06495831227ad0f78d179e8c9b82dc400fbd675220",
-      "668fee1dfc3eaf34102ac59ba539797b0989459ee0b4bea4f84d1b8ce7a4dc74",
-      "bbb9556af98b1d886389f3f83dce42eac826bb0807449a531aac67403b77caa9",
-      "9bb5bf3dead2e92358674836be59d1cfb635e7a4835fd2edde7f6425437a37f1",
-      "7a1dd20907b4d561cbbf02abe479e2c563685b59692e866ddd7d5a7de30d48b6",
-      "1659b10f768a49f1b7753de6b8dca05573b21cc5764c54c2f4dc80f8d9ed0a78",
-      "56c98e0de35cff25ddbdbdaff9a0484bd26edcb2cfa99be4747b201cbe2d1175",
-      "46fdaa4fcc55c6be5adbf92441886ca78fa94a8e7f81d7734c294b4f54e06742"
+      "ef0115d9201ff9649aa4138f9d59af56953e641d6f73fc39a96577d1e3ac6007",
+      "617fe322f1a1470ff2f6ef37c7822834c538e2fa176c2d07887e1c979786386a",
+      "5e97997aca8d07caeaa38b753b5c4f4547fad974353db947f98bacc907b0da02",
+      "8e6d4acfd53a04710942def1a206155af17883ec93a05e602d761972cfde7fd2",
+      "39d00afff525944b71588aed652bd7ed9fc1f25d15629e5c1fabbcff20f8ed6d",
+      "24455b4e9096b8f6199a60d6569be28b1c91a5f48fe18e19820ba93fe3a2b383",
+      "6a2e22a6fbe7add7e95eeb66a50f42c9a6a31190e27531ede9272cd8139ebaeb",
+      "32c946a25a9627e5e690bdf23b26a73fa05b83387c1f3b34f4f7dc221451892e"
     ],
-    "finalStateHash": "46fdaa4fcc55c6be5adbf92441886ca78fa94a8e7f81d7734c294b4f54e06742",
-    "finalResultHash": "bd5b12d9a76cb96fbffc43e1dc9f995246e12c9a41535292393f97f35bf41512",
+    "finalStateHash": "32c946a25a9627e5e690bdf23b26a73fa05b83387c1f3b34f4f7dc221451892e",
+    "finalResultHash": "80be2eb788b5e2a6636e97b62f8d9a7b88a796c761420427a1bf50c6feab7b4d",
     "isCompleteEngine": true,
     "victory": true,
     "crowns": 2,
@@ -1002,6 +1002,7 @@
         "unallocatedSurplus": 200
       }
     ],
-    "causalEventCount": 29
+    "causalEventCount": 29,
+    "causalEventsHash": "b446729f93520cadb89da56ad149c69312d330421da5378486ccba9d891e6405"
   }
 }

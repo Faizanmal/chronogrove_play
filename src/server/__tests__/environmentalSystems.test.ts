@@ -10,6 +10,8 @@ import {
   EventType,
   HexGrid,
   ObjectiveType,
+  serializeCausalEvents,
+  sha256Utf8Hex,
   SimulationEngine,
   StructureOwnership,
   StructureType,
@@ -57,6 +59,7 @@ void describe('Phase 03 Golden Fixtures Conformance (22 Fixtures)', async () => 
           scoreBreakdown: Record<string, number>;
           synergies: string[];
           causalEventCount: number;
+          causalEventsHash: string;
         };
       };
 
@@ -79,6 +82,10 @@ void describe('Phase 03 Golden Fixtures Conformance (22 Fixtures)', async () => 
       assert.deepEqual(r.scoreBreakdown, fixture.expected.scoreBreakdown);
       assert.deepEqual(r.finalState.synergies, fixture.expected.synergies);
       assert.equal(r.causalEvents.length, fixture.expected.causalEventCount);
+      assert.equal(
+        sha256Utf8Hex(serializeCausalEvents(r.causalEvents)),
+        fixture.expected.causalEventsHash
+      );
 
       // Verify exact WaterLedger and EnergyLedger conservation on every tick
       for (const wl of r.waterLedgers) {

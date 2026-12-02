@@ -1,0 +1,299 @@
+{
+  "count": 14,
+  "puzzles": [
+    {
+      "puzzleId": "cg-flood-r3-s10224",
+      "puzzleDigest": "a8b564a4bb77d8342d9a338b39f4e7fa35befb6ec0c32061c4741c96d4a318a1",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "flood",
+      "difficultyTier": "Master",
+      "difficultyProxy": 6.77,
+      "radius": 3,
+      "totalTicks": 6,
+      "distinctStrategyCount": 9,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5489,
+        "crown3": 6979
+      },
+      "compatibilityTags": [
+        "standard",
+        "flood"
+      ]
+    },
+    {
+      "puzzleId": "cg-wildfire-r3-s10241",
+      "puzzleDigest": "2621879f9a7649c859d6bfa694b68410b0a94f2a2508d39a25c35e3b382d9fde",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "wildfire",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.81,
+      "radius": 3,
+      "totalTicks": 6,
+      "distinctStrategyCount": 133,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5857,
+        "crown3": 7715
+      },
+      "compatibilityTags": [
+        "standard",
+        "wildfire"
+      ]
+    },
+    {
+      "puzzleId": "cg-storm-resilience-r3-s10343",
+      "puzzleDigest": "ff855ad9d808b45545d8fe4c650445e366f0e076f1953103c0dd5dd4495987c1",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Master",
+      "difficultyProxy": 6.41,
+      "radius": 3,
+      "totalTicks": 6,
+      "distinctStrategyCount": 133,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5301,
+        "crown3": 6603
+      },
+      "compatibilityTags": [
+        "standard",
+        "storm_resilience"
+      ]
+    },
+    {
+      "puzzleId": "cg-habitat-fragmentation-r3-s10530",
+      "puzzleDigest": "9e97e1d68e7ccd84f3e280ab184120521b3f6a8a12f72d68267db91c2d10fdfc",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "habitat_fragmentation",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.55,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 2,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5191,
+        "crown3": 6383
+      },
+      "compatibilityTags": [
+        "standard",
+        "habitat_fragmentation"
+      ]
+    },
+    {
+      "puzzleId": "cg-inter-island-r3-s10564",
+      "puzzleDigest": "fe527c65e4a70d589d9f71ea4e13de674b7c09138342f97434db0b365adcf9e1",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "inter_island",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.11,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 2,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5207,
+        "crown3": 6414
+      },
+      "compatibilityTags": [
+        "standard",
+        "inter_island"
+      ]
+    },
+    {
+      "puzzleId": "cg-combined-restoration-r3-s11414",
+      "puzzleDigest": "96b9b52e3aebd0bb9fc5bd68709eb388b1e8a91501a156ee35725ec55f890a30",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "combined_restoration",
+      "difficultyTier": "Legendary",
+      "difficultyProxy": 8.98,
+      "radius": 3,
+      "totalTicks": 6,
+      "distinctStrategyCount": 108,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 4845,
+        "crown3": 5690
+      },
+      "compatibilityTags": [
+        "standard",
+        "combined_restoration"
+      ]
+    },
+    {
+      "puzzleId": "cg-energy-network-r3-s11499",
+      "puzzleDigest": "c219e064206b89e5ffb22bb126c4c3dc7ee25edbc04e1016c97f47041c7bdd91",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "energy_network",
+      "difficultyTier": "Master",
+      "difficultyProxy": 6.45,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 92,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5067,
+        "crown3": 6135
+      },
+      "compatibilityTags": [
+        "standard",
+        "energy_network"
+      ]
+    },
+    {
+      "puzzleId": "cg-volcanic-ash-r3-s11516",
+      "puzzleDigest": "0fe0cf987d064ec6cd660db12ac97c23c65469084df19b9b62d466b6e1ea7a38",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "volcanic_ash",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.86,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 136,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 4913,
+        "crown3": 5826
+      },
+      "compatibilityTags": [
+        "standard",
+        "volcanic_ash"
+      ]
+    },
+    {
+      "puzzleId": "cg-blight-r3-s11533",
+      "puzzleDigest": "86eb7be450384b4e11362447823de94a2924efba9336f08d8f47ccbb6c0fa587",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "blight",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.56,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 2,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 4863,
+        "crown3": 5727
+      },
+      "compatibilityTags": [
+        "standard",
+        "blight"
+      ]
+    },
+    {
+      "puzzleId": "cg-drought-r3-s12247",
+      "puzzleDigest": "4eda25093e4e8b42f54f5294191691b866a93f25212e55e57dbdba41a56fb484",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "drought",
+      "difficultyTier": "Master",
+      "difficultyProxy": 6.74,
+      "radius": 3,
+      "totalTicks": 6,
+      "distinctStrategyCount": 4,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 4824,
+        "crown3": 5649
+      },
+      "compatibilityTags": [
+        "standard",
+        "drought"
+      ]
+    },
+    {
+      "puzzleId": "cg-monolith-activation-r3-s53107",
+      "puzzleDigest": "0fca393661bb6c98b442da8a7413ecf5c1c71c64563a4fc25c8593952b6d083b",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "monolith_activation",
+      "difficultyTier": "Master",
+      "difficultyProxy": 6.2,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 125,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5147,
+        "crown3": 6295
+      },
+      "compatibilityTags": [
+        "standard",
+        "monolith_activation"
+      ]
+    },
+    {
+      "puzzleId": "cg-flood-r3-s10428",
+      "puzzleDigest": "4ce0d82e54e4f6e884a29b67e4f03d75b33ca996352a567682c1bff987184f0f",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "flood",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.24,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 6,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5514,
+        "crown3": 7028
+      },
+      "compatibilityTags": [
+        "standard",
+        "flood"
+      ]
+    },
+    {
+      "puzzleId": "cg-storm-resilience-r3-s10547",
+      "puzzleDigest": "e31c11e4c6f8bfbde83fcdbdc5ffcfe43d43331c8fd9bd0bfe32dd27222f4a94",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Master",
+      "difficultyProxy": 6.93,
+      "radius": 3,
+      "totalTicks": 7,
+      "distinctStrategyCount": 132,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5361,
+        "crown3": 6722
+      },
+      "compatibilityTags": [
+        "standard",
+        "storm_resilience"
+      ]
+    },
+    {
+      "puzzleId": "cg-storm-resilience-r3-s10751",
+      "puzzleDigest": "58e291559c35869d878d20e494e20ece39db6a9766e9677d63128962638a81a0",
+      "contentVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "crisisFamily": "storm_resilience",
+      "difficultyTier": "Master",
+      "difficultyProxy": 7.46,
+      "radius": 3,
+      "totalTicks": 8,
+      "distinctStrategyCount": 134,
+      "crownThresholds": {
+        "crown1": 4000,
+        "crown2": 5441,
+        "crown3": 6883
+      },
+      "compatibilityTags": [
+        "standard",
+        "storm_resilience"
+      ]
+    }
+  ]
+}

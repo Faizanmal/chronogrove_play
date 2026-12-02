@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronogrove-puzzle-gen"
+version = "0.1.0"
+description = "Offline deterministic procedural puzzle intelligence, CP-SAT pre-filtering, hybrid authoritative solver, and daily content director for CHRONOGROVE."
+requires-python = ">=3.11"
+dependencies = [
+  "ortools>=9.11",
+  "pydantic>=2.9",
+  "jsonschema>=4.23",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+]
+
+[project.scripts]
+puzzle-gen = "cli:main"

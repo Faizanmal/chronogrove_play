@@ -1,0 +1,313 @@
+{
+  "puzzleId": "cg-wildfire-r3-s13709",
+  "puzzleDigest": "d0d328310d46646475ec59d75d1b28239d59ca5992e59f2eb333b261d0da34e5",
+  "solverStatus": "BEST_KNOWN",
+  "searchMethod": "hybrid_cpsat_beam",
+  "evaluationsUsed": 883,
+  "solveMs": 1574.244,
+  "difficulty": {
+    "tier": "Legendary",
+    "proxyScore": 9.13,
+    "minApUsed": 3,
+    "apTightness": 0.333,
+    "eventCount": 2,
+    "objectiveCount": 3,
+    "calibrationNote": "Computational proxy only; requires human playtest calibration in Phase 08/18."
+  },
+  "diversity": {
+    "distinctCount": 108,
+    "maxJaccardDistance": 1.0,
+    "distinctArchetypes": [
+      "Hydro Engineer",
+      "Minimalist"
+    ]
+  },
+  "crownCalibration": {
+    "mode": "calibrated_v1",
+    "crown1": 4000,
+    "crown2": 6090,
+    "crown3": 8181,
+    "lowestWinningScore": 6907,
+    "bestKnownScore": 8231,
+    "attainable3Crown": true
+  },
+  "playtest": {
+    "trivialOneActionWin": false,
+    "refundExploitDetected": false
+  },
+  "fingerprint": "16c0f57916f6609e0d519556",
+  "progressiveHints": [
+    {
+      "level": 1,
+      "kind": "failing_objective",
+      "text": "Objective 'obj_settle' fails without intervention (SETTLEMENT_COLLAPSED_PERMANENTLY).",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 2,
+      "kind": "responsible_system",
+      "text": "Focus on Hydrology and Energy networks to prevent this failure.",
+      "affectsIndependentScore": false
+    },
+    {
+      "level": 3,
+      "kind": "relevant_region",
+      "text": "Inspect tiles surrounding axial coordinate (0, 1).",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 4,
+      "kind": "construction_category",
+      "text": "Consider deploying a Waterwheel early in your plan.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 5,
+      "kind": "interaction_opportunity",
+      "text": "A strong chain reaction can trigger COOLING_CANOPY.",
+      "affectsIndependentScore": true
+    },
+    {
+      "level": 6,
+      "kind": "explicit_single_action",
+      "text": "Explicit hint (marks run Assisted): place Waterwheel at (0, 0).",
+      "affectsIndependentScore": true
+    }
+  ],
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 3,
+        "rotation": 0
+      }
+    ],
+    "objectiveResults": [
+      {
+        "id": "obj_settle",
+        "objectiveType": 1,
+        "targetTileIndex": 25,
+        "currentValue": 843,
+        "targetValue": 800,
+        "passed": true,
+        "failureReason": ""
+      },
+      {
+        "id": "obj_hab_safe",
+        "objectiveType": 4,
+        "targetTileIndex": 24,
+        "currentValue": 1,
+        "targetValue": 0,
+        "passed": false,
+        "failureReason": "PROTECTED_TILE_BURNED"
+      },
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 5,
+        "targetValue": 3,
+        "passed": true,
+        "failureReason": ""
+      }
+    ]
+  },
+  "verifiedSolutions": [
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 10,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 8231,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1666,
+        "biodiversity": 673,
+        "vegetation": 642,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 6,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "29e9bf82049d389bc9260c072fea1edf1be8ceae3b591477973bfd032fab26a5",
+      "finalResultHash": "0f739310de88b244419a24144bf873d84827ece41fe1c3f447e97a0cef112a1a"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 10,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 8016,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 700,
+        "vegetation": 678,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 5,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "acf5ff081e7a55adad02241a3091ca668b0473e60fd55f53d0a26ea48ed9a9bc",
+      "finalResultHash": "1c58a33d2deac06bb057336688cbecf47578343c6fd88383d18ce6ca9436ec23"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 10,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 10,
+          "structureType": 1,
+          "rotation": 2
+        }
+      ],
+      "totalScore": 8016,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 700,
+        "vegetation": 678,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 5,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "43fc1d5c632a43e137c44d5c0ad5b2adc9a6ef2355e5e0ae95ca3ec1ed56e434",
+      "finalResultHash": "1c21763bc207ce386093b1dd6be108c029e1110f1fe9fe0c404c702730770ed3"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 10,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 0
+        }
+      ],
+      "totalScore": 7953,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 673,
+        "vegetation": 642,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 5,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "4ee27931a1e0524e0939c67ea322c0e6116010b94c4634570f51590441fe3170",
+      "finalResultHash": "8966c50c342b82bb4a6faaef4bb6de6d96daf48ccc313edd04baed910281bb69"
+    },
+    {
+      "actions": [
+        {
+          "type": "place",
+          "tileIndex": 18,
+          "structureType": 3,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 31,
+          "structureType": 10,
+          "rotation": 0
+        },
+        {
+          "type": "place",
+          "tileIndex": 6,
+          "structureType": 1,
+          "rotation": 1
+        }
+      ],
+      "totalScore": 7953,
+      "crowns": 2,
+      "scoreBreakdown": {
+        "baseVictory": 4000,
+        "efficiency": 1388,
+        "biodiversity": 673,
+        "vegetation": 642,
+        "infrastructure": 750,
+        "synergy": 500
+      },
+      "remainingAP": 5,
+      "synergies": [
+        "COOLING_CANOPY",
+        "HYDRO_ELECTRIC_CASCADE"
+      ],
+      "archetype": "Minimalist",
+      "finalStateHash": "00d85337c3aee420076f4c0eec7e35d334f22a0e18f7b603e4955219be4220ae",
+      "finalResultHash": "32937068d889865e9388ef84716385b815d6657a2e2a189e20efaf51f3a0cd7e"
+    }
+  ],
+  "paretoCount": 7
+}
