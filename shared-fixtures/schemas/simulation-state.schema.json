@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronogrove.local/schemas/simulation-state.schema.json",
+  "title": "SimulationState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rulesVersion",
+    "puzzleId",
+    "puzzleDigest",
+    "tick",
+    "remainingAP",
+    "nextEntityId",
+    "inventory",
+    "environment",
+    "anySettlementCollapsed",
+    "anyHazardBreach",
+    "isCompleteEngine",
+    "synergies",
+    "tiles"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "rulesVersion": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "tick": { "type": "integer", "minimum": 0, "maximum": 24 },
+    "remainingAP": { "type": "integer", "minimum": 0, "maximum": 64 },
+    "nextEntityId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "anySettlementCollapsed": { "type": "boolean" },
+    "anyHazardBreach": { "type": "boolean" },
+    "isCompleteEngine": { "type": "boolean" },
+    "synergies": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" }
+    },
+    "inventory": { "type": "array" },
+    "environment": { "type": "object" },
+    "tiles": { "type": "array", "minItems": 7, "maxItems": 91 }
+  }
+}

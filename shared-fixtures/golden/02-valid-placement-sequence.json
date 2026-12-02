@@ -1,0 +1,243 @@
+{
+  "name": "02-valid-placement-sequence",
+  "description": "Valid placements including SkyBridge on Void tile",
+  "puzzle": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "golden-02-place",
+    "radius": 1,
+    "totalTicks": 3,
+    "maxAP": 6,
+    "seed": 123456789,
+    "initialEnvironment": {
+      "baseTemperature": 220,
+      "windDirection": 0,
+      "windSpeed": 200,
+      "sunlight": 900,
+      "precipitation": 0,
+      "evaporationRate": 80,
+      "ashDensity": 0
+    },
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 2
+      },
+      {
+        "structureType": 3,
+        "count": 1
+      },
+      {
+        "structureType": 11,
+        "count": 1
+      }
+    ],
+    "tiles": [
+      {
+        "q": 0,
+        "r": -1,
+        "elevation": 3,
+        "biome": 1,
+        "structureType": 100,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 600,
+        "moisture": 400,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": -1,
+        "elevation": 0,
+        "biome": 0,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 0,
+        "fertility": 0,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 0,
+        "elevation": 1,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 100,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 3,
+        "structureType": 2,
+        "structureOwnership": 2,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 200,
+        "fertility": 400,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 300,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 1,
+        "elevation": 1,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 100,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 1,
+        "elevation": 1,
+        "biome": 3,
+        "structureType": 101,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 200,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 600
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_heat_1",
+        "tick": 2,
+        "eventType": 1,
+        "tileIndex": -1,
+        "paramA": 80,
+        "paramB": 100
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj_settle_1",
+        "objectiveType": 1,
+        "targetTileIndex": 6,
+        "threshold": 800
+      }
+    ]
+  },
+  "actionSequence": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "golden-02-place",
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 3,
+        "structureType": 1,
+        "rotation": 1
+      },
+      {
+        "type": "place",
+        "tileIndex": 1,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 2,
+        "structureType": 3,
+        "rotation": 2
+      }
+    ]
+  },
+  "expected": {
+    "puzzleDigest": "48670ca0669c370e79de374e56b669feead9b836997f6b9347a29aaf09a026a8",
+    "remainingAP": 1,
+    "nextEntityId": 7,
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 1
+      },
+      {
+        "structureType": 3,
+        "count": 0
+      },
+      {
+        "structureType": 11,
+        "count": 0
+      }
+    ],
+    "planningStateHash": "0980ef00647f4ee37ee0b3101a6d9d91362b419eae05e2ed2a4b2f82a708c6c6",
+    "tickHashes": [
+      "3d52def4590ac91e74c049b1b117503738e33d016d927c04b3406ea43e2a2d80",
+      "2799db45fdfaf45993305143edc635f6b2e48775e1eb2d8a14b014e714370d35",
+      "f4c16300240c0e592362e2b6b61101d664e782de5ff019b6c011e42a4a43c0b5"
+    ],
+    "finalStateHash": "f4c16300240c0e592362e2b6b61101d664e782de5ff019b6c011e42a4a43c0b5",
+    "finalResultHash": "e12bed65870254407c165add400830c3d3147905f886a65dbea085827e07db2c",
+    "isCompleteEngine": false,
+    "victory": false,
+    "crowns": 0,
+    "totalScore": 0,
+    "canonicalSamples": {
+      "puzzle": "CG_PUZZLE_V1|1.0.0|golden-02-place|1|3|6|123456789|220,0,200,900,0,80,0|1:2;3:1;11:1|0,-1,3,1,100,1,0,600,400,200,220,0,0,0,0,0;1,-1,0,0,0,0,0,0,0,0,220,0,0,0,0,0;-1,0,1,2,0,0,0,0,100,200,220,0,0,0,0,0;0,0,2,2,0,0,0,0,150,300,220,0,0,0,0,0;1,0,2,3,2,2,0,0,200,400,220,0,0,0,300,0;-1,1,1,2,0,0,0,0,100,200,220,0,0,0,0,0;0,1,1,3,101,1,0,0,200,300,220,0,0,0,0,600|evt_heat_1,2,1,-1,80,100|obj_settle_1,1,6,800",
+      "planning": "CG_PLAN_V1|1.0.0|golden-02-place|48670ca0669c370e79de374e56b669feead9b836997f6b9347a29aaf09a026a8|1|7|1:1;3:0;11:0|3|0,0,-1,3,1,1,100,1,0,1,0,600,400,0,0,0,200,220,0,0,0,0,0,0;1,1,-1,0,0,5,11,3,0,1,2,0,0,0,0,0,0,220,0,0,0,0,0,0;2,-1,0,1,2,6,3,3,2,1,2,0,100,0,0,0,200,220,0,0,0,0,0,0;3,0,0,2,2,4,1,3,1,1,1,0,150,0,0,0,300,220,0,0,0,0,0,0;4,1,0,2,3,2,2,2,0,1,0,0,200,0,0,0,400,220,0,0,0,300,0,0;5,-1,1,1,2,0,0,0,0,0,0,0,100,0,0,0,200,220,0,0,0,0,0,0;6,0,1,1,3,3,101,1,0,1,0,0,200,0,0,0,300,220,0,0,0,0,600,0",
+      "finalResult": "CG_RESULT_V1|1.0.0|golden-02-place|48670ca0669c370e79de374e56b669feead9b836997f6b9347a29aaf09a026a8|0|0|0|0|0,0,0,0,0,0|f4c16300240c0e592362e2b6b61101d664e782de5ff019b6c011e42a4a43c0b5"
+    }
+  }
+}

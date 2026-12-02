@@ -1,0 +1,195 @@
+{
+  "name": "04-remove-immutable-feature",
+  "description": "Attempting to remove PuzzleImmutable AncientSpring at tile 0",
+  "puzzle": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "invalid-r1-core",
+    "radius": 1,
+    "totalTicks": 2,
+    "maxAP": 3,
+    "seed": 123456789,
+    "initialEnvironment": {
+      "baseTemperature": 220,
+      "windDirection": 0,
+      "windSpeed": 200,
+      "sunlight": 900,
+      "precipitation": 0,
+      "evaporationRate": 80,
+      "ashDensity": 0
+    },
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 2
+      },
+      {
+        "structureType": 3,
+        "count": 1
+      },
+      {
+        "structureType": 11,
+        "count": 1
+      }
+    ],
+    "tiles": [
+      {
+        "q": 0,
+        "r": -1,
+        "elevation": 3,
+        "biome": 1,
+        "structureType": 100,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 600,
+        "moisture": 400,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": -1,
+        "elevation": 0,
+        "biome": 0,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 0,
+        "fertility": 0,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 0,
+        "elevation": 1,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 100,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 3,
+        "structureType": 2,
+        "structureOwnership": 2,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 200,
+        "fertility": 400,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 300,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 1,
+        "elevation": 1,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 100,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 1,
+        "elevation": 1,
+        "biome": 3,
+        "structureType": 101,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 200,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 600
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_heat_1",
+        "tick": 2,
+        "eventType": 1,
+        "tileIndex": -1,
+        "paramA": 80,
+        "paramB": 100
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj_settle_1",
+        "objectiveType": 1,
+        "targetTileIndex": 6,
+        "threshold": 800
+      }
+    ]
+  },
+  "actionSequence": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "invalid-r1-core",
+    "actions": [
+      {
+        "type": "remove",
+        "tileIndex": 0
+      }
+    ]
+  },
+  "expectedErrorCode": "ERR_STRUCTURE_NOT_REMOVABLE",
+  "expectedFailedActionIndex": 0
+}

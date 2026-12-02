@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronogrove.local/schemas/planning-state.schema.json",
+  "title": "PlanningState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rulesVersion",
+    "puzzleId",
+    "puzzleDigest",
+    "radius",
+    "maxAP",
+    "remainingAP",
+    "nextEntityId",
+    "inventory",
+    "appliedActionCount",
+    "tiles"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "rulesVersion": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "radius": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "maxAP": { "type": "integer", "minimum": 0, "maximum": 64 },
+    "remainingAP": { "type": "integer", "minimum": 0, "maximum": 64 },
+    "nextEntityId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "appliedActionCount": { "type": "integer", "minimum": 0, "maximum": 64 },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["structureType", "count"],
+        "properties": {
+          "structureType": { "type": "integer", "minimum": 1, "maximum": 11 },
+          "count": { "type": "integer", "minimum": 0, "maximum": 64 }
+        }
+      }
+    },
+    "tiles": { "type": "array", "minItems": 7, "maxItems": 91 }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronogrove.local/schemas/simulation-result.schema.json",
+  "title": "SimulationResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "hashVersion",
+    "rulesVersion",
+    "puzzleId",
+    "puzzleDigest",
+    "isCompleteEngine",
+    "victory",
+    "crowns",
+    "totalScore",
+    "scoreBreakdown",
+    "planningStateHash",
+    "finalStateHash",
+    "finalResultHash",
+    "tickHashes"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "hashVersion": { "type": "integer", "const": 1 },
+    "rulesVersion": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "isCompleteEngine": { "type": "boolean" },
+    "victory": { "type": "boolean" },
+    "crowns": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "totalScore": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "scoreBreakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseVictory", "efficiency", "biodiversity", "vegetation", "infrastructure", "synergy"],
+      "properties": {
+        "baseVictory": { "type": "integer", "minimum": 0, "maximum": 4000 },
+        "efficiency": { "type": "integer", "minimum": 0, "maximum": 2500 },
+        "biodiversity": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "vegetation": { "type": "integer", "minimum": 0, "maximum": 750 },
+        "infrastructure": { "type": "integer", "minimum": 0, "maximum": 750 },
+        "synergy": { "type": "integer", "minimum": 0, "maximum": 1000 }
+      }
+    },
+    "planningStateHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "finalStateHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "finalResultHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "tickHashes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# Node / Build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vs/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+.backups/
+
+# Python offline tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Unity generated caches, temp files, and local build outputs (preserve Assets, Packages, ProjectSettings)
+unity/Library/
+unity/Temp/
+unity/Obj/
+unity/Logs/
+unity/UserSettings/
+unity/.utmp/
+unity/MemoryCaptures/
+unity/Recordings/
+unity/Gzip/
+unity/Build/
+unity/Builds/
+unity/*.csproj
+unity/*.unityproj
+unity/*.sln
+unity/*.slnx
+unity/*.suo
+unity/*.user
+unity/*.userprefs
+unity/*.pidb
+unity/*.pdb
+unity/*.mdb
+unity/Assets/InitTestScene*.unity*

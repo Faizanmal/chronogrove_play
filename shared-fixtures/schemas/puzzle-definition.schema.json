@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronogrove.local/schemas/puzzle-definition.schema.json",
+  "title": "PuzzleDefinition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rulesVersion",
+    "puzzleId",
+    "radius",
+    "totalTicks",
+    "maxAP",
+    "seed",
+    "initialEnvironment",
+    "inventory",
+    "tiles",
+    "events",
+    "objectives"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "rulesVersion": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "puzzleId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "radius": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "totalTicks": { "type": "integer", "minimum": 1, "maximum": 24 },
+    "maxAP": { "type": "integer", "minimum": 0, "maximum": 64 },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "initialEnvironment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseTemperature", "windDirection", "windSpeed", "sunlight", "precipitation", "evaporationRate", "ashDensity"],
+      "properties": {
+        "baseTemperature": { "type": "integer", "minimum": -300, "maximum": 600 },
+        "windDirection": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "windSpeed": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "sunlight": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "precipitation": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "evaporationRate": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "ashDensity": { "type": "integer", "minimum": 0, "maximum": 1000 }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["structureType", "count"],
+        "properties": {
+          "structureType": { "type": "integer", "minimum": 1, "maximum": 11 },
+          "count": { "type": "integer", "minimum": 0, "maximum": 64 }
+        }
+      }
+    },
+    "tiles": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 91,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["q", "r", "elevation", "biome", "structureType", "structureOwnership", "structureRotation", "water", "moisture", "fertility", "temperature", "fire", "blight", "biodiversity", "storedWater", "stability"],
+        "properties": {
+          "q": { "type": "integer", "minimum": -5, "maximum": 5 },
+          "r": { "type": "integer", "minimum": -5, "maximum": 5 },
+          "elevation": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "biome": { "type": "integer", "minimum": 0, "maximum": 10 },
+          "structureType": { "type": "integer", "enum": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 100, 101, 102, 103, 104] },
+          "structureOwnership": { "type": "integer", "enum": [0, 1, 2] },
+          "structureRotation": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "water": { "type": "integer", "minimum": 0, "maximum": 2000 },
+          "moisture": { "type": "integer", "minimum": 0, "maximum": 1000 },
+          "fertility": { "type": "integer", "minimum": 0, "maximum": 1000 },
+          "temperature": { "type": "integer", "minimum": -300, "maximum": 600 },
+          "fire": { "type": "integer", "minimum": 0, "maximum": 1000 },
+          "blight": { "type": "integer", "minimum": 0, "maximum": 1000 },
+          "biodiversity": { "type": "integer", "minimum": 0, "maximum": 1000 },
+          "storedWater": { "type": "integer", "minimum": 0, "maximum": 1500 },
+          "stability": { "type": "integer", "minimum": 0, "maximum": 1000 }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tick", "eventType", "tileIndex", "paramA", "paramB"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+          "tick": { "type": "integer", "minimum": 1, "maximum": 24 },
+          "eventType": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "tileIndex": { "type": "integer", "minimum": -1, "maximum": 90 },
+          "paramA": { "type": "integer", "minimum": -10000, "maximum": 10000 },
+          "paramB": { "type": "integer", "minimum": -10000, "maximum": 10000 }
+        }
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "objectiveType", "targetTileIndex", "threshold"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+          "objectiveType": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "targetTileIndex": { "type": "integer", "minimum": -1, "maximum": 90 },
+          "threshold": { "type": "integer", "minimum": 0, "maximum": 10000 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "name": "04-terraform-and-immutable-constraints",
+  "description": "Carve elevation 2->1 then place Aqueduct on carved tile while immutable features stay untouched",
+  "puzzle": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "golden-04-terraform",
+    "radius": 1,
+    "totalTicks": 2,
+    "maxAP": 6,
+    "seed": 999,
+    "initialEnvironment": {
+      "baseTemperature": 220,
+      "windDirection": 0,
+      "windSpeed": 200,
+      "sunlight": 900,
+      "precipitation": 0,
+      "evaporationRate": 80,
+      "ashDensity": 0
+    },
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 2
+      },
+      {
+        "structureType": 3,
+        "count": 1
+      },
+      {
+        "structureType": 11,
+        "count": 1
+      }
+    ],
+    "tiles": [
+      {
+        "q": 0,
+        "r": -1,
+        "elevation": 3,
+        "biome": 1,
+        "structureType": 100,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 600,
+        "moisture": 400,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": -1,
+        "elevation": 0,
+        "biome": 0,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 0,
+        "fertility": 0,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 0,
+        "elevation": 1,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 100,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 3,
+        "structureType": 2,
+        "structureOwnership": 2,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 200,
+        "fertility": 400,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 300,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 1,
+        "elevation": 1,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 100,
+        "fertility": 200,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 1,
+        "elevation": 1,
+        "biome": 3,
+        "structureType": 101,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 200,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 600
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_heat_1",
+        "tick": 2,
+        "eventType": 1,
+        "tileIndex": -1,
+        "paramA": 80,
+        "paramB": 100
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj_settle_1",
+        "objectiveType": 1,
+        "targetTileIndex": 6,
+        "threshold": 800
+      }
+    ]
+  },
+  "actionSequence": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "golden-04-terraform",
+    "actions": [
+      {
+        "type": "carve",
+        "tileIndex": 3
+      },
+      {
+        "type": "place",
+        "tileIndex": 3,
+        "structureType": 1,
+        "rotation": 5
+      }
+    ]
+  },
+  "expected": {
+    "puzzleDigest": "6d22ea0b2798c9b22b1e4951924b35b6a6f1279c9e006818123ab189b7ce915a",
+    "remainingAP": 4,
+    "nextEntityId": 5,
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 1
+      },
+      {
+        "structureType": 3,
+        "count": 1
+      },
+      {
+        "structureType": 11,
+        "count": 1
+      }
+    ],
+    "planningStateHash": "e57ddbfad4db22afab4d3c493cd293d68e24dd823631d2d9af67f6ee86697e41",
+    "tickHashes": [
+      "11e4be61940025e4203885c1452716df1ba25ba7471183b801618ae5b261270b",
+      "c44a7954b5dd03513a4027840c733fe3d170b2dd8bfb9d0e5212c76147d0c920"
+    ],
+    "finalStateHash": "c44a7954b5dd03513a4027840c733fe3d170b2dd8bfb9d0e5212c76147d0c920",
+    "finalResultHash": "7cac2d8c36e769efe1e2551adba717a64af1326806a4ea32ffef5ecd0ba451e0",
+    "isCompleteEngine": false,
+    "victory": false,
+    "crowns": 0,
+    "totalScore": 0,
+    "canonicalSamples": {
+      "puzzle": "CG_PUZZLE_V1|1.0.0|golden-04-terraform|1|2|6|999|220,0,200,900,0,80,0|1:2;3:1;11:1|0,-1,3,1,100,1,0,600,400,200,220,0,0,0,0,0;1,-1,0,0,0,0,0,0,0,0,220,0,0,0,0,0;-1,0,1,2,0,0,0,0,100,200,220,0,0,0,0,0;0,0,2,2,0,0,0,0,150,300,220,0,0,0,0,0;1,0,2,3,2,2,0,0,200,400,220,0,0,0,300,0;-1,1,1,2,0,0,0,0,100,200,220,0,0,0,0,0;0,1,1,3,101,1,0,0,200,300,220,0,0,0,0,600|evt_heat_1,2,1,-1,80,100|obj_settle_1,1,6,800",
+      "planning": "CG_PLAN_V1|1.0.0|golden-04-terraform|6d22ea0b2798c9b22b1e4951924b35b6a6f1279c9e006818123ab189b7ce915a|4|5|1:1;3:1;11:1|2|0,0,-1,3,1,1,100,1,0,1,0,600,400,0,0,0,200,220,0,0,0,0,0,0;1,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,220,0,0,0,0,0,0;2,-1,0,1,2,0,0,0,0,0,0,0,100,0,0,0,200,220,0,0,0,0,0,0;3,0,0,1,2,4,1,3,5,1,1,0,150,0,0,0,300,220,0,0,0,0,0,0;4,1,0,2,3,2,2,2,0,1,0,0,200,0,0,0,400,220,0,0,0,300,0,0;5,-1,1,1,2,0,0,0,0,0,0,0,100,0,0,0,200,220,0,0,0,0,0,0;6,0,1,1,3,3,101,1,0,1,0,0,200,0,0,0,300,220,0,0,0,0,600,0",
+      "finalResult": "CG_RESULT_V1|1.0.0|golden-04-terraform|6d22ea0b2798c9b22b1e4951924b35b6a6f1279c9e006818123ab189b7ce915a|0|0|0|0|0,0,0,0,0,0|c44a7954b5dd03513a4027840c733fe3d170b2dd8bfb9d0e5212c76147d0c920"
+    }
+  }
+}
