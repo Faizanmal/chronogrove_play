@@ -152,6 +152,77 @@ namespace Chronogrove.Simulation
         }
     }
 
+    public sealed class WaterLedger
+    {
+        public int Tick;
+        public int InitialLiquidWater;
+        public int InitialStoredWater;
+        public int ExternalGeneration;
+        public int RainfallInput;
+        public int InternalTransfers;
+        public int StorageDelta;
+        public int EvaporationLoss;
+        public int OverflowLoss;
+        public int FinalLiquidWater;
+        public int FinalStoredWater;
+    }
+
+    public sealed class EnergyLedger
+    {
+        public int Tick;
+        public int TotalGenerated;
+        public int TotalDemand;
+        public int TotalAllocated;
+        public int UnallocatedSurplus;
+    }
+
+    public sealed class CausalEvent
+    {
+        public int Tick;
+        public SimulationPhaseId Phase;
+        public int EventId;
+        public string EventType;
+        public int SourceTileIndex;
+        public int TargetTileIndex;
+        public int SourceStructureId;
+        public int BeforeValue;
+        public int AfterValue;
+        public string ReasonCode;
+    }
+
+    public sealed class ObjectiveEvaluationResult
+    {
+        public string Id;
+        public int ObjectiveType;
+        public int TargetTileIndex;
+        public int CurrentValue;
+        public int TargetValue;
+        public bool Passed;
+        public string FailureReason;
+    }
+
+    public sealed class ActiveTickModifiers
+    {
+        public int TempDelta;
+        public int EvapDelta;
+        public int PrecipDelta;
+        public int SpringBoost;
+        public int SunDelta;
+        public int AshDelta;
+        public int WindDirectionOverride = -1;
+        public int WindSpeedOverride = -1;
+        public int EnergyPenaltyPermille;
+        public int SpringReductionPermille;
+    }
+
+    public sealed class SimulationRunOptions
+    {
+        public bool CaptureHashes = true;
+        public bool CaptureSnapshots = true;
+        public bool CaptureTelemetry = false;
+        public int MaxTelemetryEvents = 512;
+    }
+
     public sealed class SimulationState
     {
         public int SchemaVersion;
@@ -170,6 +241,23 @@ namespace Chronogrove.Simulation
         public bool IsCompleteEngine;
         public List<string> Synergies;
         public TileState[] Tiles;
+        public ActiveTickModifiers ActiveModifiers;
+        public bool[] TileEverBurned;
+        public bool[] TileEverBlighted;
+        public bool[] TileEverCollapsed;
+        public int[] MaxMonolithStreak;
+        public int ConnectedIsletCount;
+        public bool AllActiveIsletsConnected;
+        public bool SkyBridgeCarriedFlow;
+        public bool WaterwheelPoweredSettlementOrMonolith;
+        public bool FireQuenchedByWater;
+        public List<WaterLedger> WaterLedgers;
+        public List<EnergyLedger> EnergyLedgers;
+        public List<ObjectiveEvaluationResult> ObjectiveResults;
+        public List<CausalEvent> CausalEvents;
+        public bool CaptureTelemetry;
+        public int MaxTelemetryEvents;
+        public int NextCausalEventId;
     }
 
     public sealed class TickSnapshot
@@ -236,6 +324,10 @@ namespace Chronogrove.Simulation
         public string FinalResultHash;
         public string[] TickHashes;
         public TickSnapshot[] Snapshots;
+        public WaterLedger[] WaterLedgers;
+        public EnergyLedger[] EnergyLedgers;
+        public ObjectiveEvaluationResult[] ObjectiveResults;
+        public CausalEvent[] CausalEvents;
         public SimulationState FinalState;
     }
 }

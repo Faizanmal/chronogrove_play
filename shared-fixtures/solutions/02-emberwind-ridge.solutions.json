@@ -1,0 +1,72 @@
+{
+  "puzzleId": "daily-02-emberwind-ridge",
+  "zeroActions": {
+    "actions": []
+  },
+  "strategyA": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 17,
+        "structureType": 10,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 24,
+        "structureType": 10,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 13,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 19,
+        "structureType": 1,
+        "rotation": 0
+      }
+    ]
+  },
+  "strategyB": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 10,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 25,
+        "structureType": 10,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 19,
+        "structureType": 3,
+        "rotation": 0
+      }
+    ]
+  },
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 13,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 19,
+        "structureType": 1,
+        "rotation": 0
+      }
+    ]
+  }
+}

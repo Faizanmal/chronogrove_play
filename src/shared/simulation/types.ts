@@ -76,7 +76,9 @@ export const StructureType = {
 
 export type StructureTypeValue = (typeof StructureType)[keyof typeof StructureType];
 
-export const VALID_STRUCTURE_VALUES: ReadonlySet<number> = new Set<number>(Object.values(StructureType));
+export const VALID_STRUCTURE_VALUES: ReadonlySet<number> = new Set<number>(
+  Object.values(StructureType)
+);
 
 export const StructureOwnership = {
   None: 0,
@@ -86,6 +88,32 @@ export const StructureOwnership = {
 } as const;
 
 export type StructureOwnershipValue = (typeof StructureOwnership)[keyof typeof StructureOwnership];
+
+export const EventType = {
+  Heatwave: 1,
+  HeavyRainfall: 2,
+  WindShift: 3,
+  WildfireIgnition: 4,
+  ColdWave: 5,
+  VolcanicAsh: 6,
+  BlightOutbreak: 7,
+  Drought: 8,
+  FloodSurge: 9,
+  EnergyDisruption: 10,
+  ResourceDisruption: 11,
+  RecoveryEvent: 12,
+} as const;
+
+export const VALID_EVENT_TYPES: ReadonlySet<number> = new Set<number>(Object.values(EventType));
+
+export const ObjectiveType = {
+  SettlementStability: 1,
+  LushTileCount: 2,
+  ZeroActiveFire: 3,
+  TileNeverBurned: 4,
+  MonolithStreak: 5,
+  AllIsletsConnected: 6,
+} as const;
 
 export type StructureDefinition = {
   readonly structureType: StructureTypeValue;
@@ -252,6 +280,7 @@ export type ScheduledEvent = {
   readonly tileIndex: number;
   readonly paramA: number;
   readonly paramB: number;
+  readonly duration?: number;
 };
 
 export type VictoryObjective = {
@@ -365,6 +394,64 @@ export type ActionValidationResult = {
   readonly message: string;
 };
 
+export type WaterLedger = {
+  readonly tick: number;
+  readonly initialLiquidWater: number;
+  readonly initialStoredWater: number;
+  readonly externalGeneration: number;
+  readonly rainfallInput: number;
+  readonly internalTransfers: number;
+  readonly storageDelta: number;
+  readonly evaporationLoss: number;
+  readonly overflowLoss: number;
+  readonly finalLiquidWater: number;
+  readonly finalStoredWater: number;
+};
+
+export type EnergyLedger = {
+  readonly tick: number;
+  readonly totalGenerated: number;
+  readonly totalDemand: number;
+  readonly totalAllocated: number;
+  readonly unallocatedSurplus: number;
+};
+
+export type CausalEvent = {
+  readonly tick: number;
+  readonly phase: SimulationPhaseId;
+  readonly eventId: number;
+  readonly eventType: string;
+  readonly sourceTileIndex: number;
+  readonly targetTileIndex: number;
+  readonly sourceStructureId: number;
+  readonly beforeValue: number;
+  readonly afterValue: number;
+  readonly reasonCode: string;
+};
+
+export type ObjectiveEvaluationResult = {
+  readonly id: string;
+  readonly objectiveType: number;
+  readonly targetTileIndex: number;
+  readonly currentValue: number;
+  readonly targetValue: number;
+  readonly passed: boolean;
+  readonly failureReason: string;
+};
+
+export type ActiveTickModifiers = {
+  tempDelta: number;
+  evapDelta: number;
+  precipDelta: number;
+  springBoost: number;
+  sunDelta: number;
+  ashDelta: number;
+  windDirectionOverride: number; // -1 if none
+  windSpeedOverride: number; // -1 if none
+  energyPenaltyPermille: number;
+  springReductionPermille: number;
+};
+
 export type PlanningState = {
   readonly schemaVersion: number;
   readonly rulesVersion: string;
@@ -396,6 +483,24 @@ export type SimulationState = {
   isCompleteEngine: boolean;
   synergies: string[];
   tiles: TileState[];
+  // Phase 03 deterministic tracking (auxiliary to canonical state)
+  activeModifiers: ActiveTickModifiers;
+  tileEverBurned: boolean[];
+  tileEverBlighted: boolean[];
+  tileEverCollapsed: boolean[];
+  maxMonolithStreak: number[];
+  connectedIsletCount: number;
+  allActiveIsletsConnected: boolean;
+  skyBridgeCarriedFlow: boolean;
+  waterwheelPoweredSettlementOrMonolith: boolean;
+  fireQuenchedByWater: boolean;
+  waterLedgers: WaterLedger[];
+  energyLedgers: EnergyLedger[];
+  objectiveResults: ObjectiveEvaluationResult[];
+  causalEvents: CausalEvent[];
+  captureTelemetry: boolean;
+  maxTelemetryEvents: number;
+  nextCausalEventId: number;
 };
 
 export type TickSnapshot = {
@@ -416,6 +521,13 @@ export type ScoreBreakdown = {
   readonly synergy: number;
 };
 
+export type SimulationRunOptions = {
+  readonly captureHashes?: boolean;
+  readonly captureSnapshots?: boolean;
+  readonly captureTelemetry?: boolean;
+  readonly maxTelemetryEvents?: number;
+};
+
 export type SimulationResult = {
   readonly schemaVersion: number;
   readonly hashVersion: number;
@@ -432,6 +544,10 @@ export type SimulationResult = {
   readonly finalResultHash: string;
   readonly tickHashes: readonly string[];
   readonly snapshots: readonly TickSnapshot[];
+  readonly waterLedgers: readonly WaterLedger[];
+  readonly energyLedgers: readonly EnergyLedger[];
+  readonly objectiveResults: readonly ObjectiveEvaluationResult[];
+  readonly causalEvents: readonly CausalEvent[];
   readonly finalState: SimulationState;
 };
 

@@ -1,0 +1,311 @@
+{
+  "name": "14-settlement-permanent-collapse",
+  "description": "Settlement hitting stability 0 remains permanently collapsed even if later tick receives water/power",
+  "puzzle": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "p3-14-collapse",
+    "radius": 1,
+    "totalTicks": 3,
+    "maxAP": 4,
+    "seed": 12345,
+    "initialEnvironment": {
+      "baseTemperature": 220,
+      "windDirection": 0,
+      "windSpeed": 200,
+      "sunlight": 900,
+      "precipitation": 0,
+      "evaporationRate": 50,
+      "ashDensity": 0
+    },
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 3
+      },
+      {
+        "structureType": 2,
+        "count": 2
+      },
+      {
+        "structureType": 3,
+        "count": 2
+      },
+      {
+        "structureType": 4,
+        "count": 2
+      },
+      {
+        "structureType": 5,
+        "count": 2
+      },
+      {
+        "structureType": 6,
+        "count": 2
+      },
+      {
+        "structureType": 7,
+        "count": 2
+      },
+      {
+        "structureType": 8,
+        "count": 2
+      },
+      {
+        "structureType": 9,
+        "count": 2
+      },
+      {
+        "structureType": 10,
+        "count": 2
+      },
+      {
+        "structureType": 11,
+        "count": 2
+      }
+    ],
+    "tiles": [
+      {
+        "q": 0,
+        "r": -1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": -1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 101,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 0,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 150
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      }
+    ],
+    "events": [],
+    "objectives": [
+      {
+        "id": "obj_s",
+        "objectiveType": 1,
+        "targetTileIndex": 3,
+        "threshold": 100
+      }
+    ]
+  },
+  "actionSequence": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "p3-14-collapse",
+    "actions": []
+  },
+  "expected": {
+    "puzzleDigest": "606128b8ae4b2c71be2b5d966de7eaaa2e21359252773630508ae23ce9fda651",
+    "planningStateHash": "316346fc5eaf0dd88513dbfac627e0c00b5ff4f5c48c2e9251afafafd7a2afe7",
+    "tickHashes": [
+      "b41bb326dd2a4ad31b08ebffefb9073da7b3923ef040b2981f55ac753400aedd",
+      "f324067bb6dcbd7811995f4e46dc963fe4372487ac1bab79d586b69258be1098",
+      "fbf29545da9abf8b89e1473f3efba2c937da09f55f789031eb31c120644d0024"
+    ],
+    "finalStateHash": "fbf29545da9abf8b89e1473f3efba2c937da09f55f789031eb31c120644d0024",
+    "finalResultHash": "f793365a1b8c8f4b664385c58a5aef3f4da5678d71044b649f41f55d876aae66",
+    "isCompleteEngine": true,
+    "victory": false,
+    "crowns": 0,
+    "totalScore": 0,
+    "scoreBreakdown": {
+      "baseVictory": 0,
+      "efficiency": 0,
+      "biodiversity": 0,
+      "vegetation": 0,
+      "infrastructure": 0,
+      "synergy": 0
+    },
+    "synergies": [],
+    "objectiveResults": [
+      {
+        "id": "obj_s",
+        "objectiveType": 1,
+        "targetTileIndex": 3,
+        "currentValue": 0,
+        "targetValue": 100,
+        "passed": false,
+        "failureReason": "SETTLEMENT_COLLAPSED_PERMANENTLY"
+      }
+    ],
+    "waterLedgers": [
+      {
+        "tick": 1,
+        "initialLiquidWater": 0,
+        "initialStoredWater": 0,
+        "externalGeneration": 0,
+        "rainfallInput": 0,
+        "internalTransfers": 0,
+        "storageDelta": 0,
+        "evaporationLoss": 0,
+        "overflowLoss": 0,
+        "finalLiquidWater": 0,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 2,
+        "initialLiquidWater": 0,
+        "initialStoredWater": 0,
+        "externalGeneration": 0,
+        "rainfallInput": 0,
+        "internalTransfers": 0,
+        "storageDelta": 0,
+        "evaporationLoss": 0,
+        "overflowLoss": 0,
+        "finalLiquidWater": 0,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 3,
+        "initialLiquidWater": 0,
+        "initialStoredWater": 0,
+        "externalGeneration": 0,
+        "rainfallInput": 0,
+        "internalTransfers": 0,
+        "storageDelta": 0,
+        "evaporationLoss": 0,
+        "overflowLoss": 0,
+        "finalLiquidWater": 0,
+        "finalStoredWater": 0
+      }
+    ],
+    "energyLedgers": [
+      {
+        "tick": 1,
+        "totalGenerated": 0,
+        "totalDemand": 200,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      },
+      {
+        "tick": 2,
+        "totalGenerated": 0,
+        "totalDemand": 200,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      },
+      {
+        "tick": 3,
+        "totalGenerated": 0,
+        "totalDemand": 200,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      }
+    ],
+    "causalEventCount": 1
+  }
+}

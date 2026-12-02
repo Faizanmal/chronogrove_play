@@ -1,0 +1,355 @@
+{
+  "name": "02-aqueduct-and-cistern-buffering",
+  "description": "Aqueduct channels spring into Cistern which stores surplus and releases during Drought",
+  "puzzle": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "p3-02-cistern-buffer",
+    "radius": 1,
+    "totalTicks": 4,
+    "maxAP": 6,
+    "seed": 12345,
+    "initialEnvironment": {
+      "baseTemperature": 220,
+      "windDirection": 0,
+      "windSpeed": 200,
+      "sunlight": 900,
+      "precipitation": 0,
+      "evaporationRate": 50,
+      "ashDensity": 0
+    },
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 3
+      },
+      {
+        "structureType": 2,
+        "count": 2
+      },
+      {
+        "structureType": 3,
+        "count": 2
+      },
+      {
+        "structureType": 4,
+        "count": 2
+      },
+      {
+        "structureType": 5,
+        "count": 2
+      },
+      {
+        "structureType": 6,
+        "count": 2
+      },
+      {
+        "structureType": 7,
+        "count": 2
+      },
+      {
+        "structureType": 8,
+        "count": 2
+      },
+      {
+        "structureType": 9,
+        "count": 2
+      },
+      {
+        "structureType": 10,
+        "count": 2
+      },
+      {
+        "structureType": 11,
+        "count": 2
+      }
+    ],
+    "tiles": [
+      {
+        "q": 0,
+        "r": -1,
+        "elevation": 3,
+        "biome": 2,
+        "structureType": 100,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": -1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_drought",
+        "tick": 3,
+        "eventType": 8,
+        "tileIndex": -1,
+        "paramA": 120,
+        "paramB": 0,
+        "duration": 2
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "threshold": 1
+      }
+    ]
+  },
+  "actionSequence": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "p3-02-cistern-buffer",
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 3,
+        "structureType": 1,
+        "rotation": 1
+      },
+      {
+        "type": "place",
+        "tileIndex": 6,
+        "structureType": 2,
+        "rotation": 0
+      }
+    ]
+  },
+  "expected": {
+    "puzzleDigest": "e497057efb3946d44cd6126c5537368f681ea4203d292fa2b4a9e2d8f8bf602b",
+    "planningStateHash": "2c65eec0737b1eb9557c9fce84d0484bff19effb45571ecb3e0e3ce28436ff18",
+    "tickHashes": [
+      "83649d4f36cbad7e17f244fcf37e5a11a0eb78a168b31ac2131fbf1cd3cfaabe",
+      "c2d055e5a9a4eaf0aefa0e8e98f7f756274ac53592ff457707ae98f1b40fd3bf",
+      "bc00f884d2f2e54ca56a1cd1b10255bf88438146238cf2f7fa1890898f77d864",
+      "9afc4d3738d260cc23bcb7d1c12c40f500ed9cc192b304ce6f7b514cdc46ea06"
+    ],
+    "finalStateHash": "9afc4d3738d260cc23bcb7d1c12c40f500ed9cc192b304ce6f7b514cdc46ea06",
+    "finalResultHash": "61a3e5f837e323c98416419c95970081f0cb9a970a57987ef465458a9850be8a",
+    "isCompleteEngine": true,
+    "victory": false,
+    "crowns": 0,
+    "totalScore": 0,
+    "scoreBreakdown": {
+      "baseVictory": 0,
+      "efficiency": 0,
+      "biodiversity": 0,
+      "vegetation": 0,
+      "infrastructure": 0,
+      "synergy": 0
+    },
+    "synergies": [],
+    "objectiveResults": [
+      {
+        "id": "obj_lush",
+        "objectiveType": 2,
+        "targetTileIndex": -1,
+        "currentValue": 0,
+        "targetValue": 1,
+        "passed": false,
+        "failureReason": "INSUFFICIENT_LUSH_TILES"
+      }
+    ],
+    "waterLedgers": [
+      {
+        "tick": 1,
+        "initialLiquidWater": 0,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 570,
+        "storageDelta": 0,
+        "evaporationLoss": 174,
+        "overflowLoss": 0,
+        "finalLiquidWater": 426,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 2,
+        "initialLiquidWater": 426,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 710,
+        "storageDelta": 0,
+        "evaporationLoss": 174,
+        "overflowLoss": 0,
+        "finalLiquidWater": 852,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 3,
+        "initialLiquidWater": 852,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 719,
+        "storageDelta": 125,
+        "evaporationLoss": 574,
+        "overflowLoss": 0,
+        "finalLiquidWater": 753,
+        "finalStoredWater": 125
+      },
+      {
+        "tick": 4,
+        "initialLiquidWater": 753,
+        "initialStoredWater": 125,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 570,
+        "storageDelta": 78,
+        "evaporationLoss": 563,
+        "overflowLoss": 0,
+        "finalLiquidWater": 712,
+        "finalStoredWater": 203
+      }
+    ],
+    "energyLedgers": [
+      {
+        "tick": 1,
+        "totalGenerated": 0,
+        "totalDemand": 0,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      },
+      {
+        "tick": 2,
+        "totalGenerated": 0,
+        "totalDemand": 0,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      },
+      {
+        "tick": 3,
+        "totalGenerated": 0,
+        "totalDemand": 0,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      },
+      {
+        "tick": 4,
+        "totalGenerated": 0,
+        "totalDemand": 0,
+        "totalAllocated": 0,
+        "unallocatedSurplus": 0
+      }
+    ],
+    "causalEventCount": 7
+  }
+}

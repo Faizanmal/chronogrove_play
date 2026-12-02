@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Chronogrove.Shared;
+using Chronogrove.Simulation.Systems;
 
 namespace Chronogrove.Simulation
 {
@@ -37,8 +38,7 @@ namespace Chronogrove.Simulation
 
         public void Execute(SimulationState state, PuzzleDefinition puzzle)
         {
-            // Phase 02 foundational framework placeholder.
-            // Full environmental subsystem logic is implemented in Phase 03.
+            // Phase 02 placeholder retained for foundational regression fixtures.
         }
     }
 
@@ -75,15 +75,21 @@ namespace Chronogrove.Simulation
         private readonly ISimulationPhase[] _phases;
         public bool IsCompleteEngine { get; }
 
+        public static ISimulationPhase[] CreatePhase02PlaceholderPipeline()
+        {
+            var phases = new ISimulationPhase[PHASE_ORDER.Length];
+            for (int i = 0; i < PHASE_ORDER.Length; i++)
+            {
+                phases[i] = new PlaceholderSimulationPhase(PHASE_ORDER[i]);
+            }
+            return phases;
+        }
+
         public SimulationEngine(ISimulationPhase[] phases = null)
         {
             if (phases == null)
             {
-                phases = new ISimulationPhase[PHASE_ORDER.Length];
-                for (int i = 0; i < PHASE_ORDER.Length; i++)
-                {
-                    phases[i] = new PlaceholderSimulationPhase(PHASE_ORDER[i]);
-                }
+                phases = EnvironmentalSystems.CreateCompletePhase03Pipeline();
             }
 
             if (phases.Length != PHASE_ORDER.Length)
@@ -108,11 +114,20 @@ namespace Chronogrove.Simulation
         public static SimulationState BeginSimulationFromPlanning(
             PuzzleDefinition puzzle,
             PlanningState planning,
-            bool isCompleteEngine)
+            bool isCompleteEngine,
+            SimulationRunOptions options = null)
         {
             var e = puzzle.initialEnvironment;
-            var tiles = new TileState[planning.Tiles.Length];
-            for (int i = 0; i < planning.Tiles.Length; i++) tiles[i] = planning.Tiles[i].Clone();
+            int n = planning.Tiles.Length;
+            var tiles = new TileState[n];
+            var everBurned = new bool[n];
+            var everBlighted = new bool[n];
+            for (int i = 0; i < n; i++)
+            {
+                tiles[i] = planning.Tiles[i].Clone();
+                everBurned[i] = tiles[i].Fire > 0;
+                everBlighted[i] = tiles[i].Blight > 0;
+            }
 
             return new SimulationState
             {
@@ -142,7 +157,24 @@ namespace Chronogrove.Simulation
                 AnyHazardBreach = false,
                 IsCompleteEngine = isCompleteEngine,
                 Synergies = new List<string>(),
-                Tiles = tiles
+                Tiles = tiles,
+                ActiveModifiers = new ActiveTickModifiers(),
+                TileEverBurned = everBurned,
+                TileEverBlighted = everBlighted,
+                TileEverCollapsed = new bool[n],
+                MaxMonolithStreak = new int[n],
+                ConnectedIsletCount = 1,
+                AllActiveIsletsConnected = true,
+                SkyBridgeCarriedFlow = false,
+                WaterwheelPoweredSettlementOrMonolith = false,
+                FireQuenchedByWater = false,
+                WaterLedgers = new List<WaterLedger>(puzzle.totalTicks),
+                EnergyLedgers = new List<EnergyLedger>(puzzle.totalTicks),
+                ObjectiveResults = new List<ObjectiveEvaluationResult>(),
+                CausalEvents = new List<CausalEvent>(),
+                CaptureTelemetry = options != null && options.CaptureTelemetry,
+                MaxTelemetryEvents = options != null ? options.MaxTelemetryEvents : 512,
+                NextCausalEventId = 1
             };
         }
 
@@ -159,19 +191,25 @@ namespace Chronogrove.Simulation
                 tilesCopy);
         }
 
-        public SimulationRunOutcome Run(PuzzleDefinition puzzle, IReadOnlyList<PlayerAction> actions)
+        public SimulationRunOutcome Run(
+            PuzzleDefinition puzzle,
+            IReadOnlyList<PlayerAction> actions,
+            SimulationRunOptions options = null)
         {
+            bool captureHashes = options == null || options.CaptureHashes;
+            bool captureSnapshots = options == null || options.CaptureSnapshots;
+
             ApplySequenceResult replay = ReplayEngine.ReconstructPlanningState(puzzle, actions);
             if (!replay.Validation.Valid)
             {
                 return new SimulationRunOutcome(false, null, replay.Validation);
             }
 
-            string planningHash = StateHasher.HashPlanningState(replay.State);
-            SimulationState state = BeginSimulationFromPlanning(puzzle, replay.State, IsCompleteEngine);
+            string planningHash = captureHashes ? StateHasher.HashPlanningState(replay.State) : string.Empty;
+            SimulationState state = BeginSimulationFromPlanning(puzzle, replay.State, IsCompleteEngine, options);
 
-            var tickHashes = new string[puzzle.totalTicks];
-            var snapshots = new TickSnapshot[puzzle.totalTicks];
+            var tickHashes = captureHashes ? new string[puzzle.totalTicks] : Array.Empty<string>();
+            var snapshots = captureSnapshots ? new TickSnapshot[puzzle.totalTicks] : Array.Empty<TickSnapshot>();
 
             for (int tick = 1; tick <= puzzle.totalTicks; tick++)
             {
@@ -190,31 +228,43 @@ namespace Chronogrove.Simulation
                         $"Simulation invariant violated at tick {tick}: {violations[0].Code} ({violations[0].Message})");
                 }
 
-                string tickHash = StateHasher.HashSimulationState(state);
-                tickHashes[tick - 1] = tickHash;
-                snapshots[tick - 1] = CaptureSnapshot(state, tickHash);
+                string tickHash = captureHashes ? StateHasher.HashSimulationState(state) : string.Empty;
+                if (captureHashes) tickHashes[tick - 1] = tickHash;
+                if (captureSnapshots) snapshots[tick - 1] = CaptureSnapshot(state, tickHash);
             }
 
-            string finalStateHash = tickHashes.Length > 0
-                ? tickHashes[tickHashes.Length - 1]
-                : StateHasher.HashSimulationState(state);
+            string finalStateHash = captureHashes
+                ? (tickHashes.Length > 0 ? tickHashes[tickHashes.Length - 1] : StateHasher.HashSimulationState(state))
+                : string.Empty;
 
-            // Incomplete engine MUST NEVER grant victory or ranked scores.
-            var zeroScore = new ScoreBreakdown();
-            const bool victory = false;
-            const int crowns = 0;
-            const int totalScore = 0;
+            ObjectiveEvaluationResult[] objResults = IsCompleteEngine
+                ? EnvironmentalSystems.EvaluateObjectives(state, puzzle)
+                : Array.Empty<ObjectiveEvaluationResult>();
+            state.ObjectiveResults.AddRange(objResults);
 
-            string finalResultHash = StateHasher.HashFinalResult(
-                state.RulesVersion,
-                state.PuzzleId,
-                state.PuzzleDigest,
-                IsCompleteEngine,
-                victory,
-                crowns,
-                totalScore,
-                zeroScore,
-                finalStateHash);
+            bool victory = IsCompleteEngine && objResults.Length > 0;
+            if (victory)
+            {
+                for (int i = 0; i < objResults.Length; i++)
+                {
+                    if (!objResults[i].Passed) { victory = false; break; }
+                }
+            }
+
+            var (scoreBreakdown, totalScore, crowns) = EnvironmentalSystems.ComputeBoundedScore(state, victory);
+
+            string finalResultHash = captureHashes
+                ? StateHasher.HashFinalResult(
+                    state.RulesVersion,
+                    state.PuzzleId,
+                    state.PuzzleDigest,
+                    IsCompleteEngine,
+                    victory,
+                    crowns,
+                    totalScore,
+                    scoreBreakdown,
+                    finalStateHash)
+                : string.Empty;
 
             var result = new SimulationResult
             {
@@ -227,12 +277,16 @@ namespace Chronogrove.Simulation
                 Victory = victory,
                 Crowns = crowns,
                 TotalScore = totalScore,
-                ScoreBreakdown = zeroScore,
+                ScoreBreakdown = scoreBreakdown,
                 PlanningStateHash = planningHash,
                 FinalStateHash = finalStateHash,
                 FinalResultHash = finalResultHash,
                 TickHashes = tickHashes,
                 Snapshots = snapshots,
+                WaterLedgers = state.WaterLedgers.ToArray(),
+                EnergyLedgers = state.EnergyLedgers.ToArray(),
+                ObjectiveResults = objResults,
+                CausalEvents = state.CausalEvents.ToArray(),
                 FinalState = state
             };
 

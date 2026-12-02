@@ -6,4 +6,5 @@ export * from './canonicalSerializer.ts';
 export * from './stateHasher.ts';
 export * from './actionEngine.ts';
 export * from './invariantValidator.ts';
+export * from './systems/environmentalSystems.ts';
 export * from './simulationEngine.ts';

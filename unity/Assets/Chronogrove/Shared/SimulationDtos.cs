@@ -51,6 +51,7 @@ namespace Chronogrove.Shared
         public int tileIndex;
         public int paramA;
         public int paramB;
+        public int duration;
     }
 
     [Serializable]

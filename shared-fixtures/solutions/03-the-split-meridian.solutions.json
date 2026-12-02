@@ -1,0 +1,120 @@
+{
+  "puzzleId": "daily-03-split-meridian",
+  "zeroActions": {
+    "actions": []
+  },
+  "strategyA": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 36,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 44,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 37,
+        "structureType": 9,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 29,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 31,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 39,
+        "structureType": 6,
+        "rotation": 0
+      }
+    ]
+  },
+  "strategyB": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 36,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 37,
+        "structureType": 9,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 41,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 29,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 31,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 39,
+        "structureType": 6,
+        "rotation": 0
+      }
+    ]
+  },
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 36,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 41,
+        "structureType": 5,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 29,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 31,
+        "structureType": 11,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 39,
+        "structureType": 6,
+        "rotation": 0
+      }
+    ]
+  }
+}

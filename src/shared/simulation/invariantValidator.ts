@@ -27,6 +27,48 @@ export function validateSimulationInvariants(state: SimulationState): readonly I
     }
   }
 
+  // Exact WaterLedger conservation check
+  const latestWater = state.waterLedgers[state.waterLedgers.length - 1];
+  if (latestWater && latestWater.tick === state.tick) {
+    const lhs = latestWater.finalLiquidWater + latestWater.finalStoredWater;
+    const rhs =
+      latestWater.initialLiquidWater +
+      latestWater.initialStoredWater +
+      latestWater.externalGeneration +
+      latestWater.rainfallInput -
+      latestWater.evaporationLoss -
+      latestWater.overflowLoss;
+    if (lhs !== rhs) {
+      violations.push({
+        code: 'INV_WATER_CONSERVATION',
+        tileIndex: -1,
+        message: `Tick ${state.tick}: end(${lhs}) !== expected(${rhs})`,
+      });
+    }
+  }
+
+  // Exact EnergyLedger conservation check
+  const latestEnergy = state.energyLedgers[state.energyLedgers.length - 1];
+  if (latestEnergy && latestEnergy.tick === state.tick) {
+    if (
+      latestEnergy.totalAllocated + latestEnergy.unallocatedSurplus !==
+      latestEnergy.totalGenerated
+    ) {
+      violations.push({
+        code: 'INV_ENERGY_CONSERVATION',
+        tileIndex: -1,
+        message: `Tick ${state.tick}: alloc(${latestEnergy.totalAllocated}) + surplus(${latestEnergy.unallocatedSurplus}) !== gen(${latestEnergy.totalGenerated})`,
+      });
+    }
+    if (latestEnergy.totalAllocated > latestEnergy.totalGenerated) {
+      violations.push({
+        code: 'INV_ENERGY_OVERALLOCATED',
+        tileIndex: -1,
+        message: `Tick ${state.tick}: alloc(${latestEnergy.totalAllocated}) > gen(${latestEnergy.totalGenerated})`,
+      });
+    }
+  }
+
   for (let i = 0; i < state.tiles.length; i++) {
     const t = state.tiles[i];
     if (!t) continue;

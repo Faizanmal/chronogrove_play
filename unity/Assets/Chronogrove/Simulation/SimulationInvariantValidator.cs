@@ -36,6 +36,36 @@ namespace Chronogrove.Simulation
                 }
             }
 
+            if (state.WaterLedgers != null && state.WaterLedgers.Count > 0)
+            {
+                WaterLedger wl = state.WaterLedgers[state.WaterLedgers.Count - 1];
+                if (wl.Tick == state.Tick)
+                {
+                    int lhs = wl.FinalLiquidWater + wl.FinalStoredWater;
+                    int rhs = wl.InitialLiquidWater + wl.InitialStoredWater + wl.ExternalGeneration + wl.RainfallInput - wl.EvaporationLoss - wl.OverflowLoss;
+                    if (lhs != rhs)
+                    {
+                        violations.Add(new InvariantViolation("INV_WATER_CONSERVATION", -1, $"Tick {state.Tick}: end({lhs}) != expected({rhs})"));
+                    }
+                }
+            }
+
+            if (state.EnergyLedgers != null && state.EnergyLedgers.Count > 0)
+            {
+                EnergyLedger el = state.EnergyLedgers[state.EnergyLedgers.Count - 1];
+                if (el.Tick == state.Tick)
+                {
+                    if (el.TotalAllocated + el.UnallocatedSurplus != el.TotalGenerated)
+                    {
+                        violations.Add(new InvariantViolation("INV_ENERGY_CONSERVATION", -1, $"Tick {state.Tick}: alloc({el.TotalAllocated})+surplus({el.UnallocatedSurplus}) != gen({el.TotalGenerated})"));
+                    }
+                    if (el.TotalAllocated > el.TotalGenerated)
+                    {
+                        violations.Add(new InvariantViolation("INV_ENERGY_OVERALLOCATED", -1, $"Tick {state.Tick}: alloc({el.TotalAllocated}) > gen({el.TotalGenerated})"));
+                    }
+                }
+            }
+
             for (int i = 0; i < state.Tiles.Length; i++)
             {
                 TileState t = state.Tiles[i];

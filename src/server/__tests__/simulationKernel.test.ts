@@ -9,6 +9,7 @@ import {
   applyActionSequence,
   cellCountForRadius,
   clampInt,
+  createDefaultPhase02Pipeline,
   createPlanningState,
   DeterministicRng,
   divTrunc,
@@ -240,9 +241,29 @@ void describe('HexGrid Topology & Canonical Ordering', async () => {
   });
 });
 
-void describe('Portable SHA-256 Parity with Node crypto', async () => {
-  await it('matches node:crypto SHA-256 identically for empty, ASCII, and canonical strings', () => {
-    const samples = ['', 'chronogrove', 'CG_PUZZLE_V1|1.0.0|test|1|2|6|123456789'];
+void describe('Portable SHA-256 Parity with Node crypto & NIST Vectors', async () => {
+  await it('matches NIST FIPS 180-4 vectors, empty input, and 55/56/64-byte boundaries', () => {
+    assert.equal(
+      sha256Utf8Hex(''),
+      'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+    );
+    assert.equal(
+      sha256Utf8Hex('abc'),
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+    );
+    assert.equal(
+      sha256Utf8Hex('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq'),
+      '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1'
+    );
+    const samples = [
+      'a'.repeat(55),
+      'a'.repeat(56),
+      'a'.repeat(63),
+      'a'.repeat(64),
+      'a'.repeat(65),
+      'chronogrove',
+      'CG_PUZZLE_V1|1.0.0|test|1|2|6|123456789',
+    ];
     for (const s of samples) {
       const expected = createHash('sha256').update(s, 'utf8').digest('hex');
       assert.equal(sha256Utf8Hex(s), expected);
@@ -250,7 +271,7 @@ void describe('Portable SHA-256 Parity with Node crypto', async () => {
   });
 });
 
-void describe('Shared Golden Fixtures Conformance', async () => {
+void describe('Shared Golden Fixtures Conformance (Phase 02 Foundational)', async () => {
   const goldenDir = path.join(FIXTURES_ROOT, 'golden');
   const goldenFiles = fs
     .readdirSync(goldenDir)
@@ -261,7 +282,7 @@ void describe('Shared Golden Fixtures Conformance', async () => {
     assert.ok(goldenFiles.length >= 5);
   });
 
-  const engine = new SimulationEngine();
+  const engine = new SimulationEngine(createDefaultPhase02Pipeline());
 
   for (const fileName of goldenFiles) {
     await it(`passes golden fixture ${fileName}`, () => {

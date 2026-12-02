@@ -1,0 +1,78 @@
+{
+  "puzzleId": "daily-01-parched-terrace",
+  "zeroActions": {
+    "actions": []
+  },
+  "strategyA": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 11,
+        "structureType": 1,
+        "rotation": 1
+      },
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 3,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 19,
+        "structureType": 7,
+        "rotation": 0
+      }
+    ]
+  },
+  "strategyB": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 11,
+        "structureType": 1,
+        "rotation": 1
+      },
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 2,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 12,
+        "structureType": 4,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 19,
+        "structureType": 6,
+        "rotation": 0
+      }
+    ]
+  },
+  "plausibleFail": {
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 11,
+        "structureType": 1,
+        "rotation": 1
+      },
+      {
+        "type": "place",
+        "tileIndex": 18,
+        "structureType": 2,
+        "rotation": 0
+      },
+      {
+        "type": "place",
+        "tileIndex": 24,
+        "structureType": 7,
+        "rotation": 0
+      }
+    ]
+  }
+}

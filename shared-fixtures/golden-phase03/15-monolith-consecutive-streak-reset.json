@@ -1,0 +1,349 @@
+{
+  "name": "15-monolith-consecutive-streak-reset",
+  "description": "AncientMonolith builds streak when water>=300 & energy>=400, resets on EnergyDisruption",
+  "puzzle": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "p3-15-monolith-streak",
+    "radius": 1,
+    "totalTicks": 4,
+    "maxAP": 6,
+    "seed": 12345,
+    "initialEnvironment": {
+      "baseTemperature": 220,
+      "windDirection": 0,
+      "windSpeed": 200,
+      "sunlight": 900,
+      "precipitation": 0,
+      "evaporationRate": 50,
+      "ashDensity": 0
+    },
+    "inventory": [
+      {
+        "structureType": 1,
+        "count": 3
+      },
+      {
+        "structureType": 2,
+        "count": 2
+      },
+      {
+        "structureType": 3,
+        "count": 2
+      },
+      {
+        "structureType": 4,
+        "count": 2
+      },
+      {
+        "structureType": 5,
+        "count": 2
+      },
+      {
+        "structureType": 6,
+        "count": 2
+      },
+      {
+        "structureType": 7,
+        "count": 2
+      },
+      {
+        "structureType": 8,
+        "count": 2
+      },
+      {
+        "structureType": 9,
+        "count": 2
+      },
+      {
+        "structureType": 10,
+        "count": 2
+      },
+      {
+        "structureType": 11,
+        "count": 2
+      }
+    ],
+    "tiles": [
+      {
+        "q": 0,
+        "r": -1,
+        "elevation": 3,
+        "biome": 2,
+        "structureType": 100,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 600,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": -1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 102,
+        "structureOwnership": 1,
+        "structureRotation": 0,
+        "water": 600,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "elevation": 3,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": -1,
+        "r": 1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      },
+      {
+        "q": 0,
+        "r": 1,
+        "elevation": 2,
+        "biome": 2,
+        "structureType": 0,
+        "structureOwnership": 0,
+        "structureRotation": 0,
+        "water": 0,
+        "moisture": 150,
+        "fertility": 300,
+        "temperature": 220,
+        "fire": 0,
+        "blight": 0,
+        "biodiversity": 0,
+        "storedWater": 0,
+        "stability": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_blackout",
+        "tick": 3,
+        "eventType": 10,
+        "tileIndex": -1,
+        "paramA": 800,
+        "paramB": 0,
+        "duration": 1
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj_m",
+        "objectiveType": 5,
+        "targetTileIndex": 3,
+        "threshold": 2
+      }
+    ]
+  },
+  "actionSequence": {
+    "schemaVersion": 1,
+    "rulesVersion": "1.0.0",
+    "puzzleId": "p3-15-monolith-streak",
+    "actions": [
+      {
+        "type": "place",
+        "tileIndex": 4,
+        "structureType": 4,
+        "rotation": 0
+      }
+    ]
+  },
+  "expected": {
+    "puzzleDigest": "8187741bfba08adc7cb77f9dbafd65cc3e26b85fb04d1dc986c592030e3e4940",
+    "planningStateHash": "3bbce1a7d445c3b22b8e461ac9de114afd62f73850dea38b09a7053dc1eec64b",
+    "tickHashes": [
+      "5c7a1c7a33f9eeccc077aa70f963e55a9c72319c672e3a1a64e8b5b17988da3d",
+      "1b3320f66ec5b1f8633a22a00111ee2263efb58cb79752b2a0a99e58d604a453",
+      "f9abf52c2aa13ebde92e41133a82071d3fa8bd69106899de278773d174110bfc",
+      "fe5f7c113631fd29f66a43f69d336214a3c8980cafe56161c7c98de00f19bc94"
+    ],
+    "finalStateHash": "fe5f7c113631fd29f66a43f69d336214a3c8980cafe56161c7c98de00f19bc94",
+    "finalResultHash": "17d38d0134c3dbdffb85726adc99a0d46466dd88c68a7add313feee9d872e464",
+    "isCompleteEngine": true,
+    "victory": true,
+    "crowns": 2,
+    "totalScore": 6908,
+    "scoreBreakdown": {
+      "baseVictory": 4000,
+      "efficiency": 1666,
+      "biodiversity": 171,
+      "vegetation": 321,
+      "infrastructure": 750,
+      "synergy": 0
+    },
+    "synergies": [],
+    "objectiveResults": [
+      {
+        "id": "obj_m",
+        "objectiveType": 5,
+        "targetTileIndex": 3,
+        "currentValue": 2,
+        "targetValue": 2,
+        "passed": true,
+        "failureReason": ""
+      }
+    ],
+    "waterLedgers": [
+      {
+        "tick": 1,
+        "initialLiquidWater": 1200,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 1300,
+        "storageDelta": 0,
+        "evaporationLoss": 300,
+        "overflowLoss": 0,
+        "finalLiquidWater": 1500,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 2,
+        "initialLiquidWater": 1500,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 818,
+        "storageDelta": 0,
+        "evaporationLoss": 300,
+        "overflowLoss": 0,
+        "finalLiquidWater": 1800,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 3,
+        "initialLiquidWater": 1800,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 962,
+        "storageDelta": 0,
+        "evaporationLoss": 300,
+        "overflowLoss": 0,
+        "finalLiquidWater": 2100,
+        "finalStoredWater": 0
+      },
+      {
+        "tick": 4,
+        "initialLiquidWater": 2100,
+        "initialStoredWater": 0,
+        "externalGeneration": 600,
+        "rainfallInput": 0,
+        "internalTransfers": 1187,
+        "storageDelta": 0,
+        "evaporationLoss": 300,
+        "overflowLoss": 0,
+        "finalLiquidWater": 2400,
+        "finalStoredWater": 0
+      }
+    ],
+    "energyLedgers": [
+      {
+        "tick": 1,
+        "totalGenerated": 465,
+        "totalDemand": 400,
+        "totalAllocated": 400,
+        "unallocatedSurplus": 65
+      },
+      {
+        "tick": 2,
+        "totalGenerated": 465,
+        "totalDemand": 400,
+        "totalAllocated": 400,
+        "unallocatedSurplus": 65
+      },
+      {
+        "tick": 3,
+        "totalGenerated": 93,
+        "totalDemand": 400,
+        "totalAllocated": 93,
+        "unallocatedSurplus": 0
+      },
+      {
+        "tick": 4,
+        "totalGenerated": 465,
+        "totalDemand": 400,
+        "totalAllocated": 400,
+        "unallocatedSurplus": 65
+      }
+    ],
+    "causalEventCount": 24
+  }
+}

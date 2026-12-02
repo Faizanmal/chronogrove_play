@@ -2,15 +2,20 @@ import { reconstructPlanningState } from './actionEngine.ts';
 import { validateSimulationInvariants } from './invariantValidator.ts';
 import { hashFinalResult, hashPlanningState, hashSimulationState } from './stateHasher.ts';
 import {
+  computeBoundedScore,
+  createCompletePhase03Pipeline,
+  evaluateObjectives,
+} from './systems/environmentalSystems.ts';
+import {
   CURRENT_HASH_VERSION,
   CURRENT_SCHEMA_VERSION,
   type ActionValidationResult,
   type PlanningState,
   type PuzzleDefinition,
-  type ScoreBreakdown,
   type SimulationPhase,
   type SimulationPhaseId,
   type SimulationResult,
+  type SimulationRunOptions,
   type SimulationState,
   type TickSnapshot,
 } from './types.ts';
@@ -33,8 +38,7 @@ function createPlaceholderPhase(id: SimulationPhaseId): SimulationPhase {
     id,
     isImplemented: false,
     execute(): void {
-      // Phase 02 foundational framework placeholder.
-      // Full environmental subsystem logic is implemented in Phase 03.
+      // Phase 02 placeholder retained for foundational regression fixtures.
     },
   };
 }
@@ -46,9 +50,11 @@ export function createDefaultPhase02Pipeline(): readonly SimulationPhase[] {
 export function beginSimulationFromPlanning(
   puzzle: PuzzleDefinition,
   planning: PlanningState,
-  isCompleteEngine: boolean
+  isCompleteEngine: boolean,
+  options?: SimulationRunOptions
 ): SimulationState {
   const e = puzzle.initialEnvironment;
+  const cellCount = planning.tiles.length;
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     rulesVersion: planning.rulesVersion,
@@ -76,6 +82,34 @@ export function beginSimulationFromPlanning(
     isCompleteEngine,
     synergies: [],
     tiles: planning.tiles.map((t) => ({ ...t })),
+    activeModifiers: {
+      tempDelta: 0,
+      evapDelta: 0,
+      precipDelta: 0,
+      springBoost: 0,
+      sunDelta: 0,
+      ashDelta: 0,
+      windDirectionOverride: -1,
+      windSpeedOverride: -1,
+      energyPenaltyPermille: 0,
+      springReductionPermille: 0,
+    },
+    tileEverBurned: planning.tiles.map((t) => t.fire > 0),
+    tileEverBlighted: planning.tiles.map((t) => t.blight > 0),
+    tileEverCollapsed: new Array<boolean>(cellCount).fill(false),
+    maxMonolithStreak: new Array<number>(cellCount).fill(0),
+    connectedIsletCount: 1,
+    allActiveIsletsConnected: true,
+    skyBridgeCarriedFlow: false,
+    waterwheelPoweredSettlementOrMonolith: false,
+    fireQuenchedByWater: false,
+    waterLedgers: [],
+    energyLedgers: [],
+    objectiveResults: [],
+    causalEvents: [],
+    captureTelemetry: options?.captureTelemetry === true,
+    maxTelemetryEvents: options?.maxTelemetryEvents ?? 512,
+    nextCausalEventId: 1,
   };
 }
 
@@ -96,13 +130,14 @@ export type SimulationRunOutcome =
 
 /**
  * Orchestrates deterministic action replay + 10-phase tick progression.
- * Explicitly prevents incomplete engines from producing victory or ranked scores.
+ * Defaults to the complete Phase 03 environmental pipeline (isCompleteEngine = true).
+ * Incomplete pipelines fail closed (victory = false, totalScore = 0).
  */
 export class SimulationEngine {
   private readonly phases: readonly SimulationPhase[];
   public readonly isCompleteEngine: boolean;
 
-  constructor(phases: readonly SimulationPhase[] = createDefaultPhase02Pipeline()) {
+  constructor(phases: readonly SimulationPhase[] = createCompletePhase03Pipeline()) {
     if (phases.length !== SIMULATION_PHASE_ORDER.length) {
       throw new Error(
         `SimulationEngine requires exactly ${SIMULATION_PHASE_ORDER.length} ordered phases`
@@ -119,14 +154,21 @@ export class SimulationEngine {
     this.isCompleteEngine = phases.every((p) => p.isImplemented);
   }
 
-  public run(puzzle: PuzzleDefinition, rawActions: readonly unknown[]): SimulationRunOutcome {
+  public run(
+    puzzle: PuzzleDefinition,
+    rawActions: readonly unknown[],
+    options?: SimulationRunOptions
+  ): SimulationRunOutcome {
+    const captureHashes = options?.captureHashes !== false;
+    const captureSnapshots = options?.captureSnapshots !== false;
+
     const replay = reconstructPlanningState(puzzle, rawActions);
     if (!replay.validation.valid) {
       return { ok: false, validation: replay.validation };
     }
 
-    const planningStateHash = hashPlanningState(replay.state);
-    const state = beginSimulationFromPlanning(puzzle, replay.state, this.isCompleteEngine);
+    const planningStateHash = captureHashes ? hashPlanningState(replay.state) : '';
+    const state = beginSimulationFromPlanning(puzzle, replay.state, this.isCompleteEngine, options);
 
     const tickHashes: string[] = [];
     const snapshots: TickSnapshot[] = [];
@@ -147,38 +189,42 @@ export class SimulationEngine {
         );
       }
 
-      const tickHash = hashSimulationState(state);
-      tickHashes.push(tickHash);
-      snapshots.push(captureTickSnapshot(state, tickHash));
+      const tickHash = captureHashes ? hashSimulationState(state) : '';
+      if (captureHashes) {
+        tickHashes.push(tickHash);
+      }
+      if (captureSnapshots) {
+        snapshots.push(captureTickSnapshot(state, tickHash));
+      }
     }
 
-    const finalStateHash = tickHashes[tickHashes.length - 1] ?? hashSimulationState(state);
+    const finalStateHash = captureHashes
+      ? (tickHashes[tickHashes.length - 1] ?? hashSimulationState(state))
+      : '';
 
-    // Incomplete engine MUST NEVER grant victory or a ranked score.
-    const zeroBreakdown: ScoreBreakdown = {
-      baseVictory: 0,
-      efficiency: 0,
-      biodiversity: 0,
-      vegetation: 0,
-      infrastructure: 0,
-      synergy: 0,
-    };
+    const objectiveResults = this.isCompleteEngine ? evaluateObjectives(state, puzzle) : [];
+    state.objectiveResults = objectiveResults;
 
-    const victory = false;
-    const crowns = 0;
-    const totalScore = 0;
+    const victory =
+      this.isCompleteEngine &&
+      objectiveResults.length > 0 &&
+      objectiveResults.every((o) => o.passed);
 
-    const finalResultHash = hashFinalResult({
-      rulesVersion: state.rulesVersion,
-      puzzleId: state.puzzleId,
-      puzzleDigest: state.puzzleDigest,
-      isCompleteEngine: this.isCompleteEngine,
-      victory,
-      crowns,
-      totalScore,
-      scoreBreakdown: zeroBreakdown,
-      finalStateHash,
-    });
+    const { scoreBreakdown, totalScore, crowns } = computeBoundedScore(state, victory);
+
+    const finalResultHash = captureHashes
+      ? hashFinalResult({
+          rulesVersion: state.rulesVersion,
+          puzzleId: state.puzzleId,
+          puzzleDigest: state.puzzleDigest,
+          isCompleteEngine: this.isCompleteEngine,
+          victory,
+          crowns,
+          totalScore,
+          scoreBreakdown,
+          finalStateHash,
+        })
+      : '';
 
     return {
       ok: true,
@@ -192,12 +238,16 @@ export class SimulationEngine {
         victory,
         crowns,
         totalScore,
-        scoreBreakdown: zeroBreakdown,
+        scoreBreakdown,
         planningStateHash,
         finalStateHash,
         finalResultHash,
         tickHashes,
         snapshots,
+        waterLedgers: state.waterLedgers,
+        energyLedgers: state.energyLedgers,
+        objectiveResults,
+        causalEvents: state.causalEvents,
         finalState: state,
       },
     };

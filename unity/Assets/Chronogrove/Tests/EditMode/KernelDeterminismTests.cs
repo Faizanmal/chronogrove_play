@@ -175,7 +175,7 @@ namespace Chronogrove.Tests.EditMode
             string[] files = Directory.GetFiles(goldenDir, "*.json").OrderBy(p => p, StringComparer.Ordinal).ToArray();
             Assert.GreaterOrEqual(files.Length, 5, "Expected at least 5 shared golden fixtures");
 
-            var engine = new SimulationEngine();
+            var engine = new SimulationEngine(SimulationEngine.CreatePhase02PlaceholderPipeline());
 
             foreach (string file in files)
             {
@@ -217,7 +217,7 @@ namespace Chronogrove.Tests.EditMode
             string[] files = Directory.GetFiles(invalidDir, "*.json").OrderBy(p => p, StringComparer.Ordinal).ToArray();
             Assert.GreaterOrEqual(files.Length, 10, "Expected at least 10 shared invalid fixtures");
 
-            var engine = new SimulationEngine();
+            var engine = new SimulationEngine(SimulationEngine.CreatePhase02PlaceholderPipeline());
 
             foreach (string file in files)
             {
@@ -254,6 +254,66 @@ namespace Chronogrove.Tests.EditMode
             Assert.AreEqual(
                 CanonicalSerializer.SerializePlanningState(full.State),
                 CanonicalSerializer.SerializePlanningState(reapplied.State));
+        }
+
+        [Serializable]
+        private class Phase03ExpectedDto
+        {
+            public string puzzleDigest;
+            public string planningStateHash;
+            public string[] tickHashes;
+            public string finalStateHash;
+            public string finalResultHash;
+            public bool isCompleteEngine;
+            public bool victory;
+            public int crowns;
+            public int totalScore;
+            public ScoreBreakdown scoreBreakdown;
+            public string[] synergies;
+            public int causalEventCount;
+        }
+
+        [Serializable]
+        private class Phase03GoldenFixtureDto
+        {
+            public string name;
+            public string description;
+            public PuzzleDefinition puzzle;
+            public ActionSequence actionSequence;
+            public Phase03ExpectedDto expected;
+        }
+
+        [Test]
+        public void Phase03GoldenFixtures_All22PassWithBitIdenticalHashes()
+        {
+            string dir = Path.Combine(GetFixturesRoot(), "golden-phase03");
+            string[] files = Directory.GetFiles(dir, "*.json").OrderBy(p => p, StringComparer.Ordinal).ToArray();
+            Assert.GreaterOrEqual(files.Length, 20, "Expected at least 20 Phase 03 golden fixtures");
+
+            var engine = new SimulationEngine();
+            var opts = new SimulationRunOptions { CaptureTelemetry = true };
+
+            foreach (string file in files)
+            {
+                var fixture = JsonUtility.FromJson<Phase03GoldenFixtureDto>(File.ReadAllText(file));
+                Assert.IsNotNull(fixture, $"Failed to parse {file}");
+
+                SimulationRunOutcome outcome = engine.Run(fixture.puzzle, fixture.actionSequence.actions, opts);
+                Assert.IsTrue(outcome.Ok, $"Expected Ok in {fixture.name}, got {outcome.Validation.ErrorCode}");
+
+                SimulationResult res = outcome.Result;
+                Assert.IsTrue(res.IsCompleteEngine);
+                Assert.AreEqual(fixture.expected.puzzleDigest, res.PuzzleDigest, $"PuzzleDigest mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.planningStateHash, res.PlanningStateHash, $"PlanningHash mismatch in {fixture.name}");
+                CollectionAssert.AreEqual(fixture.expected.tickHashes, res.TickHashes, $"TickHashes mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.finalStateHash, res.FinalStateHash, $"FinalStateHash mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.finalResultHash, res.FinalResultHash, $"FinalResultHash mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.victory, res.Victory, $"Victory mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.crowns, res.Crowns, $"Crowns mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.totalScore, res.TotalScore, $"TotalScore mismatch in {fixture.name}");
+                CollectionAssert.AreEqual(fixture.expected.synergies, res.FinalState.Synergies, $"Synergies mismatch in {fixture.name}");
+                Assert.AreEqual(fixture.expected.causalEventCount, res.CausalEvents.Length, $"CausalEvents mismatch in {fixture.name}");
+            }
         }
     }
 }
