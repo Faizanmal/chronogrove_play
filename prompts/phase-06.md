@@ -1,46 +1,21 @@
-# CHRONOGROVE — Phase 06 Prompt: 3D World Rendering
+# CHRONOGROVE — Phase 06: Interactive 3D World Rendering & Simulation Presentation
 
-## Role
-Act as a senior Unity graphics and presentation engineer specializing in URP WebGL optimization and programmatic scene construction.
+## Context (Verified Phase 05 Baseline)
+- **Simulation Kernel:** Pure C# (`Chronogrove.Shared`, `Chronogrove.Simulation`, zero `UnityEngine`) + TypeScript mirror (`59` TS tests, `140` standalone C# conformance tests, `103` verified puzzles across `12` crisis families).
+- **Art Assets & Catalogues (Phase 05):**
+  - `42` validated procedural 3D meshes (`11` biomes, `11` structures, `7` landmark meshes, `10` vegetation props, `3` companion prototypes) in `unity/Assets/Chronogrove/Art/Models/` (`6,511` total tris).
+  - `4` original URP 17.6.0 GPU-instanced shaders (`ChronogroveStylizedLit`, `ChronogroveWater`, `ChronogroveEnergyPulse`, `ChronogroveFoliage`), `512×512` palette atlases, `24` original UI icons, `10` WAV audio clips.
+  - `Chronogrove.Presentation` assembly with `ChronogroveAssetCatalog`, `ChronogroveHexCoordUtility`, `TileVisualStateDriver`, `EnergyConduitVisual`, and `StructureRotorAnimator`.
 
-## Objective
-Implement `Chronogrove.Presentation` and `Chronogrove.Editor` scene generation so any `PuzzleDefinition` and `SimulationResult` renders as a lush, responsive 3D floating-island diorama with smooth orbital camera controls, interpolated timeline animations, and live flow previews.
+## Phase 06 Objectives
+1. **Confirm Phase 05 Unity Editor Art Gallery & EditMode Tests:** Verify `Chronogrove > Art > Run All` and `10/10` EditMode tests pass cleanly in Unity `6000.6.10f1`.
+2. **Authoritative Board Renderer (`IslandBoardRenderer`):** Spawn any `PuzzleDefinition` (`R=1..5`) from `ChronogroveAssetCatalog` using `ChronogroveHexCoordUtility`, including elevation columns, directional structure rotations, and landmark state switching (Settlement healthy/damaged/restored, Monolith dormant/charging/activated).
+3. **Simulation Timeline Animator (`TimelineAnimator`):** Consume authoritative `SimulationResult` snapshots & `CausalEvent[]` to interpolate water levels, biome transitions, fire/blight/frost `MaterialPropertyBlock` parameters, rotor activation, energy conduit `PowerRatio`/`IsBrownout` states, and vegetation bloom — decoupled from frame rate, respecting `ReducedMotion`.
+4. **Isometric Diorama Camera (`IsometricOrbitCamera`):** Smooth `FOV 34°` orbit/zoom/pan with auto-framing for `R=1..5` islands on both desktop (`16:9`) and mobile (`9:16`) viewports.
+5. **Flow & Placement Preview Renderer (`FlowPreviewRenderer`):** Visual water-flow arrows, energy network lines, and valid/invalid placement ghosts using `MAT_Chronogrove_PreviewValid` / `Invalid`.
+6. **Scene Builder (`ChronogroveMain.unity`) & PlayMode Tests:** Generate `ChronogroveMain.unity` via Editor automation and verify PlayMode playback across all 3 flagship puzzles (`01-the-parched-terrace`, `02-emberwind-ridge`, `03-the-split-meridian`) with `< 60` draw calls and `0` runtime exceptions.
 
-## Required Prior Documentation
-- `AGENTS.md`
-- `docs/UNITY_ARCHITECTURE.md`
-- `docs/ART_DIRECTION.md`
-- `docs/SIMULATION_ENGINE_SPEC.md`
-- `docs/PHASE_03_COMPLETION_REPORT.md` & `docs/PHASE_05_COMPLETION_REPORT.md`
-
-## Scope
-- `Chronogrove.Presentation.asmdef` and `Chronogrove.Editor.asmdef`
-- Data-driven hex island spawner, orbital camera, tick-interpolation animator, flow/range preview overlays, crisis atmosphere controller, and `ChronogroveSceneBuilder.cs`.
-
-## Implementation Steps
-1. Create `unity/Assets/Chronogrove/Presentation/Chronogrove.Presentation.asmdef` and `unity/Assets/Chronogrove/Editor/Chronogrove.Editor.asmdef`.
-2. Implement `HexWorldMath.cs` converting axial `(q, r)` + `elevation` (`0.35f` step, `hexSize = 1.0f`) to 3D world coordinates and raycast-to-hex picking.
-3. Implement `IslandBoardRenderer.cs`: pools and spawns beveled hex columns, tapered floating undersides, landmarks, player structures, water surface planes, and foliage clusters using `MaterialPropertyBlock` (`_Wetness`, `_Frost`, `_Scorch`) to preserve GPU instancing.
-4. Implement `IsometricOrbitCamera.cs` (`FOV 34°`, clamped pitch `28°–62°`, damped orbit/pan/pinch-zoom, auto-framing to island bounds above bottom HUD safe area).
-5. Implement `TimelineAnimator.cs`: smoothly interpolates `TickSnapshot[t-1] → TickSnapshot[t]` (`0.45s/tick`, `1x/2x/Step/Scrub`, instant snap in Reduced Motion mode), driving water rise, biome blooms, rotating waterwheels/turbines, fire/blight VFX, and crisis sky lighting.
-6. Implement `FlowPreviewRenderer.cs`: displays live translucent hex range rings (Water, Energy, Barrier) and directional flow arrows during planning hover.
-7. Implement `ChronogroveSceneBuilder.cs` (`Menu: Chronogrove/Build Main Scene`) generating `unity/Assets/Chronogrove/Scenes/ChronogroveMain.unity` cleanly with zero manual wiring required.
-
-## Architectural Constraints
-- Presentation MUST NOT mutate simulation state directly; it only reads `PuzzleDefinition`, `TileState[]`, and `TickSnapshot[]`.
-- Keep draw calls `<= 60` and frame time `< 16.6 ms` (desktop) / `< 33.3 ms` (mobile) on `R=5` islands.
-- Preserve `unity/Assets/Scenes/SampleScene.unity`.
-
-## Testing Requirements
-- PlayMode test (`WorldRenderingSmokeTests.cs`) spawning all 3 GDD puzzles, animating Ticks `1..T`, verifying zero null refs, zero console errors, and draw call budget.
-
-## Acceptance Criteria
-- `ChronogroveMain.unity` regenerates deterministically via `ChronogroveSceneBuilder`.
-- All 3 GDD example puzzles render with crisp silhouettes, animated water/biome transitions, and smooth camera controls.
-
-## Expected Deliverables
-- `unity/Assets/Chronogrove/Presentation/`, `Editor/ChronogroveSceneBuilder.cs`, `Scenes/ChronogroveMain.unity`
-- PlayMode tests + `docs/PHASE_06_COMPLETION_REPORT.md`
-
-## Completion Report
-Report draw call counts, frame timings, scene builder verification, and Phase 07 readiness verdict.
+## Constraints
+- Preserve `SampleScene.unity` and `public/Build/SampleGame.*` until Phase 08.
+- Keep `Chronogrove.Simulation` and `Chronogrove.Shared` strictly free of `UnityEngine` references.
+- Do not deploy to Reddit or implement Phase 09 backend routes during Phase 06.

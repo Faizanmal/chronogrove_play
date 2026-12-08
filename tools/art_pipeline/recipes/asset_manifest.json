@@ -1,0 +1,1627 @@
+{
+  "schemaVersion": 1,
+  "artStyle": "Enchanted Miniature Engineering",
+  "generatorMode": "PurePythonProcedural (Blender 4.x bpy scripts ready in tools/art_pipeline/blender/)",
+  "coordinateStandard": {
+    "hexOuterRadius": 1.0,
+    "hexInnerRadius": 0.866025,
+    "elevationStep": 0.35,
+    "hexOrientation": "PointyTopAxial",
+    "rotationStepDeg": 60,
+    "primaryForwardAxis": "+X (HexDirection.East = 0)"
+  },
+  "textures": {
+    "albedo": "J:\\Hackathons\\Devpost\\play-chronogrove\\unity\\Assets\\Chronogrove\\Art\\Textures\\T_Chronogrove_Palette_D.png",
+    "mask": "J:\\Hackathons\\Devpost\\play-chronogrove\\unity\\Assets\\Chronogrove\\Art\\Textures\\T_Chronogrove_Palette_M.png"
+  },
+  "meshes": [
+    {
+      "assetId": "SM_Terrain_Void_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "Void",
+      "enumValue": 0,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Void_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 312,
+      "triangles": 132,
+      "boundsMin": [
+        -0.6302,
+        -0.14,
+        -0.72
+      ],
+      "boundsMax": [
+        0.6302,
+        0.03,
+        0.72
+      ],
+      "groups": [
+        "void_ring"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_Bedrock_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "Bedrock",
+      "enumValue": 1,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Bedrock_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 218,
+      "triangles": 92,
+      "boundsMin": [
+        -0.866,
+        -1.75,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.09,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_AridSoil_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "AridSoil",
+      "enumValue": 2,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_AridSoil_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 206,
+      "triangles": 92,
+      "boundsMin": [
+        -0.866,
+        -1.55,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.05,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_FertileSoil_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "FertileSoil",
+      "enumValue": 3,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_FertileSoil_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 228,
+      "triangles": 108,
+      "boundsMin": [
+        -0.866,
+        -1.65,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.024,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_LushMeadow_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "LushMeadow",
+      "enumValue": 4,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_LushMeadow_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 408,
+      "triangles": 168,
+      "boundsMin": [
+        -0.866,
+        -1.7,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.045,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_Forest_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "Forest",
+      "enumValue": 5,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Forest_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 448,
+      "triangles": 188,
+      "boundsMin": [
+        -0.866,
+        -1.85,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.07,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_Wetland_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "Wetland",
+      "enumValue": 6,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Wetland_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 268,
+      "triangles": 112,
+      "boundsMin": [
+        -0.866,
+        -1.6,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.065,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body",
+        "wetland_water"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master",
+        "MAT_Chronogrove_Water"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_Scorched_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "Scorched",
+      "enumValue": 7,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Scorched_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 206,
+      "triangles": 92,
+      "boundsMin": [
+        -0.866,
+        -1.65,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.07,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_Permafrost_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "Permafrost",
+      "enumValue": 8,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Permafrost_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 318,
+      "triangles": 132,
+      "boundsMin": [
+        -0.866,
+        -1.8,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.14,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_VolcanicBasalt_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "VolcanicBasalt",
+      "enumValue": 9,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_VolcanicBasalt_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 288,
+      "triangles": 120,
+      "boundsMin": [
+        -0.866,
+        -1.95,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.14,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Terrain_AncientRuins_v01",
+      "category": "Terrain",
+      "enumType": "BiomeType",
+      "enumName": "AncientRuins",
+      "enumValue": 10,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_AncientRuins_v01.obj",
+      "budgetMaxTris": 500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 288,
+      "triangles": 132,
+      "boundsMin": [
+        -0.866,
+        -1.9,
+        -1.0
+      ],
+      "boundsMax": [
+        0.866,
+        0.14,
+        1.0
+      ],
+      "groups": [
+        "biome_detail",
+        "hex_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_Aqueduct_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "Aqueduct",
+      "enumValue": 1,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_Aqueduct_v01.obj",
+      "budgetMaxTris": 600,
+      "directionalPorts": [
+        0,
+        3
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 312,
+      "triangles": 156,
+      "boundsMin": [
+        -0.866,
+        0.0,
+        -0.19
+      ],
+      "boundsMax": [
+        0.866,
+        0.525,
+        0.19
+      ],
+      "groups": [
+        "stone_channel",
+        "water_surface"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master",
+        "MAT_Chronogrove_Water"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_Cistern_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "Cistern",
+      "enumValue": 2,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_Cistern_v01.obj",
+      "budgetMaxTris": 600,
+      "directionalPorts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 480,
+      "triangles": 208,
+      "boundsMin": [
+        -0.6098,
+        0.0,
+        -0.6098
+      ],
+      "boundsMax": [
+        0.6098,
+        0.58,
+        0.6098
+      ],
+      "groups": [
+        "basin_body",
+        "water_surface"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master",
+        "MAT_Chronogrove_Water"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_Waterwheel_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "Waterwheel",
+      "enumValue": 3,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_Waterwheel_v01.obj",
+      "budgetMaxTris": 900,
+      "directionalPorts": [
+        0,
+        3
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 628,
+      "triangles": 308,
+      "boundsMin": [
+        -0.8011,
+        0.0,
+        -0.52
+      ],
+      "boundsMax": [
+        0.8011,
+        0.805,
+        0.48
+      ],
+      "groups": [
+        "energy_core",
+        "mill_base",
+        "wheel_rotor"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_SunSpire_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "SunSpire",
+      "enumValue": 4,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_SunSpire_v01.obj",
+      "budgetMaxTris": 750,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 400,
+      "triangles": 176,
+      "boundsMin": [
+        -0.4677,
+        0.0,
+        -0.54
+      ],
+      "boundsMax": [
+        0.4677,
+        1.48,
+        0.54
+      ],
+      "groups": [
+        "energy_core",
+        "spire_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_WindTurbine_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "WindTurbine",
+      "enumValue": 5,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_WindTurbine_v01.obj",
+      "budgetMaxTris": 850,
+      "directionalPorts": [
+        0
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 452,
+      "triangles": 204,
+      "boundsMin": [
+        -0.46,
+        0.0,
+        -0.5769
+      ],
+      "boundsMax": [
+        0.46,
+        1.94,
+        0.5769
+      ],
+      "groups": [
+        "blade_rotor",
+        "energy_core",
+        "tower_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_RelayPylon_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "RelayPylon",
+      "enumValue": 6,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_RelayPylon_v01.obj",
+      "budgetMaxTris": 750,
+      "directionalPorts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 446,
+      "triangles": 188,
+      "boundsMin": [
+        -0.381,
+        0.0,
+        -0.44
+      ],
+      "boundsMax": [
+        0.381,
+        1.3,
+        0.44
+      ],
+      "groups": [
+        "energy_core",
+        "pylon_frame"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_SeedShrine_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "SeedShrine",
+      "enumValue": 7,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_SeedShrine_v01.obj",
+      "budgetMaxTris": 850,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 588,
+      "triangles": 240,
+      "boundsMin": [
+        -0.56,
+        0.0,
+        -0.56
+      ],
+      "boundsMax": [
+        0.56,
+        1.14,
+        0.56
+      ],
+      "groups": [
+        "energy_core",
+        "shrine_body"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_MistCondenser_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "MistCondenser",
+      "enumValue": 8,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_MistCondenser_v01.obj",
+      "budgetMaxTris": 800,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 460,
+      "triangles": 208,
+      "boundsMin": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "boundsMax": [
+        0.5,
+        1.06,
+        0.5
+      ],
+      "groups": [
+        "condenser_frame",
+        "water_surface"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master",
+        "MAT_Chronogrove_Water"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_ThermalSpire_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "ThermalSpire",
+      "enumValue": 9,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_ThermalSpire_v01.obj",
+      "budgetMaxTris": 800,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 360,
+      "triangles": 144,
+      "boundsMin": [
+        -0.4503,
+        0.0,
+        -0.52
+      ],
+      "boundsMax": [
+        0.4503,
+        1.22,
+        0.52
+      ],
+      "groups": [
+        "energy_core",
+        "spire_frame"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_StoneBarrier_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "StoneBarrier",
+      "enumValue": 10,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_StoneBarrier_v01.obj",
+      "budgetMaxTris": 600,
+      "directionalPorts": [
+        0
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 304,
+      "triangles": 152,
+      "boundsMin": [
+        -0.03,
+        0.0,
+        -0.53
+      ],
+      "boundsMax": [
+        0.44,
+        0.69,
+        0.53
+      ],
+      "groups": [
+        "barrier_wall"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Struct_SkyBridge_v01",
+      "category": "Structure",
+      "enumType": "StructureType",
+      "enumName": "SkyBridge",
+      "enumValue": 11,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_SkyBridge_v01.obj",
+      "budgetMaxTris": 650,
+      "directionalPorts": [
+        0,
+        3
+      ],
+      "status": "ProductionProcedural",
+      "vertices": 248,
+      "triangles": 124,
+      "boundsMin": [
+        -0.866,
+        -0.27,
+        -0.295
+      ],
+      "boundsMax": [
+        0.866,
+        0.23,
+        0.295
+      ],
+      "groups": [
+        "bridge_arch",
+        "energy_core"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_AncientSpring_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "AncientSpring",
+      "enumValue": 100,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_AncientSpring_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 486,
+      "triangles": 210,
+      "boundsMin": [
+        -0.72,
+        0.0,
+        -0.72
+      ],
+      "boundsMax": [
+        0.72,
+        0.92,
+        0.72
+      ],
+      "groups": [
+        "fountain_stone",
+        "water_surface"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master",
+        "MAT_Chronogrove_Water"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_Settlement_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "Settlement",
+      "enumValue": 101,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_Settlement_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 452,
+      "triangles": 204,
+      "boundsMin": [
+        -0.6409,
+        0.0,
+        -0.74
+      ],
+      "boundsMax": [
+        0.6409,
+        1.01,
+        0.74
+      ],
+      "groups": [
+        "lantern_windows",
+        "village_base"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_Settlement_Damaged_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "Settlement_Damaged",
+      "enumValue": 101,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_Settlement_Damaged_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 268,
+      "triangles": 128,
+      "boundsMin": [
+        -0.6409,
+        0.0,
+        -0.74
+      ],
+      "boundsMax": [
+        0.6409,
+        0.44,
+        0.74
+      ],
+      "groups": [
+        "lantern_windows",
+        "village_base"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_Settlement_Restored_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "Settlement_Restored",
+      "enumValue": 101,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_Settlement_Restored_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 656,
+      "triangles": 288,
+      "boundsMin": [
+        -0.6409,
+        0.0,
+        -0.74
+      ],
+      "boundsMax": [
+        0.6409,
+        1.1,
+        0.74
+      ],
+      "groups": [
+        "lantern_windows",
+        "village_base"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_AncientMonolith_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "AncientMonolith",
+      "enumValue": 102,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_AncientMonolith_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 360,
+      "triangles": 156,
+      "boundsMin": [
+        -0.5889,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        0.5889,
+        1.6,
+        0.68
+      ],
+      "groups": [
+        "monolith_core",
+        "monolith_stone"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_WildlifeHabitat_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "WildlifeHabitat",
+      "enumValue": 103,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_WildlifeHabitat_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 348,
+      "triangles": 154,
+      "boundsMin": [
+        -0.68,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        0.68,
+        0.94,
+        0.68
+      ],
+      "groups": [
+        "habitat_foliage",
+        "habitat_sanctuary"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Landmark_VolcanicVent_v01",
+      "category": "Landmark",
+      "enumType": "StructureType",
+      "enumName": "VolcanicVent",
+      "enumValue": 104,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_VolcanicVent_v01.obj",
+      "budgetMaxTris": 1500,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 410,
+      "triangles": 164,
+      "boundsMin": [
+        -0.6667,
+        0.0,
+        -0.7215
+      ],
+      "boundsMax": [
+        0.74,
+        0.65,
+        0.7215
+      ],
+      "groups": [
+        "magma_core",
+        "volcano_cone"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_Sapling_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "Sapling",
+      "enumValue": 0,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_Sapling_v01.obj",
+      "budgetMaxTris": 250,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 134,
+      "triangles": 56,
+      "boundsMin": [
+        -0.13,
+        0.0,
+        -0.1126
+      ],
+      "boundsMax": [
+        0.13,
+        0.38,
+        0.1126
+      ],
+      "groups": [
+        "sapling"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_TreeBroadleaf_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "TreeBroadleaf",
+      "enumValue": 1,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_TreeBroadleaf_v01.obj",
+      "budgetMaxTris": 450,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 326,
+      "triangles": 138,
+      "boundsMin": [
+        -0.31,
+        0.0,
+        -0.273
+      ],
+      "boundsMax": [
+        0.32,
+        0.8,
+        0.273
+      ],
+      "groups": [
+        "tree_canopy",
+        "tree_trunk"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_Pine_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "Pine",
+      "enumValue": 2,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_Pine_v01.obj",
+      "budgetMaxTris": 300,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 230,
+      "triangles": 92,
+      "boundsMin": [
+        -0.28,
+        0.0,
+        -0.2425
+      ],
+      "boundsMax": [
+        0.28,
+        0.84,
+        0.2425
+      ],
+      "groups": [
+        "canopy",
+        "trunk"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_PineSnow_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "PineSnow",
+      "enumValue": 3,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_PineSnow_v01.obj",
+      "budgetMaxTris": 300,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 230,
+      "triangles": 92,
+      "boundsMin": [
+        -0.28,
+        0.0,
+        -0.2425
+      ],
+      "boundsMax": [
+        0.28,
+        0.84,
+        0.2425
+      ],
+      "groups": [
+        "canopy",
+        "trunk"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_Bush_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "Bush",
+      "enumValue": 4,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_Bush_v01.obj",
+      "budgetMaxTris": 300,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 112,
+      "triangles": 48,
+      "boundsMin": [
+        -0.2252,
+        0.0,
+        -0.1836
+      ],
+      "boundsMax": [
+        0.27,
+        0.19,
+        0.2132
+      ],
+      "groups": [
+        "bush"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_GrassTuft_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "GrassTuft",
+      "enumValue": 5,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_GrassTuft_v01.obj",
+      "budgetMaxTris": 200,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 200,
+      "triangles": 80,
+      "boundsMin": [
+        -0.1097,
+        0.0,
+        -0.1211
+      ],
+      "boundsMax": [
+        0.125,
+        0.21,
+        0.1211
+      ],
+      "groups": [
+        "grass"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_Wildflowers_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "Wildflowers",
+      "enumValue": 6,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_Wildflowers_v01.obj",
+      "budgetMaxTris": 350,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 420,
+      "triangles": 156,
+      "boundsMin": [
+        -0.2064,
+        0.0,
+        -0.19
+      ],
+      "boundsMax": [
+        0.145,
+        0.25,
+        0.19
+      ],
+      "groups": [
+        "flowers"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_WetlandReeds_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "WetlandReeds",
+      "enumValue": 7,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_WetlandReeds_v01.obj",
+      "budgetMaxTris": 250,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 540,
+      "triangles": 216,
+      "boundsMin": [
+        -0.133,
+        0.0,
+        -0.1493
+      ],
+      "boundsMax": [
+        0.1391,
+        0.44,
+        0.1493
+      ],
+      "groups": [
+        "reeds"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_BlightFungi_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "BlightFungi",
+      "enumValue": 8,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_BlightFungi_v01.obj",
+      "budgetMaxTris": 350,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 321,
+      "triangles": 129,
+      "boundsMin": [
+        -0.25,
+        0.0,
+        -0.1386
+      ],
+      "boundsMax": [
+        0.25,
+        0.352,
+        0.1953
+      ],
+      "groups": [
+        "blight_fungi"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Foliage_BurnedSnag_v01",
+      "category": "Vegetation",
+      "enumType": "VegetationKind",
+      "enumName": "BurnedSnag",
+      "enumValue": 9,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Vegetation/SM_Foliage_BurnedSnag_v01.obj",
+      "budgetMaxTris": 200,
+      "directionalPorts": [],
+      "status": "ProductionProcedural",
+      "vertices": 98,
+      "triangles": 44,
+      "boundsMin": [
+        -0.1699,
+        0.0,
+        -0.0666
+      ],
+      "boundsMax": [
+        0.2018,
+        0.56,
+        0.0897
+      ],
+      "groups": [
+        "burned_snag"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Companion_Mossback_v01",
+      "category": "Companion",
+      "enumType": "CompanionId",
+      "enumName": "Mossback",
+      "enumValue": 0,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Companions/SM_Companion_Mossback_v01.obj",
+      "budgetMaxTris": 800,
+      "directionalPorts": [],
+      "status": "ProceduralPrototype",
+      "vertices": 716,
+      "triangles": 294,
+      "boundsMin": [
+        -0.25,
+        0.0,
+        -0.25
+      ],
+      "boundsMax": [
+        0.35,
+        0.49,
+        0.25
+      ],
+      "groups": [
+        "mossback_body",
+        "mossback_sprout"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Foliage",
+        "MAT_Chronogrove_Master"
+      ]
+    },
+    {
+      "assetId": "SM_Companion_Ripple_v01",
+      "category": "Companion",
+      "enumType": "CompanionId",
+      "enumName": "Ripple",
+      "enumValue": 1,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Companions/SM_Companion_Ripple_v01.obj",
+      "budgetMaxTris": 800,
+      "directionalPorts": [],
+      "status": "ProceduralPrototype",
+      "vertices": 496,
+      "triangles": 192,
+      "boundsMin": [
+        -0.2864,
+        0.06,
+        -0.2593
+      ],
+      "boundsMax": [
+        0.295,
+        0.56,
+        0.2593
+      ],
+      "groups": [
+        "ripple_body",
+        "ripple_eyes"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Water"
+      ]
+    },
+    {
+      "assetId": "SM_Companion_Ember_v01",
+      "category": "Companion",
+      "enumType": "CompanionId",
+      "enumName": "Ember",
+      "enumValue": 2,
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Companions/SM_Companion_Ember_v01.obj",
+      "budgetMaxTris": 800,
+      "directionalPorts": [],
+      "status": "ProceduralPrototype",
+      "vertices": 444,
+      "triangles": 194,
+      "boundsMin": [
+        -0.1559,
+        0.0,
+        -0.24
+      ],
+      "boundsMax": [
+        0.205,
+        0.67,
+        0.24
+      ],
+      "groups": [
+        "ember_chassis",
+        "ember_core"
+      ],
+      "materials": [
+        "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Master"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "assetId": "ICON_Struct_Aqueduct",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_Aqueduct.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_Aqueduct.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_Cistern",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_Cistern.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_Cistern.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_Waterwheel",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_Waterwheel.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_Waterwheel.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_SunSpire",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_SunSpire.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_SunSpire.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_WindTurbine",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_WindTurbine.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_WindTurbine.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_RelayPylon",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_RelayPylon.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_RelayPylon.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_SeedShrine",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_SeedShrine.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_SeedShrine.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_MistCondenser",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_MistCondenser.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_MistCondenser.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_ThermalSpire",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_ThermalSpire.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_ThermalSpire.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_StoneBarrier",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_StoneBarrier.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_StoneBarrier.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Struct_SkyBridge",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Struct_SkyBridge.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Struct_SkyBridge.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Water",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Water.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Water.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Energy",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Energy.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Energy.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Biodiversity",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Biodiversity.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Biodiversity.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Vegetation",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Vegetation.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Vegetation.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Stability",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Stability.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Stability.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Temperature",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Temperature.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Temperature.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_AP",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_AP.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_AP.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Inventory",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Inventory.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Inventory.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Crisis",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Crisis.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Crisis.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Objective",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Objective.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Objective.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Crown",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Crown.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Crown.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Discovery",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Discovery.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Discovery.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    },
+    {
+      "assetId": "ICON_Stat_Remix",
+      "category": "Icon",
+      "svgFile": "J:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/icons_svg/ICON_Stat_Remix.svg",
+      "pngFile": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Icons/ICON_Stat_Remix.png",
+      "sizePx": 128,
+      "status": "ProductionOriginal"
+    }
+  ],
+  "audio": [
+    {
+      "assetId": "SFX_Place",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_Place.wav",
+      "durationSec": 0.16,
+      "sizeBytes": 7100,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_Rotate",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_Rotate.wav",
+      "durationSec": 0.1,
+      "sizeBytes": 4454,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_WaterActivate",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_WaterActivate.wav",
+      "durationSec": 0.42,
+      "sizeBytes": 18566,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_EnergyActivate",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_EnergyActivate.wav",
+      "durationSec": 0.45,
+      "sizeBytes": 19888,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_VegetationGrowth",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_VegetationGrowth.wav",
+      "durationSec": 0.5,
+      "sizeBytes": 22094,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_Warning",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_Warning.wav",
+      "durationSec": 0.38,
+      "sizeBytes": 16802,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_ObjectiveComplete",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_ObjectiveComplete.wav",
+      "durationSec": 0.55,
+      "sizeBytes": 24298,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_Victory",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_Victory.wav",
+      "durationSec": 1.1,
+      "sizeBytes": 48554,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "SFX_Discovery",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/SFX_Discovery.wav",
+      "durationSec": 0.72,
+      "sizeBytes": 31796,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    },
+    {
+      "assetId": "AMB_IslandWind",
+      "category": "Audio",
+      "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Audio/AMB_IslandWind.wav",
+      "durationSec": 2.0,
+      "sizeBytes": 88244,
+      "sampleRate": 22050,
+      "status": "ProductionProcedural"
+    }
+  ],
+  "deterministicMeshDigest": "a75272d4cb7a3f1164314a03a08a90edb6805899ed616384391c2a56679ced4d",
+  "validation": {
+    "valid": true,
+    "errorCount": 0,
+    "errors": [],
+    "warnings": [],
+    "summary": {
+      "meshCount": 42,
+      "biomeCount": 11,
+      "structureCount": 11,
+      "landmarkCount": 5,
+      "totalTrianglesAcrossLibrary": 6511,
+      "iconCount": 24,
+      "audioCount": 10,
+      "totalAudioBytes": 281796
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Chronogrove Master Material Library
+newmtl MAT_Chronogrove_Master
+Kd 1.000 1.000 1.000
+Ka 0.200 0.200 0.200
+Ks 0.150 0.150 0.150
+Ns 32.0
+map_Kd ../Textures/T_Chronogrove_Palette_D.png
+
+newmtl MAT_Chronogrove_Water
+Kd 0.180 0.770 0.840
+Ks 0.600 0.600 0.600
+Ns 96.0
+d 0.88
+
+newmtl MAT_Chronogrove_Energy
+Kd 0.990 0.760 0.200
+Ke 0.950 0.680 0.150
+Ns 64.0
+
+newmtl MAT_Chronogrove_Foliage
+Kd 1.000 1.000 1.000
+Ks 0.080 0.080 0.080
+Ns 16.0
+map_Kd ../Textures/T_Chronogrove_Palette_D.png
+

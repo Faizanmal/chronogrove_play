@@ -1,0 +1,349 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 583c8707bd50cfc419df5b7c0183332e, type: 3}
+  m_Name: ChronogroveAssetCatalog
+  m_EditorClassIdentifier: Chronogrove.Presentation::Chronogrove.Presentation.ChronogroveAssetCatalog
+  masterLitMaterial: {fileID: 2100000, guid: 9ed7c877011e7ae4089e551b9ee9ce94, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 2e6a4f7a01efe5544bce7c5258dc85f2, type: 2}
+  energyMaterial: {fileID: 2100000, guid: d079f500693cb104a9a73429740d003a, type: 2}
+  foliageMaterial: {fileID: 2100000, guid: 9aef832c30a744c48b1d8a61199ed73a, type: 2}
+  validPreviewMaterial: {fileID: 2100000, guid: 7a3da3c0b8d50d84cb3a2165e2ecd1ad, type: 2}
+  invalidPreviewMaterial: {fileID: 2100000, guid: d6fcf2db20d4f0f4b8e525940668cbca, type: 2}
+  explicitFallbackBiomePrefab: {fileID: 4178587237349702236, guid: e78c5f2e986c78943b96a474000f8f9a, type: 3}
+  explicitFallbackStructurePrefab: {fileID: 3135478257123971877, guid: 3ecc55adb72814645bdcbb755532e49a, type: 3}
+  biomes:
+  - biomeType: 0
+    assetId: SM_Terrain_Void_v01
+    prefab: {fileID: 3463419024672633713, guid: dac2887943c77814f8f1555d58f96cbe, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 1
+    assetId: SM_Terrain_Bedrock_v01
+    prefab: {fileID: 4178587237349702236, guid: e78c5f2e986c78943b96a474000f8f9a, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 2
+    assetId: SM_Terrain_AridSoil_v01
+    prefab: {fileID: 2845686644801000793, guid: e28a88669cebf3647a88db928c53a0bf, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 3
+    assetId: SM_Terrain_FertileSoil_v01
+    prefab: {fileID: 243519929586391469, guid: 31c0001a5ad003541a998f7d480612f5, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 4
+    assetId: SM_Terrain_LushMeadow_v01
+    prefab: {fileID: 5068408189077757177, guid: c4bbe1f45d8333349b0105b49c77d5e1, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 5
+    assetId: SM_Terrain_Forest_v01
+    prefab: {fileID: 7359223993563944255, guid: 11d305cc981229342935941487c9a291, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 6
+    assetId: SM_Terrain_Wetland_v01
+    prefab: {fileID: 9117106451279882224, guid: 5ac890a899b507144a01f42c1d01087b, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 7
+    assetId: SM_Terrain_Scorched_v01
+    prefab: {fileID: 4241459235705202509, guid: 024bf0b717e230145b72cb6eb22b7f43, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 8
+    assetId: SM_Terrain_Permafrost_v01
+    prefab: {fileID: 1631304943182416957, guid: ced03bf3bca557b45aa0fdad6655a3a1, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 9
+    assetId: SM_Terrain_VolcanicBasalt_v01
+    prefab: {fileID: 3763650850519963945, guid: f3dcdd7acd4348c4f90b9a0380816a34, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  - biomeType: 10
+    assetId: SM_Terrain_AncientRuins_v01
+    prefab: {fileID: 3693517290866630906, guid: 23c7027e517130f44bb58d29dc9c1fdc, type: 3}
+    semanticColor: {r: 1, g: 1, b: 1, a: 1}
+    stage: 0
+  structures:
+  - structureType: 1
+    assetId: SM_Struct_Aqueduct_v01
+    prefab: {fileID: 825631055883653933, guid: d088d7257fec6c047a85c4e6def658bd, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: -4864579097390413137, guid: 2c105d69a9be2f6458d60f97fd799b8d, type: 3}
+    directionalPorts: 0000000003000000i
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 2
+    assetId: SM_Struct_Cistern_v01
+    prefab: {fileID: 4776022990199199952, guid: 3a8f73e90072f60488cdb6ed1faaaa79, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 1869901108535158507, guid: fc5fac76ee5dee04796871519c8c2930, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 3
+    assetId: SM_Struct_Waterwheel_v01
+    prefab: {fileID: 5239883612950471846, guid: f1ad4cfbb2a93db48874f988c812ab9d, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 7312120090556554022, guid: 1c298c918d104e449b2b5895e2f575db, type: 3}
+    directionalPorts: 0000000003000000i
+    animatableSubmeshName: wheel_rotor
+    stage: 0
+  - structureType: 4
+    assetId: SM_Struct_SunSpire_v01
+    prefab: {fileID: 376975542314308380, guid: fc64a2ac77b996043af9ea7e22483dba, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: -3450101776459449519, guid: 247b7fd670fd3554dbf843801e2ae2d5, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 5
+    assetId: SM_Struct_WindTurbine_v01
+    prefab: {fileID: 5455964861093753526, guid: c87948a08aeb01949b33141ca5b11249, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 6217213700060559457, guid: fc507c09b88af034f867ff815f981893, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: blade_rotor
+    stage: 0
+  - structureType: 6
+    assetId: SM_Struct_RelayPylon_v01
+    prefab: {fileID: 4757251255130879219, guid: 92bf062f169ef634c9400a8e86072887, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 2103495449843021007, guid: 67a3e6bc4804eb74e81c7ccf41faf0b4, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 7
+    assetId: SM_Struct_SeedShrine_v01
+    prefab: {fileID: 7323086339374700781, guid: 8bfd0c6e925793045bf99e04828e566b, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 8737776424363133880, guid: db3b9c60888181944a2a963883ff416a, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 8
+    assetId: SM_Struct_MistCondenser_v01
+    prefab: {fileID: 2281996795952253567, guid: 151c05e3a86d748458e866d852eba298, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: -7636162215617194157, guid: 07ce49f31c80e3c4f87bab5cf272ad5e, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 9
+    assetId: SM_Struct_ThermalSpire_v01
+    prefab: {fileID: 1974320733599707519, guid: ddab2165b6c25bb40865f8f9ed945ccb, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: -5196504358627823191, guid: b15cdc100c99df849bf9e418595e9269, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 10
+    assetId: SM_Struct_StoneBarrier_v01
+    prefab: {fileID: 3135478257123971877, guid: 3ecc55adb72814645bdcbb755532e49a, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 6086377024247270884, guid: 74a64e58e85e51b4fa1d1fcfc565545f, type: 3}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 11
+    assetId: SM_Struct_SkyBridge_v01
+    prefab: {fileID: 34913039847050157, guid: e7332fd1e3df98643a71e13584aae8b1, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 5191986453088191066, guid: d6e50b0a39485ea4c9367b35253d5636, type: 3}
+    directionalPorts: 0000000003000000i
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 100
+    assetId: SM_Landmark_AncientSpring_v01
+    prefab: {fileID: 4623272210070336735, guid: 0c291c16c02419e48be04b64413dc321, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 0}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 101
+    assetId: SM_Landmark_Settlement_v01
+    prefab: {fileID: 9126789833473239826, guid: 8a7c2e34040cd214ba9d1b3706db8d12, type: 3}
+    damagedVariantPrefab: {fileID: 8859278337546948025, guid: 962c11da70830ab4c87a1785baccae32, type: 3}
+    restoredVariantPrefab: {fileID: 452538512216414962, guid: 29163a624613c364581d2f3bb5f50b2c, type: 3}
+    icon: {fileID: 0}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 102
+    assetId: SM_Landmark_AncientMonolith_v01
+    prefab: {fileID: 1088670890985028769, guid: 207b2bbaaa2a66c44b72ab98a37de759, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 0}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 103
+    assetId: SM_Landmark_WildlifeHabitat_v01
+    prefab: {fileID: 8640281867857560864, guid: 8075aa5d6bc55624287b4f3e8ea9f6ef, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 0}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  - structureType: 104
+    assetId: SM_Landmark_VolcanicVent_v01
+    prefab: {fileID: 3337625518631375915, guid: e9815b7fda7e58543a3fcaf272ac6218, type: 3}
+    damagedVariantPrefab: {fileID: 0}
+    restoredVariantPrefab: {fileID: 0}
+    icon: {fileID: 0}
+    directionalPorts: 
+    animatableSubmeshName: 
+    stage: 0
+  vegetation:
+  - id: Sapling
+    prefab: {fileID: 3343081450359490249, guid: aa37f7d32a32cab4da167c3371e3ab77, type: 3}
+    stage: 0
+  - id: TreeBroadleaf
+    prefab: {fileID: 2713248161516795555, guid: 0bf918ef8bce53a41a687e008b04bfa0, type: 3}
+    stage: 0
+  - id: Pine
+    prefab: {fileID: 3695361450651659709, guid: 5450ee892ce83e445aff2ae988aab2b6, type: 3}
+    stage: 0
+  - id: PineSnow
+    prefab: {fileID: 5503795525428562564, guid: 5dfa23318202c584385a56455bf0f585, type: 3}
+    stage: 0
+  - id: Bush
+    prefab: {fileID: 3153233046444112460, guid: b2c2f99f257213c4ca7709ac1a64a131, type: 3}
+    stage: 0
+  - id: GrassTuft
+    prefab: {fileID: 5526316490314774940, guid: 2827be10cc5997449a93942579947e7e, type: 3}
+    stage: 0
+  - id: Wildflowers
+    prefab: {fileID: 8515916034289421435, guid: c7d0dfe3da1d1e940a644ab1631baa32, type: 3}
+    stage: 0
+  - id: WetlandReeds
+    prefab: {fileID: 2940020785569269491, guid: 07f67798f614a1b47bb72c8787f70230, type: 3}
+    stage: 0
+  - id: BlightFungi
+    prefab: {fileID: 3968247135492106886, guid: a5977ebe6c27fbb42b785c6efb2dcea6, type: 3}
+    stage: 0
+  - id: BurnedSnag
+    prefab: {fileID: 1614430208758906144, guid: e39546ee01822054cb38b93a1900e170, type: 3}
+    stage: 0
+  companions:
+  - id: Mossback
+    prefab: {fileID: 5454492919869381423, guid: 5bc26a9ffef743b40b9e97909cdeaa32, type: 3}
+    stage: 1
+  - id: Ripple
+    prefab: {fileID: 6474490229868847590, guid: b8a070fb3f4dd14458c0c347f3fa6ae4, type: 3}
+    stage: 1
+  - id: Ember
+    prefab: {fileID: 7186947892622528502, guid: d616d3b5d752eaa439613d76f99ec3be, type: 3}
+    stage: 1
+  effects: []
+  icons:
+  - id: ICON_Stat_AP
+    sprite: {fileID: -7306966580445618182, guid: 81af6b7d2272c0e4f897b02684c79595, type: 3}
+  - id: ICON_Stat_Biodiversity
+    sprite: {fileID: 1546934621230102331, guid: 8af5fbc72834a084cacc747b5bc3b6af, type: 3}
+  - id: ICON_Stat_Crisis
+    sprite: {fileID: -3564887454679722741, guid: d443c0283d4b83c4d817c4a1f00739b6, type: 3}
+  - id: ICON_Stat_Crown
+    sprite: {fileID: 1686821338550505849, guid: 2437ecbf6bff4134b9a571425f8052c2, type: 3}
+  - id: ICON_Stat_Discovery
+    sprite: {fileID: 1140981394532834576, guid: 6b579a6d0d567f24cb68693146f28ce1, type: 3}
+  - id: ICON_Stat_Energy
+    sprite: {fileID: -8571453606302939112, guid: eef7057f7bf7ae140bc3b76d6d734b0c, type: 3}
+  - id: ICON_Stat_Inventory
+    sprite: {fileID: -1923397656555917105, guid: c08427abc56ac1c49b7142963c9bb796, type: 3}
+  - id: ICON_Stat_Objective
+    sprite: {fileID: 245492727945544919, guid: 1a3fc548dda5fdf4591e002eee774bf4, type: 3}
+  - id: ICON_Stat_Remix
+    sprite: {fileID: 6058212223716314001, guid: 15941f591d627a9448acd5ac1208a70c, type: 3}
+  - id: ICON_Stat_Stability
+    sprite: {fileID: -1498396507492886792, guid: c6c4f966fe29b074c9d7e776be150e83, type: 3}
+  - id: ICON_Stat_Temperature
+    sprite: {fileID: 527597783909736565, guid: a8d315a403a60b444862de138be4c452, type: 3}
+  - id: ICON_Stat_Vegetation
+    sprite: {fileID: -1168362481872548603, guid: fba651e423f031d4a9ba6f4626e34127, type: 3}
+  - id: ICON_Stat_Water
+    sprite: {fileID: 6981397760243148368, guid: 1cfa55ab3fdde6044a3889fe7578b25e, type: 3}
+  - id: ICON_Struct_Aqueduct
+    sprite: {fileID: -4864579097390413137, guid: 2c105d69a9be2f6458d60f97fd799b8d, type: 3}
+  - id: ICON_Struct_Cistern
+    sprite: {fileID: 1869901108535158507, guid: fc5fac76ee5dee04796871519c8c2930, type: 3}
+  - id: ICON_Struct_MistCondenser
+    sprite: {fileID: -7636162215617194157, guid: 07ce49f31c80e3c4f87bab5cf272ad5e, type: 3}
+  - id: ICON_Struct_RelayPylon
+    sprite: {fileID: 2103495449843021007, guid: 67a3e6bc4804eb74e81c7ccf41faf0b4, type: 3}
+  - id: ICON_Struct_SeedShrine
+    sprite: {fileID: 8737776424363133880, guid: db3b9c60888181944a2a963883ff416a, type: 3}
+  - id: ICON_Struct_SkyBridge
+    sprite: {fileID: 5191986453088191066, guid: d6e50b0a39485ea4c9367b35253d5636, type: 3}
+  - id: ICON_Struct_StoneBarrier
+    sprite: {fileID: 6086377024247270884, guid: 74a64e58e85e51b4fa1d1fcfc565545f, type: 3}
+  - id: ICON_Struct_SunSpire
+    sprite: {fileID: -3450101776459449519, guid: 247b7fd670fd3554dbf843801e2ae2d5, type: 3}
+  - id: ICON_Struct_ThermalSpire
+    sprite: {fileID: -5196504358627823191, guid: b15cdc100c99df849bf9e418595e9269, type: 3}
+  - id: ICON_Struct_Waterwheel
+    sprite: {fileID: 7312120090556554022, guid: 1c298c918d104e449b2b5895e2f575db, type: 3}
+  - id: ICON_Struct_WindTurbine
+    sprite: {fileID: 6217213700060559457, guid: fc507c09b88af034f867ff815f981893, type: 3}
+  audioClips:
+  - id: AMB_IslandWind
+    clip: {fileID: 8300000, guid: 431497ed0581bec46b479611b889dab0, type: 3}
+  - id: SFX_Discovery
+    clip: {fileID: 8300000, guid: adb84fab2ee3f234698b33707d1deac7, type: 3}
+  - id: SFX_EnergyActivate
+    clip: {fileID: 8300000, guid: 7207635e82a409e49b10af9b20f2a7d3, type: 3}
+  - id: SFX_ObjectiveComplete
+    clip: {fileID: 8300000, guid: c664a9c4fce48494db97c2877374b8eb, type: 3}
+  - id: SFX_Place
+    clip: {fileID: 8300000, guid: fb0fa99e483eb5148a9723df6c1ae542, type: 3}
+  - id: SFX_Rotate
+    clip: {fileID: 8300000, guid: dc87b80167948e7419ff55bfa513386f, type: 3}
+  - id: SFX_VegetationGrowth
+    clip: {fileID: 8300000, guid: f43d423faca6f79419ff7dd418533a18, type: 3}
+  - id: SFX_Victory
+    clip: {fileID: 8300000, guid: 1a6c07229b9597e4f8b149a5a2b07a50, type: 3}
+  - id: SFX_Warning
+    clip: {fileID: 8300000, guid: ef33d97d27aac6943b668f134583b5cb, type: 3}
+  - id: SFX_WaterActivate
+    clip: {fileID: 8300000, guid: bff405cfec2a7464caf2fb930269738c, type: 3}
+  desktopPreset:
+    tierName: Desktop
+    maxTextureSize: 1024
+    maxDevicePixelRatio: 2
+    particleEmissionScale: 1
+    enableSoftShadows: 1
+    enableBloom: 1
+  mobilePreset:
+    tierName: Mobile
+    maxTextureSize: 512
+    maxDevicePixelRatio: 1.5
+    particleEmissionScale: 0.5
+    enableSoftShadows: 0
+    enableBloom: 0

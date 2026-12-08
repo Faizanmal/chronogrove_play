@@ -1,64 +1,34 @@
-# CHRONOGROVE — 3D Asset & Optimization Pipeline
+# CHRONOGROVE — Procedural 3D Asset & Optimization Pipeline
 
-**Document Status:** Phase 01 Baseline Specification  
-**WebGL Build Target:** Total `public/Build/` compressed size **`<= 25 MB`** (hard Devvit upload ceiling `100 MB`; sample baseline is `17.78 MB` before our assets).
-
----
-
-## 1. Asset Naming & Folder Conventions
-
-All assets live under `unity/Assets/Chronogrove/Art/`:
-- `Meshes/` → `SM_<Category>_<Name>_v<NN>.fbx` (or `.glb` converted to `.fbx`/prefab) — e.g., `SM_Struct_Waterwheel_v01.fbx`
-- `Materials/` → `MAT_<Category>_<Name>.mat`
-- `Shaders/` → `SG_<Name>.shadergraph`
-- `Textures/` → `T_<Category>_<Name>_<Channel>.png` (`_D` albedo/palette, `_N` normal, `_M` mask)
-- `Prefabs/` → `PF_<Category>_<Name>.prefab`
-- `VFX/` → `VFX_<Name>.prefab`
-- `Audio/` → `SFX_<Name>.ogg` / `AMB_<Name>.ogg`
+**Document Status:** Phase 05 Production Specification  
+**Pipeline Location:** [`tools/art_pipeline/`](file:///j:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/README.md)  
+**Unity Output Root:** `unity/Assets/Chronogrove/Art/`
 
 ---
 
-## 2. Geometry, Texture & Draw Call Budgets
+## 1. Pipeline Architecture
 
-| Asset Category | Max Triangles (LOD0) | Texture Budget | Instancing |
-|---|---|---|---|
-| Hex Terrain Column (Base + Underside) | `80 – 140` tris | Shared `512x512` Palette Atlas | GPU Instanced (`MaterialPropertyBlock`) |
-| Core Player Structures (Aqueduct, Spire, etc.) | `250 – 750` tris | Shared `1024x1024` Structure Atlas | GPU Instanced |
-| Hero Landmarks (Settlement, Monolith, Spring) | `800 – 1,500` tris | Shared `1024x1024` Landmark Atlas | Pooled / Static Batch |
-| Foliage Clusters (Tree, Bush, Wildflower) | `60 – 180` tris | Shared `512x512` Palette Atlas | GPU Instanced |
-| Collectible Companions | `300 – 600` tris | Shared `512x512` Companion Atlas | Pooled |
-| **Full Island Frame Budget (Mobile WebGL)** | **`<= 45,000` visible tris** | **`<= 12 MB` uncompressed VRAM** | **`<= 60` draw calls** |
+Because Blender is not currently installed on the development workstation (audited in Phase 05A), Chronogrove implements a **dual-path deterministic pipeline**:
 
----
-
-## 3. Production Pipeline Evaluation: Procedural vs. Blender vs. AI 3D (TRELLIS.2 / Hunyuan3D)
-
-To ship a cohesive, original, high-polish look within WebGL size budgets, we adopt a **hybrid three-tier pipeline**:
-
-1. **Procedural / Code-Generated Geometry (Unity C# / Blender Python `bpy`) — *Primary for Terrain & Modular Connectors*:**
-   - Hex columns, beveled tiles, tapered floating rock undersides, aqueduct channels, stone barriers, and sky-bridge arcs are generated cleanly via deterministic Blender Python scripts (or Unity mesh builders).
-   - **Pros:** Exact hex-edge alignment (`hexSize = 1.0`), ultra-low poly (`< 150` tris), zero UV seams, instant re-generation.
-2. **Blender Hand-Crafted Stylized Low-Poly — *Primary for Functional Structures & Silhouettes*:**
-   - Waterwheels, Wind Turbines, Sun Spires, Cisterns, Relay Pylons, and Settlements require clean pivots (e.g., rotating turbine blades, spinning wheel hub) and crisp geometric silhouettes.
-   - Modeled directly in Blender using a shared color-palette UV workflow (zero per-model 2K texture bloat).
-3. **AI-Assisted 3D Generation (TRELLIS.2 / Hunyuan3D) — *Optional Concepting & Organic Hero Props Only*:**
-   - **Evaluation:** TRELLIS.2 and Hunyuan3D excel at rapid organic ideation (ancient monoliths, gnarled sky-roots, wildlife companion sculpts), **but** raw outputs are high-poly (`20k–100k` tris), have messy topology/UVs, and ship heavy 2K–4K textures that will blow up WebGL build size.
-   - **Mandatory Post-Processing Gate:** Any mesh originating from TRELLIS.2 or Hunyuan3D MUST pass through Blender decimation/retopology (`<= 1,000` tris), pivot normalization, and rebaking onto the shared `1024x1024` atlas before entering `unity/Assets/Chronogrove/Art/`.
-   - **Phase 01 Constraint:** Do not download or generate large asset collections during Phase 01.
+1. **Active Pure-Python Procedural Engine (`tools/art_pipeline/generators/`):**
+   - Generates all **42 production `.obj` 3D meshes** (`Terrain`, `Structures`, `Landmarks`, `Vegetation`, `Companions`), `chronogrove_master.mtl`, **2 `512×512` palette atlas PNGs**, **24 original SVG + 128×128 PNG UI icons**, and **10 procedural 22050 Hz WAV audio clips**.
+   - Single idempotent command: `tools\puzzle_gen\.venv\Scripts\python.exe tools\art_pipeline\exporters\build_all.py`.
+   - Verified bit-for-bit deterministic (`DETERMINISTIC_MESH_DIGEST = a75272d4cb7a3f1164314a03a08a90edb6805899ed616384391c2a56679ced4d`).
+2. **Ready Blender 4.x `bpy` Batch Script (`tools/art_pipeline/blender/export_blender_assets.py`):**
+   - Prepared for optional stylized bevel refinement, LOD1 decimation, and `.blend`/`.fbx` archival once Blender 4.2+ LTS is installed locally.
+3. **Unity Editor Automation (`unity/Assets/Chronogrove/Editor/ChronogroveArtPipelineEditor.cs`):**
+   - One-click idempotent menu `Chronogrove > Art > Run All (Imports + Prefabs + Gallery + Audit)` configures WebGL import settings, builds 6 shared GPU-instanced URP materials, generates all prefabs with colliders/rotors, populates `ChronogroveAssetCatalog.asset`, builds `ChronogroveArtGallery.unity`, and runs the Art Audit.
 
 ---
 
-## 4. WebGL Texture & Mesh Optimization Rules
+## 2. Naming Conventions
 
-- **Texture Compression:** ASTC 6x6 / Crunch DXT5 (with WebGL fallback), mipmaps enabled on 3D textures, disabled on UI sprites; `Max Size` capped at `1024` (UI icons `256`).
-- **Mesh Import:** `Mesh Compression = Medium`, `Read/Write Enabled = false` (except meshes read procedurally), `Import Cameras/Lights = false`, `Optimize Mesh = Everything`.
-- **Splash Screen Asset Audit:** Note that template `public/Snoo_Yes.png` is currently `3.04 MB`—when Chronogrove replaces the splash screen in Phase 07/08, splash artwork MUST be optimized WebP/PNG **`< 150 KB`** for instant Reddit feed rendering.
-
----
-
-## 5. Licensing & Asset Provenance
-
-- Maintain `docs/ASSET_PROVENANCE.md` (created in Phase 05) logging every mesh, texture, font, and audio clip with:
-  - Source (`Original Blender`, `Procedural C#`, `AI-assisted + Blender Retopo`, or `CC0 / MIT Third-Party`)
-  - License & attribution requirements
-  - Verification that no unlicensed commercial/copyrighted assets are included (critical for hackathon compliance).
+| Category | Prefix | Example |
+| :--- | :--- | :--- |
+| 3D Meshes | `SM_<Category>_<Name>_v01.obj` | `SM_Struct_Waterwheel_v01.obj` |
+| Shared Materials | `MAT_Chronogrove_<Name>.mat` | `MAT_Chronogrove_Master.mat` |
+| URP Shaders | `Chronogrove<Name>.shader` | `ChronogroveStylizedLit.shader` |
+| Palette Atlases | `T_Chronogrove_Palette_<D\|M>.png` | `T_Chronogrove_Palette_D.png` |
+| UI Icons | `ICON_<Category>_<Name>.png/.svg` | `ICON_Struct_Aqueduct.png` |
+| Prefabs | `PF_<Category>_<Name>.prefab` | `PF_Struct_Waterwheel.prefab` |
+| Audio | `SFX_<Name>.wav` / `AMB_<Name>.wav` | `SFX_WaterActivate.wav` |

@@ -1,0 +1,21 @@
+{
+  "name": "Chronogrove.Editor",
+  "rootNamespace": "Chronogrove.Editor",
+  "references": [
+    "Chronogrove.Shared",
+    "Chronogrove.Simulation",
+    "Chronogrove.Presentation",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

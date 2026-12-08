@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MAT_Chronogrove_Energy
+  m_Shader: {fileID: 4800000, guid: fefdc2cba797e9544a4f7305e8e8c0c7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _EmissionIntensity: 1.8
+    - _IsBrownout: 0
+    - _PowerRatio: 1
+    - _PulseSpeed: 2.4
+    - _ReducedMotion: 0
+    m_Colors:
+    - _BrownoutColor: {r: 0.96, g: 0.41999996, b: 0.17999998, a: 1}
+    - _CoreColor: {r: 1, g: 0.95, b: 0.65, a: 1}
+    - _InactiveColor: {r: 0.41999996, g: 0.45999992, b: 0.52, a: 0.7}
+    - _PoweredColor: {r: 0.98999995, g: 0.76, b: 0.19999996, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
