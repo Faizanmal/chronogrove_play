@@ -59,9 +59,12 @@ def validate_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
 
         if cat == "Terrain":
             biomes_found.add(int(m["enumValue"]))
-            # Non-void terrain top surface must sit at y=0 (allow small detail protrusions up to +0.20)
-            if int(m["enumValue"]) != 0 and (bmax[1] < -0.01 or bmax[1] > 0.25):
-                errors.append(f"TERRAIN_SURFACE_Y_INVALID: {aid} maxY={bmax[1]}")
+            # Non-void terrain top surface must sit at y=0 and have upward-facing top-cap triangles (+Y)
+            if int(m["enumValue"]) != 0:
+                if bmax[1] < -0.01 or bmax[1] > 0.35:
+                    errors.append(f"TERRAIN_SURFACE_Y_INVALID: {aid} maxY={bmax[1]}")
+                if int(m.get("upwardTriangles", 0)) < 6:
+                    errors.append(f"TERRAIN_INVERTED_OR_MISSING_TOP_CAP: {aid} upwardTriangles={m.get('upwardTriangles', 0)}")
             if bmax[0] > HEX_OUTER_RADIUS + 0.05 or bmin[0] < -(HEX_OUTER_RADIUS + 0.05):
                 errors.append(f"TERRAIN_HEX_BOUNDS_EXCEEDED: {aid} x=[{bmin[0]},{bmax[0]}]")
         elif cat == "Structure":

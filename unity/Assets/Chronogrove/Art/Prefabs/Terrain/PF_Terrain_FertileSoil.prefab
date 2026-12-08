@@ -66,7 +66,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b31eec15af817cd45965061b038dff9f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6642176564937842933}
+      addedObject: {fileID: 5304987739580762270}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b31eec15af817cd45965061b038dff9f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5038652065561649463}
@@ -76,7 +76,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b31eec15af817cd45965061b038dff9f, type: 3}
   m_PrefabInstance: {fileID: 1125972217292956924}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6642176564937842933
+--- !u!114 &5304987739580762270
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,9 +85,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 243519929586391469}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 7acae1aaff827ec40b2917da76bfa270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chronogrove.Presentation::Chronogrove.Presentation.TileVisualStateDriver
+  _wetness: 0
+  _frost: 0
+  _scorch: 0
+  _blight: 0
+  _disabledAmount: 0
 --- !u!65 &5038652065561649463
 BoxCollider:
   m_ObjectHideFlags: 0

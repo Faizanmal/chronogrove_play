@@ -70,20 +70,20 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c479d044187e2ad48b542c9fb55a381c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4338815649062675631}
+      addedObject: {fileID: 6290866750273079298}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c479d044187e2ad48b542c9fb55a381c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6254718816135399536}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c479d044187e2ad48b542c9fb55a381c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6738294679355277388}
+      addedObject: {fileID: 69346154647567719}
   m_SourcePrefab: {fileID: 100100000, guid: c479d044187e2ad48b542c9fb55a381c, type: 3}
 --- !u!1 &5455964861093753526 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c479d044187e2ad48b542c9fb55a381c, type: 3}
   m_PrefabInstance: {fileID: 5149324061927313383}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4338815649062675631
+--- !u!114 &6290866750273079298
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,9 +92,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 5455964861093753526}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 7acae1aaff827ec40b2917da76bfa270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chronogrove.Presentation::Chronogrove.Presentation.TileVisualStateDriver
+  _wetness: 0
+  _frost: 0
+  _scorch: 0
+  _blight: 0
+  _disabledAmount: 0
 --- !u!65 &6254718816135399536
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -116,7 +121,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5, y: 0.7, z: 1.5}
   m_Center: {x: 0, y: 0.35, z: 0}
---- !u!114 &6738294679355277388
+--- !u!114 &69346154647567719
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -125,7 +130,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5455964861093753526}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 9e50dad80b096fb4582d5f301d7aa5d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chronogrove.Presentation::Chronogrove.Presentation.StructureRotorAnimator
   rotorTransform: {fileID: 6428918980401118534}

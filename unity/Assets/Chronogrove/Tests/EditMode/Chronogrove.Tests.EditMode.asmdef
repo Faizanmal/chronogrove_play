@@ -4,6 +4,8 @@
   "references": [
     "Chronogrove.Shared",
     "Chronogrove.Simulation",
+    "Chronogrove.Presentation",
+    "Chronogrove.Editor",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

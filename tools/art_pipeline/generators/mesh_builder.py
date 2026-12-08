@@ -1,30 +1,25 @@
 """
-Deterministic Procedural 3D Mesh Builder for Chronogrove (Enchanted Miniature Engineering).
+Chronogrove Phase 05B Deterministic Procedural 3D Mesh Builder (Enchanted Miniature Engineering).
 
-Coordinate Standard (matching Unity Y-up left-handed + Pointy-Top Axial HexGrid):
-  - 1.0 unit = 1.0 meter
-  - Hex outer radius (center -> vertex): HEX_OUTER_RADIUS = 1.0
-  - Hex inner radius (center -> flat edge midpoint): HEX_INNER_RADIUS = sqrt(3)/2 ≈ 0.8660254
-  - Pointy-top vertices at angles: 30, 90, 150, 210, 270, 330 deg (in XZ plane, +X = East, +Z = North)
-  - Flat edge midpoints (HexDirection 0..5):
-      0 East      = (+0.866025, 0,  0.000000)
-      1 Southeast = (+0.433013, 0, -0.750000)
-      2 Southwest = (-0.433013, 0, -0.750000)
-      3 West      = (-0.866025, 0,  0.000000)
-      4 Northwest = (-0.433013, 0, +0.750000)
-      5 Northeast = (+0.433013, 0, +0.750000)
-  - Elevation step = 0.35 units
-  - Terrain pivot = (0, 0, 0) at buildable top surface center
-  - Structure / Landmark / Vegetation / Companion pivot = (0, 0, 0) at ground contact center
+Coordinate & Winding Standard (Mathematically Verified for Unity & Blender 5.3 FBX):
+  - Authoring space: Y-up, +X East, +Z North, 1.0 unit = 1.0 meter.
+  - Pointy-top hex: HEX_OUTER_RADIUS = 1.0, HEX_INNER_RADIUS = sqrt(3)/2 ≈ 0.8660254.
+  - Winding convention inside MeshBuilder:
+      Every triangle (p0, p1, p2) is stored in CW order when viewed from OUTSIDE in Unity's
+      left-handed (X=right, Y=up, Z=forward) space, i.e., (p1 - p0) x_RH (p2 - p0) points OUTWARD!
+      Example top-cap triangle: (0,0,0) -> (0,0,1) -> (1,0,0) => (0,0,1) x (1,0,0) = (0, +1, 0) (UP!).
+  - When exporting OBJ (right-handed, X-flipped for Unity/Blender import):
+      We write vertices as (-x, y, z) and faces as (v0, v2, v1) with outward normals (-nx, ny, nz).
+      Both Unity OBJ importer AND Blender FBX pipeline preserve exact outward-facing winding!
 """
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Tuple
 
-from .palette import PALETTE_SWATCHES, swatch_uv
+from .palette import swatch_uv
 
 HEX_OUTER_RADIUS = 1.0
 HEX_INNER_RADIUS = math.sqrt(3.0) * 0.5  # 0.8660254037844386
@@ -46,6 +41,10 @@ def _cross(a: Vec3, b: Vec3) -> Vec3:
     )
 
 
+def _dot(a: Vec3, b: Vec3) -> float:
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
 def _norm(v: Vec3) -> Vec3:
     l = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
     if l < 1e-8:
@@ -62,10 +61,10 @@ def rot_y(v: Vec3, deg: float) -> Vec3:
 
 
 def hex_corners(radius: float = HEX_OUTER_RADIUS, y: float = 0.0) -> List[Vec3]:
-    """Pointy-top hex corners in CCW order when viewed from +Y."""
+    """Pointy-top hex corners in CLOCKWISE order when viewed from +Y (starting at 90 deg North)."""
     pts: List[Vec3] = []
     for i in range(6):
-        ang = math.radians(30.0 + 60.0 * i)
+        ang = math.radians(90.0 - 60.0 * i)
         pts.append((radius * math.cos(ang), y, radius * math.sin(ang)))
     return pts
 
@@ -80,7 +79,6 @@ class MeshBuilder:
     name: str
     vertices: List[Vec3] = field(default_factory=list)
     uvs: List[Vec2] = field(default_factory=list)
-    # List of (group_name, material_name, (v0, uv0), (v1, uv1), (v2, uv2))
     triangles: List[Tuple[str, str, Tuple[int, int], Tuple[int, int], Tuple[int, int]]] = field(default_factory=list)
     _current_group: str = "main"
     _current_material: str = "MAT_Chronogrove_Master"
@@ -99,19 +97,21 @@ class MeshBuilder:
         return (vi, ui)
 
     def add_tri(self, p0: Vec3, p1: Vec3, p2: Vec3, swatch: str, u0: float = 0.2, u1: float = 0.8, v_hi: float = 0.8, v_lo: float = 0.2) -> None:
+        """Add outward-wound triangle (CW in Unity left-handed view, i.e. (p1-p0)x(p2-p0) points outward)."""
+        e1 = _sub(p1, p0)
+        e2 = _sub(p2, p0)
+        c = _cross(e1, e2)
+        if _dot(c, c) < 1e-12:
+            return  # Skip degenerate zero-area triangles
         a = self.add_vertex(p0, swatch, u0, v_lo)
         b = self.add_vertex(p1, swatch, u1, v_lo)
-        c = self.add_vertex(p2, swatch, 0.5, v_hi)
-        # Unity OBJ importer flips X for handedness conversion; emit standard CCW right-handed winding
-        self.triangles.append((self._current_group, self._current_material, a, b, c))
+        cc = self.add_vertex(p2, swatch, 0.5, v_hi)
+        self.triangles.append((self._current_group, self._current_material, a, b, cc))
 
     def add_quad(self, p0: Vec3, p1: Vec3, p2: Vec3, p3: Vec3, swatch: str) -> None:
-        a = self.add_vertex(p0, swatch, 0.15, 0.15)
-        b = self.add_vertex(p1, swatch, 0.85, 0.15)
-        c = self.add_vertex(p2, swatch, 0.85, 0.85)
-        d = self.add_vertex(p3, swatch, 0.15, 0.85)
-        self.triangles.append((self._current_group, self._current_material, a, b, c))
-        self.triangles.append((self._current_group, self._current_material, a, c, d))
+        """Add outward-wound quad (p0->p1->p2->p3 CW from outside in Unity)."""
+        self.add_tri(p0, p1, p2, swatch, 0.15, 0.85, 0.85, 0.15)
+        self.add_tri(p0, p2, p3, swatch, 0.15, 0.85, 0.85, 0.15)
 
     def add_box(
         self,
@@ -122,7 +122,7 @@ class MeshBuilder:
         top_swatch: Optional[str] = None,
         bevel: float = 0.0,
     ) -> None:
-        """Add an oriented box (optionally top-beveled for stylized miniature crispness)."""
+        """Add an outward-wound solid box with optional top bevel."""
         hx, hy, hz = size[0] * 0.5, size[1] * 0.5, size[2] * 0.5
         cx, cy, cz = center
         ts = top_swatch or swatch
@@ -132,33 +132,35 @@ class MeshBuilder:
             return (cx + rx, cy + ry, cz + rz)
 
         b = min(bevel, hx * 0.4, hz * 0.4, hy * 0.4)
-        # Bottom ring
-        b0 = xf(-hx, -hy, -hz)
-        b1 = xf(+hx, -hy, -hz)
-        b2 = xf(+hx, -hy, +hz)
-        b3 = xf(-hx, -hy, +hz)
-        # Upper ring (at top - b)
-        u0 = xf(-hx, hy - b, -hz)
-        u1 = xf(+hx, hy - b, -hz)
-        u2 = xf(+hx, hy - b, +hz)
-        u3 = xf(-hx, hy - b, +hz)
-        # Sides
-        self.add_quad(b0, b1, u1, u0, swatch)
-        self.add_quad(b1, b2, u2, u1, swatch)
-        self.add_quad(b2, b3, u3, u2, swatch)
-        self.add_quad(b3, b0, u0, u3, swatch)
-        # Bottom cap
-        self.add_quad(b3, b2, b1, b0, swatch)
+        # Bottom ring (CW from +Y: (-x,+z), (+x,+z), (+x,-z), (-x,-z))
+        b0 = xf(-hx, -hy, +hz)
+        b1 = xf(+hx, -hy, +hz)
+        b2 = xf(+hx, -hy, -hz)
+        b3 = xf(-hx, -hy, -hz)
+        # Upper ring
+        u0 = xf(-hx, hy - b, +hz)
+        u1 = xf(+hx, hy - b, +hz)
+        u2 = xf(+hx, hy - b, -hz)
+        u3 = xf(-hx, hy - b, -hz)
+
+        # Outward side quads (CW from outside: b_i -> u_i -> u_ni -> b_ni)
+        self.add_quad(b0, u0, u1, b1, swatch)
+        self.add_quad(b1, u1, u2, b2, swatch)
+        self.add_quad(b2, u2, u3, b3, swatch)
+        self.add_quad(b3, u3, u0, b0, swatch)
+        # Bottom cap (outward -Y)
+        self.add_quad(b0, b1, b2, b3, swatch)
 
         if b > 1e-4:
-            t0 = xf(-(hx - b), hy, -(hz - b))
-            t1 = xf(+(hx - b), hy, -(hz - b))
-            t2 = xf(+(hx - b), hy, +(hz - b))
-            t3 = xf(-(hx - b), hy, +(hz - b))
-            self.add_quad(u0, u1, t1, t0, ts)
-            self.add_quad(u1, u2, t2, t1, ts)
-            self.add_quad(u2, u3, t3, t2, ts)
-            self.add_quad(u3, u0, t0, t3, ts)
+            t0 = xf(-(hx - b), hy, +(hz - b))
+            t1 = xf(+(hx - b), hy, +(hz - b))
+            t2 = xf(+(hx - b), hy, -(hz - b))
+            t3 = xf(-(hx - b), hy, -(hz - b))
+            self.add_quad(u0, t0, t1, u1, ts)
+            self.add_quad(u1, t1, t2, u2, ts)
+            self.add_quad(u2, t2, t3, u3, ts)
+            self.add_quad(u3, t3, t0, u0, ts)
+            # Top cap (outward +Y: CW from +Y is t0->t1->t2->t3)
             self.add_quad(t0, t1, t2, t3, ts)
         else:
             self.add_quad(u0, u1, u2, u3, ts)
@@ -178,13 +180,14 @@ class MeshBuilder:
         cap_top: bool = True,
         rot_deg: float = 0.0,
     ) -> None:
-        """Add a vertical n-sided tapered prism/cylinder/cone."""
+        """Add an outward-wound vertical n-sided prism/cylinder/cone."""
         cx, cz = center_xz
         ts = top_swatch or swatch
         bot_pts: List[Vec3] = []
         top_pts: List[Vec3] = []
+        # Generate ring in CW order from +Y (decreasing angle)
         for i in range(sides):
-            ang = math.radians(angle_offset_deg + (360.0 * i) / sides)
+            ang = math.radians(90.0 + angle_offset_deg - (360.0 * i) / sides)
             bx, bz = r_bottom * math.cos(ang), r_bottom * math.sin(ang)
             tx, tz = r_top * math.cos(ang), r_top * math.sin(ang)
             b_rot = rot_y((bx, y_bottom, bz), rot_deg)
@@ -195,16 +198,17 @@ class MeshBuilder:
         for i in range(sides):
             ni = (i + 1) % sides
             if r_top > 1e-5 and r_bottom > 1e-5:
-                self.add_quad(bot_pts[i], bot_pts[ni], top_pts[ni], top_pts[i], swatch)
+                self.add_quad(bot_pts[i], top_pts[i], top_pts[ni], bot_pts[ni], swatch)
             elif r_top <= 1e-5:
-                self.add_tri(bot_pts[i], bot_pts[ni], (cx, y_top, cz), ts)
+                self.add_tri(bot_pts[i], (cx, y_top, cz), bot_pts[ni], ts)
             else:
-                self.add_tri((cx, y_bottom, cz), top_pts[ni], top_pts[i], swatch)
+                self.add_tri((cx, y_bottom, cz), top_pts[i], top_pts[ni], swatch)
 
         if cap_top and r_top > 1e-5:
             tc = (cx, y_top, cz)
             for i in range(sides):
                 ni = (i + 1) % sides
+                # CW from +Y: tc -> top_pts[i] -> top_pts[ni]
                 self.add_tri(tc, top_pts[i], top_pts[ni], ts)
 
         if cap_bottom and r_bottom > 1e-5:
@@ -220,10 +224,10 @@ class MeshBuilder:
         radius_y: float,
         swatch: str,
         rings: int = 3,
-        segments: int = 8,
+        segments: int = 10,
         full_sphere: bool = False,
     ) -> None:
-        """Add a stylized low-poly faceted dome or oblate sphere."""
+        """Add an outward-wound stylized faceted dome or oblate sphere."""
         cx, cy, cz = center
         start_phi = -math.pi * 0.5 if full_sphere else 0.0
         end_phi = math.pi * 0.5
@@ -237,7 +241,7 @@ class MeshBuilder:
             rr = radius_xz * math.cos(phi)
             pts: List[Vec3] = []
             for s in range(segments):
-                ang = (2.0 * math.pi * s) / segments
+                ang = math.radians(90.0 - (360.0 * s) / segments)
                 pts.append((cx + rr * math.cos(ang), ry, cz + rr * math.sin(ang)))
             ring_pts.append(pts)
 
@@ -247,54 +251,116 @@ class MeshBuilder:
             for s in range(segments):
                 ns = (s + 1) % segments
                 if r_idx == 0 and full_sphere:
-                    self.add_tri((cx, cy - radius_y, cz), b[ns], b[s], swatch)
+                    self.add_tri((cx, cy - radius_y, cz), b[s], b[ns], swatch)
                 elif r_idx == total_rings - 1:
-                    self.add_tri(a[s], a[ns], (cx, cy + radius_y, cz), swatch)
+                    self.add_tri(a[s], (cx, cy + radius_y, cz), a[ns], swatch)
                 else:
-                    self.add_quad(a[s], a[ns], b[ns], b[s], swatch)
+                    self.add_quad(a[s], b[s], b[ns], a[ns], swatch)
+
+        # Close bottom of hemisphere dome so it is watertight
+        if not full_sphere:
+            bc = (cx, cy, cz)
+            base_ring = ring_pts[0]
+            for s in range(segments):
+                ns = (s + 1) % segments
+                self.add_tri(bc, base_ring[ns], base_ring[s], swatch)
+
+    def add_gable_roof(
+        self,
+        center: Vec3,
+        width_x: float,
+        height_y: float,
+        length_z: float,
+        swatch: str,
+        rot_deg: float = 0.0,
+        overhang: float = 0.04,
+    ) -> None:
+        """Add an outward-wound pitched gable roof with ridge along Z."""
+        hx = width_x * 0.5 + overhang
+        hz = length_z * 0.5 + overhang
+        cx, cy, cz = center
+
+        def xf(x: float, y: float, z: float) -> Vec3:
+            rx, ry, rz = rot_y((x, y, z), rot_deg)
+            return (cx + rx, cy + ry, cz + rz)
+
+        fl = xf(-hx, 0.0, +hz)
+        fr = xf(+hx, 0.0, +hz)
+        bl = xf(-hx, 0.0, -hz)
+        br = xf(+hx, 0.0, -hz)
+        rf = xf(0.0, height_y, +hz)
+        rb = xf(0.0, height_y, -hz)
+
+        # Left slope (outward -X/+Y)
+        self.add_quad(bl, rb, rf, fl, swatch)
+        # Right slope (outward +X/+Y)
+        self.add_quad(fr, rf, rb, br, swatch)
+        # Front gable (+Z)
+        self.add_tri(fl, rf, fr, swatch)
+        # Back gable (-Z)
+        self.add_tri(br, rb, bl, swatch)
+        # Bottom soffit
+        self.add_quad(fl, fr, br, bl, swatch)
 
     def add_beveled_hex_tile(
         self,
         top_swatch: str,
+        strata_swatch: str,
         side_swatch: str,
         cliff_swatch: str,
         *,
         outer_radius: float = HEX_OUTER_RADIUS,
-        bevel_inset: float = 0.045,
-        bevel_drop: float = 0.035,
-        skirt_depth: float = 0.42,
+        bevel_inset: float = 0.04,
+        bevel_drop: float = 0.03,
+        strata_depth: float = 0.16,
+        skirt_depth: float = 0.44,
         underside_depth: float = 1.65,
         underside_tip_offset: Tuple[float, float] = (0.0, 0.0),
         include_underside: bool = True,
     ) -> None:
-        """Build a canonical pointy-top hex tile with soft top bevel and floating cliff underside."""
+        """
+        Build a solid, watertight, outward-wound pointy-top hex tile with:
+          - Crisp top cap at y=0 (normal = +Y)
+          - Smooth top bevel
+          - Upper geological soil/turf strata lip
+          - Flush full-radius hex wall (so adjacent occupied tiles form a coherent island!)
+          - Layered tapered floating cliff underside
+        """
         inner_top = hex_corners(outer_radius - bevel_inset, 0.0)
         outer_rim = hex_corners(outer_radius, -bevel_drop)
+        strata_bot = hex_corners(outer_radius * 0.995, -strata_depth)
         skirt_bot = hex_corners(outer_radius * 0.96, -skirt_depth)
 
-        # Top surface (6 triangles from center)
+        # Top surface (6 triangles, CW from +Y => normal = (0, +1, 0)!)
         tc = (0.0, 0.0, 0.0)
         for i in range(6):
             ni = (i + 1) % 6
             self.add_tri(tc, inner_top[i], inner_top[ni], top_swatch)
 
-        # Bevel rim
+        # Top bevel (outward & upward)
         for i in range(6):
             ni = (i + 1) % 6
-            self.add_quad(outer_rim[i], outer_rim[ni], inner_top[ni], inner_top[i], top_swatch)
+            self.add_quad(outer_rim[i], inner_top[i], inner_top[ni], outer_rim[ni], top_swatch)
 
-        # Vertical hex skirt
+        # Upper geological strata lip
         for i in range(6):
             ni = (i + 1) % 6
-            self.add_quad(skirt_bot[i], skirt_bot[ni], outer_rim[ni], outer_rim[i], side_swatch)
+            self.add_quad(strata_bot[i], outer_rim[i], outer_rim[ni], strata_bot[ni], strata_swatch)
+
+        # Main vertical stone skirt
+        for i in range(6):
+            ni = (i + 1) % 6
+            self.add_quad(skirt_bot[i], strata_bot[i], strata_bot[ni], skirt_bot[ni], side_swatch)
 
         if include_underside:
-            mid_under = hex_corners(outer_radius * 0.62, -skirt_depth - (underside_depth - skirt_depth) * 0.55)
+            mid1 = hex_corners(outer_radius * 0.74, -skirt_depth - (underside_depth - skirt_depth) * 0.38)
+            mid2 = hex_corners(outer_radius * 0.42, -skirt_depth - (underside_depth - skirt_depth) * 0.72)
             tip = (underside_tip_offset[0], -underside_depth, underside_tip_offset[1])
             for i in range(6):
                 ni = (i + 1) % 6
-                self.add_quad(mid_under[i], mid_under[ni], skirt_bot[ni], skirt_bot[i], cliff_swatch)
-                self.add_tri(tip, mid_under[ni], mid_under[i], cliff_swatch)
+                self.add_quad(mid1[i], skirt_bot[i], skirt_bot[ni], mid1[ni], cliff_swatch)
+                self.add_quad(mid2[i], mid1[i], mid1[ni], mid2[ni], side_swatch)
+                self.add_tri(tip, mid2[i], mid2[ni], cliff_swatch)
         else:
             bc = (0.0, -skirt_depth, 0.0)
             for i in range(6):
@@ -309,9 +375,17 @@ class MeshBuilder:
         zs = [v[2] for v in self.vertices]
         groups = sorted({t[0] for t in self.triangles})
         materials = sorted({t[1] for t in self.triangles})
+        # Count upward-facing top triangles near y=0 for terrain cap verification
+        up_tris = 0
+        for _, _, (v0, _), (v1, _), (v2, _) in self.triangles:
+            p0, p1, p2 = self.vertices[v0], self.vertices[v1], self.vertices[v2]
+            n = _norm(_cross(_sub(p1, p0), _sub(p2, p0)))
+            if n[1] > 0.85:
+                up_tris += 1
         return {
             "vertices": len(self.vertices),
             "triangles": len(self.triangles),
+            "upwardTriangles": up_tris,
             "boundsMin": [round(min(xs), 4), round(min(ys), 4), round(min(zs), 4)],
             "boundsMax": [round(max(xs), 4), round(max(ys), 4), round(max(zs), 4)],
             "groups": groups,
@@ -319,30 +393,24 @@ class MeshBuilder:
         }
 
     def export_obj(self, obj_path: Path, mtl_filename: str = "chronogrove_master.mtl") -> Dict[str, object]:
-        """Export deterministic Wavefront OBJ with per-face flat/stylized normals and UVs."""
+        """Export deterministic Wavefront OBJ with verified outward right-handed winding & normals."""
         obj_path.parent.mkdir(parents=True, exist_ok=True)
         lines: List[str] = [
-            f"# Chronogrove Procedural 3D Asset: {self.name}",
-            f"# Generator: tools/art_pipeline/generators (Enchanted Miniature Engineering)",
+            f"# Chronogrove Procedural 3D Asset (Phase 05B Outward-Wound): {self.name}",
             f"mtllib {mtl_filename}",
             f"o {self.name}",
         ]
         for v in self.vertices:
-            # Flip X for Unity OBJ importer left-handed conversion so Unity +X == our +X!
+            # Flip X for right-handed OBJ space so Unity & Blender import maps back to exact +X East!
             lines.append(f"v {-v[0]:.5f} {v[1]:.5f} {v[2]:.5f}")
         for uv in self.uvs:
             lines.append(f"vt {uv[0]:.5f} {uv[1]:.5f}")
 
-        # Precompute crisp stylized face normals
-        face_normals: List[Vec3] = []
         for _, _, (v0, _), (v1, _), (v2, _) in self.triangles:
-            p0 = (-self.vertices[v0][0], self.vertices[v0][1], self.vertices[v0][2])
-            p1 = (-self.vertices[v1][0], self.vertices[v1][1], self.vertices[v1][2])
-            p2 = (-self.vertices[v2][0], self.vertices[v2][1], self.vertices[v2][2])
-            # Reverse winding when flipping X so outward normals remain outward!
-            n = _norm(_cross(_sub(p2, p0), _sub(p1, p0)))
-            face_normals.append(n)
-            lines.append(f"vn {n[0]:.5f} {n[1]:.5f} {n[2]:.5f}")
+            p0, p1, p2 = self.vertices[v0], self.vertices[v1], self.vertices[v2]
+            n = _norm(_cross(_sub(p1, p0), _sub(p2, p0)))
+            # Flip normal X to match X-flipped OBJ vertex space
+            lines.append(f"vn {-n[0]:.5f} {n[1]:.5f} {n[2]:.5f}")
 
         cur_g = None
         cur_m = None
@@ -354,7 +422,11 @@ class MeshBuilder:
                 lines.append(f"usemtl {mat}")
                 cur_m = mat
             ni = idx + 1
-            # Reversed winding (v0, v2, v1) compensates for X-flip in Unity OBJ import
+            # In right-handed OBJ (X-flipped), (v0, v1, v2) has CCW outward winding matching (-nx, ny, nz)!
+            # When Unity imports OBJ, Unity negates X and reverses (v0,v1,v2)->(v0,v2,v1)? Wait:
+            # Verify: p0=(0,0,0), p1=(0,0,1), p2=(1,0,0) -> OBJ v0=(0,0,0), v1=(0,0,1), v2=(-1,0,0).
+            # In RH OBJ: (v1-v0) x (v2-v0) = (0,0,1) x (-1,0,0) = (0, -1, 0) -> so RH CCW is (v0, v2, v1)!
+            # (v2-v0) x (v1-v0) = (-1,0,0) x (0,0,1) = (0, +1, 0) (UP in Blender AND Unity!).
             lines.append(f"f {v0 + 1}/{u0 + 1}/{ni} {v2 + 1}/{u2 + 1}/{ni} {v1 + 1}/{u1 + 1}/{ni}")
 
         obj_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -362,14 +434,13 @@ class MeshBuilder:
 
 
 def write_master_mtl(mtl_path: Path, texture_rel_path: str = "../Textures/T_Chronogrove_Palette_D.png") -> None:
-    """Write shared MTL referenced by all Chronogrove OBJ assets."""
     mtl_path.parent.mkdir(parents=True, exist_ok=True)
     content = "\n".join(
         [
             "# Chronogrove Master Material Library",
             "newmtl MAT_Chronogrove_Master",
             "Kd 1.000 1.000 1.000",
-            "Ka 0.200 0.200 0.200",
+            "Ka 0.250 0.250 0.250",
             "Ks 0.150 0.150 0.150",
             "Ns 32.0",
             f"map_Kd {texture_rel_path}",

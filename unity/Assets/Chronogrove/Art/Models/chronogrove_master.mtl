@@ -1,7 +1,7 @@
 # Chronogrove Master Material Library
 newmtl MAT_Chronogrove_Master
 Kd 1.000 1.000 1.000
-Ka 0.200 0.200 0.200
+Ka 0.250 0.250 0.250
 Ks 0.150 0.150 0.150
 Ns 32.0
 map_Kd ../Textures/T_Chronogrove_Palette_D.png

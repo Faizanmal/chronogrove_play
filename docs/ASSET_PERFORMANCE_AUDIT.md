@@ -1,11 +1,16 @@
 # CHRONOGROVE — Asset Performance & WebGL Budget Audit
 
-**Document Status:** Phase 05 Measured Audit  
+**Document Status:** Phase 05B Measured Audit (`10,764` total triangles across `42` upgraded outward-wound meshes; Blender `5.3.0` `.blend`/`.fbx` archived; Audio RAM separated strictly from GPU Texture VRAM)  
 **Source of Truth:** [`tools/art_pipeline/recipes/asset_manifest.json`](file:///j:/Hackathons/Devpost/play-chronogrove/tools/art_pipeline/recipes/asset_manifest.json)
 
 ---
 
-## 1. Measured 3D Geometry Budgets (All 42 Meshes)
+## 1. Measured 3D Geometry Budgets (Phase 05B Upgraded 42-Mesh Library)
+
+- **Total Library:** `42` meshes, **`10,764` triangles combined** (`0` inverted top caps, `0` degenerate triangles, `0` missing scripts).
+- **GPU Texture Memory (Strict VRAM — excluding Audio):** `2 × 512×512` palette PNGs (`140 KB` disk / `2.0 MB` RGBA VRAM) + `24 × 128×128` UI icon PNGs (`43 KB` disk / `1.5 MB` RGBA VRAM) = **`3.5 MB` GPU Texture VRAM**.
+- **Audio Memory (System Audio RAM — NOT GPU VRAM):** `10 × 22050 Hz` WAV clips = **`275 KB` disk / `0.28 MB` RAM**.
+- **Runtime Profiling Note:** Actual visible draw calls, batches, SetPass calls, and CPU/GPU frame times will be measured in Phase 06 PlayMode and Phase 08 live WebGL profiling.
 
 | Category | Asset Count | Measured Min Tris | Measured Max Tris | Category Total Tris | Target Budget / Asset | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

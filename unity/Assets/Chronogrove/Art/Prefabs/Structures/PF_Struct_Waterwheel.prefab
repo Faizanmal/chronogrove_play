@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7645448788245667779, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2e6a4f7a01efe5544bce7c5258dc85f2, type: 2}
     - target: {fileID: -2673688636124872392, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -70,20 +74,20 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8998659087533329205}
+      addedObject: {fileID: 9034065223109703613}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8903902817711961973}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7278980885186037626}
+      addedObject: {fileID: 1601471347482084051}
   m_SourcePrefab: {fileID: 100100000, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
 --- !u!1 &5239883612950471846 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fd6f0f26d56bd65408c947a0b84fb91a, type: 3}
   m_PrefabInstance: {fileID: 4933314831794084343}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8998659087533329205
+--- !u!114 &9034065223109703613
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,9 +96,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 5239883612950471846}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 7acae1aaff827ec40b2917da76bfa270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chronogrove.Presentation::Chronogrove.Presentation.TileVisualStateDriver
+  _wetness: 0
+  _frost: 0
+  _scorch: 0
+  _blight: 0
+  _disabledAmount: 0
 --- !u!65 &8903902817711961973
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -116,7 +125,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5, y: 0.7, z: 1.5}
   m_Center: {x: 0, y: 0.35, z: 0}
---- !u!114 &7278980885186037626
+--- !u!114 &1601471347482084051
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -125,7 +134,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5239883612950471846}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 9e50dad80b096fb4582d5f301d7aa5d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chronogrove.Presentation::Chronogrove.Presentation.StructureRotorAnimator
   rotorTransform: {fileID: 5645953074692901828}

@@ -22,20 +22,21 @@
       "enumName": "Void",
       "enumValue": 0,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Void_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 312,
-      "triangles": 132,
+      "vertices": 576,
+      "triangles": 192,
+      "upwardTriangles": 48,
       "boundsMin": [
-        -0.6302,
-        -0.14,
-        -0.72
+        -0.6582,
+        -0.16,
+        -0.76
       ],
       "boundsMax": [
-        0.6302,
-        0.03,
-        0.72
+        0.6582,
+        0.05,
+        0.76
       ],
       "groups": [
         "void_ring"
@@ -51,11 +52,12 @@
       "enumName": "Bedrock",
       "enumValue": 1,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Bedrock_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 218,
-      "triangles": 92,
+      "vertices": 600,
+      "triangles": 200,
+      "upwardTriangles": 38,
       "boundsMin": [
         -0.866,
         -1.75,
@@ -63,7 +65,7 @@
       ],
       "boundsMax": [
         0.866,
-        0.09,
+        0.11,
         1.0
       ],
       "groups": [
@@ -81,11 +83,12 @@
       "enumName": "AridSoil",
       "enumValue": 2,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_AridSoil_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 206,
-      "triangles": 92,
+      "vertices": 684,
+      "triangles": 228,
+      "upwardTriangles": 48,
       "boundsMin": [
         -0.866,
         -1.55,
@@ -93,7 +96,7 @@
       ],
       "boundsMax": [
         0.866,
-        0.05,
+        0.055,
         1.0
       ],
       "groups": [
@@ -111,11 +114,12 @@
       "enumName": "FertileSoil",
       "enumValue": 3,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_FertileSoil_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 228,
-      "triangles": 108,
+      "vertices": 708,
+      "triangles": 236,
+      "upwardTriangles": 43,
       "boundsMin": [
         -0.866,
         -1.65,
@@ -123,7 +127,7 @@
       ],
       "boundsMax": [
         0.866,
-        0.024,
+        0.05,
         1.0
       ],
       "groups": [
@@ -141,11 +145,12 @@
       "enumName": "LushMeadow",
       "enumValue": 4,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_LushMeadow_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 408,
-      "triangles": 168,
+      "vertices": 918,
+      "triangles": 306,
+      "upwardTriangles": 21,
       "boundsMin": [
         -0.866,
         -1.7,
@@ -153,14 +158,15 @@
       ],
       "boundsMax": [
         0.866,
-        0.045,
+        0.1,
         1.0
       ],
       "groups": [
-        "biome_detail",
+        "biome_foliage",
         "hex_body"
       ],
       "materials": [
+        "MAT_Chronogrove_Foliage",
         "MAT_Chronogrove_Master"
       ]
     },
@@ -171,11 +177,12 @@
       "enumName": "Forest",
       "enumValue": 5,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Forest_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 448,
-      "triangles": 188,
+      "vertices": 1032,
+      "triangles": 344,
+      "upwardTriangles": 37,
       "boundsMin": [
         -0.866,
         -1.85,
@@ -183,14 +190,16 @@
       ],
       "boundsMax": [
         0.866,
-        0.07,
+        0.26,
         1.0
       ],
       "groups": [
         "biome_detail",
+        "biome_foliage",
         "hex_body"
       ],
       "materials": [
+        "MAT_Chronogrove_Foliage",
         "MAT_Chronogrove_Master"
       ]
     },
@@ -201,11 +210,12 @@
       "enumName": "Wetland",
       "enumValue": 6,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Wetland_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 268,
-      "triangles": 112,
+      "vertices": 876,
+      "triangles": 292,
+      "upwardTriangles": 49,
       "boundsMin": [
         -0.866,
         -1.6,
@@ -213,15 +223,17 @@
       ],
       "boundsMax": [
         0.866,
-        0.065,
+        0.28,
         1.0
       ],
       "groups": [
         "biome_detail",
+        "biome_foliage",
         "hex_body",
         "wetland_water"
       ],
       "materials": [
+        "MAT_Chronogrove_Foliage",
         "MAT_Chronogrove_Master",
         "MAT_Chronogrove_Water"
       ]
@@ -233,11 +245,12 @@
       "enumName": "Scorched",
       "enumValue": 7,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Scorched_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 206,
-      "triangles": 92,
+      "vertices": 600,
+      "triangles": 200,
+      "upwardTriangles": 40,
       "boundsMin": [
         -0.866,
         -1.65,
@@ -245,7 +258,7 @@
       ],
       "boundsMax": [
         0.866,
-        0.07,
+        0.09,
         1.0
       ],
       "groups": [
@@ -263,11 +276,12 @@
       "enumName": "Permafrost",
       "enumValue": 8,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_Permafrost_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 318,
-      "triangles": 132,
+      "vertices": 708,
+      "triangles": 236,
+      "upwardTriangles": 41,
       "boundsMin": [
         -0.866,
         -1.8,
@@ -275,7 +289,7 @@
       ],
       "boundsMax": [
         0.866,
-        0.14,
+        0.18,
         1.0
       ],
       "groups": [
@@ -293,11 +307,12 @@
       "enumName": "VolcanicBasalt",
       "enumValue": 9,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_VolcanicBasalt_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 288,
-      "triangles": 120,
+      "vertices": 684,
+      "triangles": 228,
+      "upwardTriangles": 45,
       "boundsMin": [
         -0.866,
         -1.95,
@@ -305,7 +320,7 @@
       ],
       "boundsMax": [
         0.866,
-        0.14,
+        0.16,
         1.0
       ],
       "groups": [
@@ -323,11 +338,12 @@
       "enumName": "AncientRuins",
       "enumValue": 10,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Terrain/SM_Terrain_AncientRuins_v01.obj",
-      "budgetMaxTris": 500,
+      "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 288,
-      "triangles": 132,
+      "vertices": 720,
+      "triangles": 240,
+      "upwardTriangles": 47,
       "boundsMin": [
         -0.866,
         -1.9,
@@ -335,14 +351,16 @@
       ],
       "boundsMax": [
         0.866,
-        0.14,
+        0.22,
         1.0
       ],
       "groups": [
         "biome_detail",
+        "energy_core",
         "hex_body"
       ],
       "materials": [
+        "MAT_Chronogrove_Energy",
         "MAT_Chronogrove_Master"
       ]
     },
@@ -353,23 +371,24 @@
       "enumName": "Aqueduct",
       "enumValue": 1,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_Aqueduct_v01.obj",
-      "budgetMaxTris": 600,
+      "budgetMaxTris": 1400,
       "directionalPorts": [
         0,
         3
       ],
       "status": "ProductionProcedural",
-      "vertices": 312,
-      "triangles": 156,
+      "vertices": 1656,
+      "triangles": 552,
+      "upwardTriangles": 124,
       "boundsMin": [
         -0.866,
         0.0,
-        -0.19
+        -0.22
       ],
       "boundsMax": [
         0.866,
-        0.525,
-        0.19
+        0.66,
+        0.22
       ],
       "groups": [
         "stone_channel",
@@ -387,7 +406,7 @@
       "enumName": "Cistern",
       "enumValue": 2,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_Cistern_v01.obj",
-      "budgetMaxTris": 600,
+      "budgetMaxTris": 1400,
       "directionalPorts": [
         0,
         1,
@@ -397,17 +416,18 @@
         5
       ],
       "status": "ProductionProcedural",
-      "vertices": 480,
-      "triangles": 208,
+      "vertices": 1344,
+      "triangles": 448,
+      "upwardTriangles": 104,
       "boundsMin": [
-        -0.6098,
+        -0.6467,
         0.0,
-        -0.6098
+        -0.6467
       ],
       "boundsMax": [
-        0.6098,
-        0.58,
-        0.6098
+        0.6467,
+        0.7,
+        0.6467
       ],
       "groups": [
         "basin_body",
@@ -425,32 +445,35 @@
       "enumName": "Waterwheel",
       "enumValue": 3,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_Waterwheel_v01.obj",
-      "budgetMaxTris": 900,
+      "budgetMaxTris": 1800,
       "directionalPorts": [
         0,
         3
       ],
       "status": "ProductionProcedural",
-      "vertices": 628,
-      "triangles": 308,
+      "vertices": 1692,
+      "triangles": 564,
+      "upwardTriangles": 140,
       "boundsMin": [
-        -0.8011,
+        -0.8227,
         0.0,
-        -0.52
+        -0.57
       ],
       "boundsMax": [
-        0.8011,
-        0.805,
-        0.48
+        0.8227,
+        0.98,
+        0.53
       ],
       "groups": [
         "energy_core",
         "mill_base",
+        "water_surface",
         "wheel_rotor"
       ],
       "materials": [
         "MAT_Chronogrove_Energy",
-        "MAT_Chronogrove_Master"
+        "MAT_Chronogrove_Master",
+        "MAT_Chronogrove_Water"
       ]
     },
     {
@@ -460,20 +483,21 @@
       "enumName": "SunSpire",
       "enumValue": 4,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_SunSpire_v01.obj",
-      "budgetMaxTris": 750,
+      "budgetMaxTris": 1500,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 400,
-      "triangles": 176,
+      "vertices": 984,
+      "triangles": 328,
+      "upwardTriangles": 76,
       "boundsMin": [
-        -0.4677,
+        -0.5728,
         0.0,
-        -0.54
+        -0.5728
       ],
       "boundsMax": [
-        0.4677,
-        1.48,
-        0.54
+        0.5728,
+        1.6,
+        0.5728
       ],
       "groups": [
         "energy_core",
@@ -491,22 +515,23 @@
       "enumName": "WindTurbine",
       "enumValue": 5,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_WindTurbine_v01.obj",
-      "budgetMaxTris": 850,
+      "budgetMaxTris": 1600,
       "directionalPorts": [
         0
       ],
       "status": "ProductionProcedural",
-      "vertices": 452,
-      "triangles": 204,
+      "vertices": 984,
+      "triangles": 328,
+      "upwardTriangles": 74,
       "boundsMin": [
-        -0.46,
+        -0.52,
         0.0,
-        -0.5769
+        -0.6252
       ],
       "boundsMax": [
-        0.46,
-        1.94,
-        0.5769
+        0.52,
+        2.035,
+        0.6252
       ],
       "groups": [
         "blade_rotor",
@@ -525,7 +550,7 @@
       "enumName": "RelayPylon",
       "enumValue": 6,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_RelayPylon_v01.obj",
-      "budgetMaxTris": 750,
+      "budgetMaxTris": 1400,
       "directionalPorts": [
         0,
         1,
@@ -535,17 +560,18 @@
         5
       ],
       "status": "ProductionProcedural",
-      "vertices": 446,
-      "triangles": 188,
+      "vertices": 1020,
+      "triangles": 340,
+      "upwardTriangles": 76,
       "boundsMin": [
-        -0.381,
+        -0.5,
         0.0,
-        -0.44
+        -0.433
       ],
       "boundsMax": [
-        0.381,
-        1.3,
-        0.44
+        0.5,
+        1.38,
+        0.433
       ],
       "groups": [
         "energy_core",
@@ -563,27 +589,30 @@
       "enumName": "SeedShrine",
       "enumValue": 7,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_SeedShrine_v01.obj",
-      "budgetMaxTris": 850,
+      "budgetMaxTris": 1600,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 588,
-      "triangles": 240,
+      "vertices": 1188,
+      "triangles": 396,
+      "upwardTriangles": 78,
       "boundsMin": [
-        -0.56,
+        -0.62,
         0.0,
-        -0.56
+        -0.62
       ],
       "boundsMax": [
-        0.56,
-        1.14,
-        0.56
+        0.62,
+        1.28,
+        0.62
       ],
       "groups": [
         "energy_core",
-        "shrine_body"
+        "shrine_body",
+        "shrine_foliage"
       ],
       "materials": [
         "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Foliage",
         "MAT_Chronogrove_Master"
       ]
     },
@@ -594,20 +623,21 @@
       "enumName": "MistCondenser",
       "enumValue": 8,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_MistCondenser_v01.obj",
-      "budgetMaxTris": 800,
+      "budgetMaxTris": 1500,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 460,
-      "triangles": 208,
+      "vertices": 936,
+      "triangles": 312,
+      "upwardTriangles": 70,
       "boundsMin": [
-        -0.5,
+        -0.56,
         0.0,
-        -0.5
+        -0.56
       ],
       "boundsMax": [
-        0.5,
-        1.06,
-        0.5
+        0.56,
+        1.24,
+        0.56
       ],
       "groups": [
         "condenser_frame",
@@ -625,20 +655,21 @@
       "enumName": "ThermalSpire",
       "enumValue": 9,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_ThermalSpire_v01.obj",
-      "budgetMaxTris": 800,
+      "budgetMaxTris": 1500,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 360,
-      "triangles": 144,
+      "vertices": 792,
+      "triangles": 264,
+      "upwardTriangles": 66,
       "boundsMin": [
-        -0.4503,
+        -0.58,
         0.0,
-        -0.52
+        -0.5023
       ],
       "boundsMax": [
-        0.4503,
-        1.22,
-        0.52
+        0.58,
+        1.32,
+        0.5023
       ],
       "groups": [
         "energy_core",
@@ -656,22 +687,23 @@
       "enumName": "StoneBarrier",
       "enumValue": 10,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_StoneBarrier_v01.obj",
-      "budgetMaxTris": 600,
+      "budgetMaxTris": 1200,
       "directionalPorts": [
         0
       ],
       "status": "ProductionProcedural",
-      "vertices": 304,
-      "triangles": 152,
+      "vertices": 552,
+      "triangles": 184,
+      "upwardTriangles": 40,
       "boundsMin": [
-        -0.03,
+        -0.07,
         0.0,
-        -0.53
+        -0.59
       ],
       "boundsMax": [
-        0.44,
-        0.69,
-        0.53
+        0.47,
+        0.75,
+        0.59
       ],
       "groups": [
         "barrier_wall"
@@ -687,23 +719,24 @@
       "enumName": "SkyBridge",
       "enumValue": 11,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Structures/SM_Struct_SkyBridge_v01.obj",
-      "budgetMaxTris": 650,
+      "budgetMaxTris": 1500,
       "directionalPorts": [
         0,
         3
       ],
       "status": "ProductionProcedural",
-      "vertices": 248,
-      "triangles": 124,
+      "vertices": 1236,
+      "triangles": 412,
+      "upwardTriangles": 84,
       "boundsMin": [
         -0.866,
-        -0.27,
-        -0.295
+        -0.3,
+        -0.325
       ],
       "boundsMax": [
         0.866,
-        0.23,
-        0.295
+        0.495,
+        0.325
       ],
       "groups": [
         "bridge_arch",
@@ -721,20 +754,21 @@
       "enumName": "AncientSpring",
       "enumValue": 100,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_AncientSpring_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2000,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 486,
-      "triangles": 210,
+      "vertices": 1464,
+      "triangles": 488,
+      "upwardTriangles": 96,
       "boundsMin": [
-        -0.72,
+        -0.76,
         0.0,
-        -0.72
+        -0.76
       ],
       "boundsMax": [
-        0.72,
-        0.92,
-        0.72
+        0.76,
+        1.0,
+        0.76
       ],
       "groups": [
         "fountain_stone",
@@ -752,20 +786,21 @@
       "enumName": "Settlement",
       "enumValue": 101,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_Settlement_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2500,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 452,
-      "triangles": 204,
+      "vertices": 756,
+      "triangles": 252,
+      "upwardTriangles": 62,
       "boundsMin": [
-        -0.6409,
+        -0.78,
         0.0,
-        -0.74
+        -0.6755
       ],
       "boundsMax": [
-        0.6409,
-        1.01,
-        0.74
+        0.78,
+        1.14,
+        0.6755
       ],
       "groups": [
         "lantern_windows",
@@ -783,20 +818,21 @@
       "enumName": "Settlement_Damaged",
       "enumValue": 101,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_Settlement_Damaged_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2500,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 268,
-      "triangles": 128,
+      "vertices": 528,
+      "triangles": 176,
+      "upwardTriangles": 44,
       "boundsMin": [
-        -0.6409,
+        -0.78,
         0.0,
-        -0.74
+        -0.6755
       ],
       "boundsMax": [
-        0.6409,
-        0.44,
-        0.74
+        0.78,
+        0.5,
+        0.6755
       ],
       "groups": [
         "lantern_windows",
@@ -814,27 +850,30 @@
       "enumName": "Settlement_Restored",
       "enumValue": 101,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_Settlement_Restored_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2500,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 656,
-      "triangles": 288,
+      "vertices": 1086,
+      "triangles": 362,
+      "upwardTriangles": 70,
       "boundsMin": [
-        -0.6409,
+        -0.78,
         0.0,
-        -0.74
+        -0.6755
       ],
       "boundsMax": [
-        0.6409,
-        1.1,
-        0.74
+        0.78,
+        1.225,
+        0.6755
       ],
       "groups": [
         "lantern_windows",
-        "village_base"
+        "village_base",
+        "village_foliage"
       ],
       "materials": [
         "MAT_Chronogrove_Energy",
+        "MAT_Chronogrove_Foliage",
         "MAT_Chronogrove_Master"
       ]
     },
@@ -845,20 +884,21 @@
       "enumName": "AncientMonolith",
       "enumValue": 102,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_AncientMonolith_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2000,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 360,
-      "triangles": 156,
+      "vertices": 852,
+      "triangles": 284,
+      "upwardTriangles": 64,
       "boundsMin": [
-        -0.5889,
+        -0.72,
         0.0,
-        -0.68
+        -0.6235
       ],
       "boundsMax": [
-        0.5889,
-        1.6,
-        0.68
+        0.72,
+        1.94,
+        0.6235
       ],
       "groups": [
         "monolith_core",
@@ -876,20 +916,21 @@
       "enumName": "WildlifeHabitat",
       "enumValue": 103,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_WildlifeHabitat_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2000,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 348,
-      "triangles": 154,
+      "vertices": 1032,
+      "triangles": 344,
+      "upwardTriangles": 42,
       "boundsMin": [
-        -0.68,
+        -0.72,
         0.0,
-        -0.68
+        -0.72
       ],
       "boundsMax": [
-        0.68,
-        0.94,
-        0.68
+        0.72,
+        0.98,
+        0.72
       ],
       "groups": [
         "habitat_foliage",
@@ -907,20 +948,21 @@
       "enumName": "VolcanicVent",
       "enumValue": 104,
       "file": "J:/Hackathons/Devpost/play-chronogrove/unity/Assets/Chronogrove/Art/Models/Landmarks/SM_Landmark_VolcanicVent_v01.obj",
-      "budgetMaxTris": 1500,
+      "budgetMaxTris": 2000,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 410,
-      "triangles": 164,
+      "vertices": 720,
+      "triangles": 240,
+      "upwardTriangles": 60,
       "boundsMin": [
-        -0.6667,
+        -0.78,
         0.0,
-        -0.7215
+        -0.78
       ],
       "boundsMax": [
-        0.74,
-        0.65,
-        0.7215
+        0.78,
+        0.7,
+        0.78
       ],
       "groups": [
         "magma_core",
@@ -941,17 +983,18 @@
       "budgetMaxTris": 250,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 134,
+      "vertices": 168,
       "triangles": 56,
+      "upwardTriangles": 11,
       "boundsMin": [
-        -0.13,
+        -0.1126,
         0.0,
-        -0.1126
+        -0.13
       ],
       "boundsMax": [
-        0.13,
+        0.1126,
         0.38,
-        0.1126
+        0.13
       ],
       "groups": [
         "sapling"
@@ -970,17 +1013,18 @@
       "budgetMaxTris": 450,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 326,
+      "vertices": 414,
       "triangles": 138,
+      "upwardTriangles": 25,
       "boundsMin": [
-        -0.31,
+        -0.2872,
         0.0,
-        -0.273
+        -0.26
       ],
       "boundsMax": [
-        0.32,
+        0.2959,
         0.8,
-        0.273
+        0.28
       ],
       "groups": [
         "tree_canopy",
@@ -1001,17 +1045,18 @@
       "budgetMaxTris": 300,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 230,
+      "vertices": 276,
       "triangles": 92,
+      "upwardTriangles": 23,
       "boundsMin": [
-        -0.28,
+        -0.2425,
         0.0,
-        -0.2425
+        -0.28
       ],
       "boundsMax": [
-        0.28,
+        0.2425,
         0.84,
-        0.2425
+        0.28
       ],
       "groups": [
         "canopy",
@@ -1032,17 +1077,18 @@
       "budgetMaxTris": 300,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 230,
+      "vertices": 276,
       "triangles": 92,
+      "upwardTriangles": 23,
       "boundsMin": [
-        -0.28,
+        -0.2425,
         0.0,
-        -0.2425
+        -0.28
       ],
       "boundsMax": [
-        0.28,
+        0.2425,
         0.84,
-        0.2425
+        0.28
       ],
       "groups": [
         "canopy",
@@ -1063,17 +1109,18 @@
       "budgetMaxTris": 300,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 112,
-      "triangles": 48,
+      "vertices": 192,
+      "triangles": 64,
+      "upwardTriangles": 0,
       "boundsMin": [
-        -0.2252,
+        -0.2436,
         0.0,
-        -0.1836
+        -0.21
       ],
       "boundsMax": [
-        0.27,
+        0.2631,
         0.19,
-        0.2132
+        0.22
       ],
       "groups": [
         "bush"
@@ -1092,8 +1139,9 @@
       "budgetMaxTris": 200,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 200,
+      "vertices": 240,
       "triangles": 80,
+      "upwardTriangles": 20,
       "boundsMin": [
         -0.1097,
         0.0,
@@ -1121,17 +1169,18 @@
       "budgetMaxTris": 350,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 420,
+      "vertices": 468,
       "triangles": 156,
+      "upwardTriangles": 24,
       "boundsMin": [
-        -0.2064,
+        -0.2128,
         0.0,
-        -0.19
+        -0.1836
       ],
       "boundsMax": [
-        0.145,
+        0.1428,
         0.25,
-        0.19
+        0.1922
       ],
       "groups": [
         "flowers"
@@ -1150,17 +1199,18 @@
       "budgetMaxTris": 250,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 540,
+      "vertices": 648,
       "triangles": 216,
+      "upwardTriangles": 54,
       "boundsMin": [
-        -0.133,
+        -0.1375,
         0.0,
-        -0.1493
+        -0.1448
       ],
       "boundsMax": [
-        0.1391,
+        0.1375,
         0.44,
-        0.1493
+        0.1509
       ],
       "groups": [
         "reeds"
@@ -1179,17 +1229,18 @@
       "budgetMaxTris": 350,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 321,
-      "triangles": 129,
+      "vertices": 486,
+      "triangles": 162,
+      "upwardTriangles": 15,
       "boundsMin": [
-        -0.25,
+        -0.2339,
         0.0,
-        -0.1386
+        -0.16
       ],
       "boundsMax": [
-        0.25,
+        0.2353,
         0.352,
-        0.1953
+        0.21
       ],
       "groups": [
         "blight_fungi"
@@ -1208,12 +1259,13 @@
       "budgetMaxTris": 200,
       "directionalPorts": [],
       "status": "ProductionProcedural",
-      "vertices": 98,
+      "vertices": 132,
       "triangles": 44,
+      "upwardTriangles": 13,
       "boundsMin": [
         -0.1699,
         0.0,
-        -0.0666
+        -0.0566
       ],
       "boundsMax": [
         0.2018,
@@ -1237,15 +1289,16 @@
       "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProceduralPrototype",
-      "vertices": 716,
-      "triangles": 294,
+      "vertices": 906,
+      "triangles": 302,
+      "upwardTriangles": 50,
       "boundsMin": [
         -0.25,
         0.0,
         -0.25
       ],
       "boundsMax": [
-        0.35,
+        0.3409,
         0.49,
         0.25
       ],
@@ -1268,17 +1321,18 @@
       "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProceduralPrototype",
-      "vertices": 496,
+      "vertices": 576,
       "triangles": 192,
+      "upwardTriangles": 16,
       "boundsMin": [
-        -0.2864,
+        -0.2928,
         0.06,
-        -0.2593
+        -0.2529
       ],
       "boundsMax": [
-        0.295,
+        0.2928,
         0.56,
-        0.2593
+        0.2615
       ],
       "groups": [
         "ripple_body",
@@ -1299,15 +1353,16 @@
       "budgetMaxTris": 800,
       "directionalPorts": [],
       "status": "ProceduralPrototype",
-      "vertices": 444,
+      "vertices": 582,
       "triangles": 194,
+      "upwardTriangles": 39,
       "boundsMin": [
-        -0.1559,
+        -0.18,
         0.0,
         -0.24
       ],
       "boundsMax": [
-        0.205,
+        0.1976,
         0.67,
         0.24
       ],
@@ -1607,7 +1662,7 @@
       "status": "ProductionProcedural"
     }
   ],
-  "deterministicMeshDigest": "a75272d4cb7a3f1164314a03a08a90edb6805899ed616384391c2a56679ced4d",
+  "deterministicMeshDigest": "c43aed7276932ba2a1f06cd47033328db4b4d825b1280672cbfe405b439543c3",
   "validation": {
     "valid": true,
     "errorCount": 0,
@@ -1618,7 +1673,7 @@
       "biomeCount": 11,
       "structureCount": 11,
       "landmarkCount": 5,
-      "totalTrianglesAcrossLibrary": 6511,
+      "totalTrianglesAcrossLibrary": 10764,
       "iconCount": 24,
       "audioCount": 10,
       "totalAudioBytes": 281796

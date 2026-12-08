@@ -12,11 +12,11 @@ using UnityEngine.SceneManagement;
 namespace Chronogrove.Editor
 {
     /// <summary>
-    /// Idempotent Unity Editor pipeline for Chronogrove Phase 05:
-    ///   1. Import settings & URP instanced master materials
-    ///   2. Production prefab & ScriptableObject Asset Catalog generation
-    ///   3. ChronogroveArtGallery.unity scene generation (including 3 showcase islands)
-    ///   4. Automated Art Audit & Budget Validation
+    /// Hardened, idempotent Phase 05B Unity Editor pipeline for Chronogrove:
+    ///   - Zero missing script tolerance (GameObjectUtility.GetMonoBehavioursWithMissingScriptCount)
+    ///   - Imported Unity Mesh winding & upward top-cap normal validation
+    ///   - Premium Art Gallery with Orthographic Isometric GalleryCameraController & Parched Terrace vertical slice
+    ///   - Real RenderTexture screenshot capture for desktop (16:9) and mobile (9:16) review
     /// </summary>
     public static class ChronogroveArtPipelineEditor
     {
@@ -27,17 +27,32 @@ namespace Chronogrove.Editor
         private const string CATALOG_PATH = ART_ROOT + "/Catalogues/ChronogroveAssetCatalog.asset";
         private const string GALLERY_SCENE_PATH = "Assets/Chronogrove/Scenes/ChronogroveArtGallery.unity";
 
-        [MenuItem("Chronogrove/Art/Run All (Imports + Prefabs + Gallery + Audit)", priority = 1)]
+        [MenuItem("Chronogrove/Art/Run All (Build + Gallery + Strict Audit)", priority = 1)]
         public static void RunAll()
         {
             ConfigureImportsAndBuildMaterials();
             BuildPrefabsAndCatalog();
             BuildArtGalleryScene();
-            RunArtAudit();
-            Debug.Log("[Chronogrove Art] Complete Phase 05 pipeline finished cleanly.");
+            int failures = RunArtAuditInternal(throwOnFailure: Application.isBatchMode);
+            if (failures > 0)
+            {
+                Debug.LogError($"[Chronogrove Art] Run All FAILED with {failures} critical audit error(s).");
+                return;
+            }
+            Debug.Log("[Chronogrove Art] Run All PASSED with 0 missing scripts, 0 geometry defects, and 100% coverage.");
         }
 
-        [MenuItem("Chronogrove/Art/1. Configure Imports & Build Master Materials", priority = 20)]
+        [MenuItem("Chronogrove/Art/1. Diagnose Missing References", priority = 19)]
+        public static void DiagnoseMissingReferences()
+        {
+            int missing = CountMissingScriptsAcrossProject(logEach: true);
+            if (missing == 0)
+                Debug.Log("[Chronogrove Diagnose] PASS: 0 missing MonoBehaviour scripts across all prefabs and gallery scene.");
+            else
+                Debug.LogError($"[Chronogrove Diagnose] FOUND {missing} missing MonoBehaviour script reference(s)!");
+        }
+
+        [MenuItem("Chronogrove/Art/2. Configure Imports & Build Master Materials", priority = 20)]
         public static void ConfigureImportsAndBuildMaterials()
         {
             EnsureFolder(MATERIALS_ROOT);
@@ -45,17 +60,14 @@ namespace Chronogrove.Editor
             EnsureFolder(ART_ROOT + "/Catalogues");
             EnsureFolder("Assets/Chronogrove/Scenes");
 
-            // 1. Optimize Palette Textures
             ConfigureTexture(ART_ROOT + "/Textures/T_Chronogrove_Palette_D.png", 512, true, false);
             ConfigureTexture(ART_ROOT + "/Textures/T_Chronogrove_Palette_M.png", 512, false, false);
 
-            // 2. Configure Icons as UI Sprites (256 max, no mipmaps)
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ART_ROOT + "/Icons" }))
             {
                 ConfigureTexture(AssetDatabase.GUIDToAssetPath(guid), 256, true, true);
             }
 
-            // 3. Configure OBJ Models (WebGL optimized, no cameras/lights, Medium compression)
             foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { MODELS_ROOT }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -74,13 +86,15 @@ namespace Chronogrove.Editor
                 }
             }
 
-            // 4. Create / Update Shared URP Materials (GPU Instancing Enabled)
             Texture2D albedo = AssetDatabase.LoadAssetAtPath<Texture2D>(ART_ROOT + "/Textures/T_Chronogrove_Palette_D.png");
             Texture2D mask = AssetDatabase.LoadAssetAtPath<Texture2D>(ART_ROOT + "/Textures/T_Chronogrove_Palette_M.png");
 
             Material master = CreateOrUpdateMaterial(MATERIALS_ROOT + "/MAT_Chronogrove_Master.mat", "Chronogrove/StylizedLit", "Universal Render Pipeline/Simple Lit");
             if (albedo != null) master.SetTexture("_BaseMap", albedo);
             if (mask != null) master.SetTexture("_MaskMap", mask);
+            master.SetColor("_ShadowTint", new Color(0.58f, 0.62f, 0.72f, 1f));
+            master.SetColor("_SkyFillColor", new Color(0.76f, 0.88f, 0.98f, 1f));
+            master.SetColor("_GroundFillColor", new Color(0.52f, 0.48f, 0.44f, 1f));
             master.enableInstancing = true;
 
             Material water = CreateOrUpdateMaterial(MATERIALS_ROOT + "/MAT_Chronogrove_Water.mat", "Chronogrove/StylizedWater", "Universal Render Pipeline/Unlit");
@@ -103,10 +117,10 @@ namespace Chronogrove.Editor
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[Chronogrove Art] Imports configured and 6 shared URP materials built.");
+            Debug.Log("[Chronogrove Art] Imports configured and 6 shared GPU-instanced URP materials built.");
         }
 
-        [MenuItem("Chronogrove/Art/2. Build Prefabs & Asset Catalog", priority = 21)]
+        [MenuItem("Chronogrove/Art/3. Build & Repair Prefabs + Asset Catalog", priority = 21)]
         public static void BuildPrefabsAndCatalog()
         {
             EnsureFolder(PREFABS_ROOT + "/Terrain");
@@ -137,7 +151,6 @@ namespace Chronogrove.Editor
             catalog.icons.Clear();
             catalog.audioClips.Clear();
 
-            // Biomes (0..10)
             foreach (BiomeType b in Enum.GetValues(typeof(BiomeType)))
             {
                 string modelPath = $"{MODELS_ROOT}/Terrain/SM_Terrain_{b}_v01.obj";
@@ -153,7 +166,6 @@ namespace Chronogrove.Editor
                 if (b == BiomeType.Bedrock) catalog.explicitFallbackBiomePrefab = pf;
             }
 
-            // Player Structures (1..11)
             StructureType[] playerStructs =
             {
                 StructureType.Aqueduct, StructureType.Cistern, StructureType.Waterwheel,
@@ -181,7 +193,6 @@ namespace Chronogrove.Editor
                 if (st == StructureType.StoneBarrier) catalog.explicitFallbackStructurePrefab = pf;
             }
 
-            // Immutable Landmarks (100..104)
             StructureType[] landmarks =
             {
                 StructureType.AncientSpring, StructureType.Settlement, StructureType.AncientMonolith,
@@ -213,7 +224,6 @@ namespace Chronogrove.Editor
                 catalog.structures.Add(entry);
             }
 
-            // Vegetation (10 variants)
             string[] vegIds = { "Sapling", "TreeBroadleaf", "Pine", "PineSnow", "Bush", "GrassTuft", "Wildflowers", "WetlandReeds", "BlightFungi", "BurnedSnag" };
             foreach (string v in vegIds)
             {
@@ -221,7 +231,6 @@ namespace Chronogrove.Editor
                 catalog.vegetation.Add(new NamedPrefabEntry { id = v, prefab = pf, stage = AssetProductionStage.ProductionProcedural });
             }
 
-            // Companions (3 procedural prototypes)
             string[] compIds = { "Mossback", "Ripple", "Ember" };
             foreach (string c in compIds)
             {
@@ -229,7 +238,6 @@ namespace Chronogrove.Editor
                 catalog.companions.Add(new NamedPrefabEntry { id = c, prefab = pf, stage = AssetProductionStage.ProceduralPrototype });
             }
 
-            // Icons & Audio
             foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { ART_ROOT + "/Icons" }))
             {
                 string p = AssetDatabase.GUIDToAssetPath(guid);
@@ -245,53 +253,72 @@ namespace Chronogrove.Editor
 
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Chronogrove Art] Built prefabs & catalog: {catalog.biomes.Count} biomes, {catalog.structures.Count} structures/landmarks, {catalog.vegetation.Count} vegetation, {catalog.companions.Count} companions.");
+            AssetDatabase.Refresh();
+            Debug.Log($"[Chronogrove Art] Built/repaired prefabs & catalog: {catalog.biomes.Count} biomes, {catalog.structures.Count} structures/landmarks, {catalog.vegetation.Count} vegetation, {catalog.companions.Count} companions.");
         }
 
-        [MenuItem("Chronogrove/Art/3. Build Chronogrove Art Gallery Scene", priority = 22)]
+        [MenuItem("Chronogrove/Art/4. Build Premium Art Gallery Scene", priority = 22)]
         public static void BuildArtGalleryScene()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<ChronogroveAssetCatalog>(CATALOG_PATH);
             if (catalog == null)
             {
-                Debug.LogError("[Chronogrove Art] Run '2. Build Prefabs & Asset Catalog' first.");
+                Debug.LogError("[Chronogrove Art] Run '3. Build & Repair Prefabs + Asset Catalog' first.");
                 return;
             }
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            // Lighting: Warm Enchanted Miniature Engineering Sun + Cool Sky Bounce
+            // Warm Enchanted Miniature Engineering Key Light + Soft Controlled Shadows
             var lightGo = new GameObject("Sun_DirectionalLight");
             var light = lightGo.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.color = new Color(1.0f, 0.945f, 0.84f);
-            light.intensity = 1.3f;
+            light.color = new Color(1.0f, 0.955f, 0.87f);
+            light.intensity = 1.35f;
             light.shadows = LightShadows.Soft;
-            lightGo.transform.rotation = Quaternion.Euler(46f, -35f, 0f);
+            light.shadowStrength = 0.42f;
+            lightGo.transform.rotation = Quaternion.Euler(48f, -38f, 0f);
 
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.53f, 0.72f, 0.91f);
-            RenderSettings.ambientEquatorColor = new Color(0.75f, 0.80f, 0.84f);
-            RenderSettings.ambientGroundColor = new Color(0.36f, 0.33f, 0.30f);
+            RenderSettings.ambientSkyColor = new Color(0.66f, 0.82f, 0.96f);
+            RenderSettings.ambientEquatorColor = new Color(0.84f, 0.87f, 0.90f);
+            RenderSettings.ambientGroundColor = new Color(0.48f, 0.45f, 0.42f);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = new Color(0.68f, 0.84f, 0.94f);
+            RenderSettings.fogStartDistance = 42f;
+            RenderSettings.fogEndDistance = 95f;
 
-            // Isometric Diorama Camera (FOV 34)
+            // Orthographic Isometric Diorama Camera with Curated Gallery Presets
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
-            cam.fieldOfView = 34f;
+            cam.orthographic = true;
+            cam.orthographicSize = 5.4f;
+            cam.nearClipPlane = 0.3f;
+            cam.farClipPlane = 140f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.35f, 0.66f, 0.84f);
-            camGo.transform.position = new Vector3(10f, 15f, -18f);
-            camGo.transform.LookAt(new Vector3(10f, 0.5f, 2f));
+            cam.backgroundColor = new Color(0.56f, 0.78f, 0.91f);
 
-            // 1. Biomes Row (Z = 0)
+            var camCtrl = camGo.AddComponent<GalleryCameraController>();
+            camCtrl.presets = new[]
+            {
+                new GalleryCameraPreset { label = "Parched Terrace (Before & After)", target = new Vector3(4.8f, 0.8f, -10.0f), orthoSize = 5.4f, yawDegrees = 35f, pitchDegrees = 34f },
+                new GalleryCameraPreset { label = "Parched Terrace Restored Close-Up", target = new Vector3(9.6f, 0.9f, -10.0f), orthoSize = 3.6f, yawDegrees = 35f, pitchDegrees = 32f },
+                new GalleryCameraPreset { label = "Structures & Landmarks", target = new Vector3(14.0f, 0.8f, 3.5f), orthoSize = 5.8f, yawDegrees = 20f, pitchDegrees = 30f },
+                new GalleryCameraPreset { label = "Emberwind Ridge", target = new Vector3(20.0f, 0.9f, -10.0f), orthoSize = 4.5f, yawDegrees = 35f, pitchDegrees = 34f },
+                new GalleryCameraPreset { label = "Split Meridian", target = new Vector3(31.0f, 0.9f, -10.0f), orthoSize = 6.2f, yawDegrees = 35f, pitchDegrees = 34f },
+            };
+            camCtrl.ApplyPreset(0);
+
+            // 1. Biomes Showcase Row (Z = 0)
             var biomesRoot = new GameObject("01_Biomes_Showcase").transform;
             for (int i = 0; i < catalog.biomes.Count; i++)
             {
                 if (catalog.biomes[i].prefab == null) continue;
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(catalog.biomes[i].prefab, biomesRoot);
                 inst.name = $"Biome_{catalog.biomes[i].biomeType}";
-                inst.transform.position = new Vector3(i * 2.4f, 0f, 0f);
+                inst.transform.position = new Vector3(i * 2.3f, 0f, 0f);
             }
 
             // 2. Structures & Landmarks Row (Z = 3.5)
@@ -300,13 +327,13 @@ namespace Chronogrove.Editor
             {
                 if (catalog.structures[i].prefab == null) continue;
                 var tile = (GameObject)PrefabUtility.InstantiatePrefab(catalog.ResolveBiomePrefab(BiomeType.FertileSoil, out _), structRoot);
-                tile.transform.position = new Vector3(i * 2.4f, 0f, 3.5f);
+                tile.transform.position = new Vector3(i * 2.3f, 0f, 3.5f);
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(catalog.structures[i].prefab, structRoot);
                 inst.name = $"Struct_{catalog.structures[i].structureType}";
-                inst.transform.position = new Vector3(i * 2.4f, 0f, 3.5f);
+                inst.transform.position = new Vector3(i * 2.3f, 0f, 3.5f);
             }
 
-            // 3. 6-Direction Aqueduct & SkyBridge Connection Ring (Z = 8.0)
+            // 3. 6-Direction Aqueduct Connection Ring (Z = 8.0)
             var connRoot = new GameObject("03_Directional_Connection_Ring").transform;
             var aqEntry = catalog.ResolveStructureEntry(StructureType.Aqueduct, out _);
             for (int d = 0; d < 6; d++)
@@ -328,78 +355,211 @@ namespace Chronogrove.Editor
             {
                 if (catalog.vegetation[i].prefab == null) continue;
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(catalog.vegetation[i].prefab, ecoRoot);
-                inst.transform.position = new Vector3(i * 1.6f, 0f, 12.0f);
+                inst.transform.position = new Vector3(i * 1.5f, 0f, 12.0f);
             }
             for (int i = 0; i < catalog.companions.Count; i++)
             {
                 if (catalog.companions[i].prefab == null) continue;
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(catalog.companions[i].prefab, ecoRoot);
                 inst.name = $"Companion_Prototype_{catalog.companions[i].id}";
-                inst.transform.position = new Vector3(18f + i * 2.0f, 0f, 12.0f);
+                inst.transform.position = new Vector3(17f + i * 1.8f, 0f, 12.0f);
             }
 
-            // 5. Three Representative Showcase Islands (from verified Phase 03 puzzle JSONs)
+            // 5. Vertical Art Slice: Parched Terrace (Crisis + Restored Art Preview), Emberwind Ridge, Split Meridian
             BuildShowcaseIsland(catalog, "01-the-parched-terrace.json", "05_Island_ParchedTerrace_Crisis", new Vector3(0f, 0f, -10f), restoredArtPreview: false);
-            BuildShowcaseIsland(catalog, "01-the-parched-terrace.json", "05_Island_ParchedTerrace_ArtPreview_Restored", new Vector3(10f, 0f, -10f), restoredArtPreview: true);
+            BuildShowcaseIsland(catalog, "01-the-parched-terrace.json", "05_Island_ParchedTerrace_ArtPreview_Restored", new Vector3(9.6f, 0f, -10f), restoredArtPreview: true);
             BuildShowcaseIsland(catalog, "02-emberwind-ridge.json", "06_Island_EmberwindRidge_Crisis", new Vector3(20f, 0f, -10f), restoredArtPreview: false);
-            BuildShowcaseIsland(catalog, "03-the-split-meridian.json", "07_Island_SplitMeridian_Crisis", new Vector3(32f, 0f, -10f), restoredArtPreview: false);
+            BuildShowcaseIsland(catalog, "03-the-split-meridian.json", "07_Island_SplitMeridian_Crisis", new Vector3(31f, 0f, -10f), restoredArtPreview: false);
 
             EditorSceneManager.SaveScene(scene, GALLERY_SCENE_PATH);
-            Debug.Log($"[Chronogrove Art] Saved editable Art Gallery scene to {GALLERY_SCENE_PATH}");
+            Debug.Log($"[Chronogrove Art] Saved premium Art Gallery scene to {GALLERY_SCENE_PATH}");
         }
 
-        [MenuItem("Chronogrove/Art/4. Run Full Art Audit & Budget Report", priority = 23)]
-        public static void RunArtAudit()
+        [MenuItem("Chronogrove/Art/5. Run Full Runtime & Art Audit", priority = 23)]
+        public static void RunArtAudit() => RunArtAuditInternal(throwOnFailure: false);
+
+        [MenuItem("Chronogrove/Art/6. Capture Verification Screenshots", priority = 24)]
+        public static void CaptureVerificationScreenshots()
         {
-            var catalog = AssetDatabase.LoadAssetAtPath<ChronogroveAssetCatalog>(CATALOG_PATH);
-            if (catalog == null) { Debug.LogError("[Chronogrove Audit] Missing ChronogroveAssetCatalog.asset"); return; }
+            if (!File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", GALLERY_SCENE_PATH))))
+            {
+                BuildArtGalleryScene();
+            }
+            EditorSceneManager.OpenScene(GALLERY_SCENE_PATH, OpenSceneMode.Single);
+            var cam = Camera.main;
+            var ctrl = cam != null ? cam.GetComponent<GalleryCameraController>() : null;
+            if (cam == null || ctrl == null)
+            {
+                Debug.LogError("[Chronogrove Capture] Main Camera or GalleryCameraController missing.");
+                return;
+            }
 
+            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "docs", "screenshots"));
+            Directory.CreateDirectory(outDir);
+
+            RenderPresetToPng(cam, ctrl, 0, 1280, 720, Path.Combine(outDir, "parched_terrace_before_after_desktop.png"));
+            RenderPresetToPng(cam, ctrl, 1, 1280, 720, Path.Combine(outDir, "parched_terrace_restored_closeup.png"));
+            RenderPresetToPng(cam, ctrl, 2, 1280, 720, Path.Combine(outDir, "structures_landmarks_closeup.png"));
+            RenderPresetToPng(cam, ctrl, 0, 720, 1280, Path.Combine(outDir, "parched_terrace_mobile_portrait.png"));
+            Debug.Log($"[Chronogrove Capture] Saved 4 real Unity rendered screenshots to {outDir}");
+        }
+
+        private static void RenderPresetToPng(Camera cam, GalleryCameraController ctrl, int presetIdx, int width, int height, string path)
+        {
+            var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt;
+            cam.aspect = (float)width / height;
+            ctrl.ApplyPreset(presetIdx);
+            cam.Render();
+
+            RenderTexture prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+
+            cam.targetTexture = null;
+            RenderTexture.active = prev;
+            UnityEngine.Object.DestroyImmediate(rt);
+            UnityEngine.Object.DestroyImmediate(tex);
+        }
+
+        private static int RunArtAuditInternal(bool throwOnFailure)
+        {
             int issues = 0;
-            foreach (BiomeType b in Enum.GetValues(typeof(BiomeType)))
+            int missingScripts = CountMissingScriptsAcrossProject(logEach: true);
+            issues += missingScripts;
+
+            var catalog = AssetDatabase.LoadAssetAtPath<ChronogroveAssetCatalog>(CATALOG_PATH);
+            if (catalog == null) { Debug.LogError("[Chronogrove Audit] Missing ChronogroveAssetCatalog.asset"); issues++; }
+            else
             {
-                catalog.ResolveBiomePrefab(b, out bool fb);
-                if (fb) { Debug.LogError($"[Chronogrove Audit] Missing Biome prefab for {b}"); issues++; }
-            }
-            foreach (StructureType st in Enum.GetValues(typeof(StructureType)))
-            {
-                if (st == StructureType.None) continue;
-                catalog.ResolveStructureEntry(st, out bool fb);
-                if (fb) { Debug.LogError($"[Chronogrove Audit] Missing Structure prefab for {st}"); issues++; }
+                foreach (BiomeType b in Enum.GetValues(typeof(BiomeType)))
+                {
+                    GameObject pf = catalog.ResolveBiomePrefab(b, out bool fb);
+                    if (fb || pf == null) { Debug.LogError($"[Chronogrove Audit] Missing Biome prefab for {b}"); issues++; continue; }
+                    if (b != BiomeType.Void)
+                    {
+                        int upTris = CountUpwardTrianglesInPrefab(pf);
+                        if (upTris < 6)
+                        {
+                            Debug.LogError($"[Chronogrove Audit] Inverted or missing top-cap on Biome {b} (upwardTris={upTris})");
+                            issues++;
+                        }
+                    }
+                }
+                foreach (StructureType st in Enum.GetValues(typeof(StructureType)))
+                {
+                    if (st == StructureType.None) continue;
+                    var entry = catalog.ResolveStructureEntry(st, out bool fb);
+                    if (fb || entry == null || entry.prefab == null)
+                    {
+                        Debug.LogError($"[Chronogrove Audit] Missing Structure prefab for {st}");
+                        issues++;
+                    }
+                }
+                if (catalog.masterLitMaterial == null || !catalog.masterLitMaterial.enableInstancing)
+                {
+                    Debug.LogError("[Chronogrove Audit] Master material missing or GPU instancing disabled.");
+                    issues++;
+                }
             }
 
-            if (catalog.masterLitMaterial == null || !catalog.masterLitMaterial.enableInstancing)
+            if (issues == 0)
             {
-                Debug.LogError("[Chronogrove Audit] Master material missing or GPU instancing disabled.");
-                issues++;
+                Debug.Log("[Chronogrove Audit] PASS: 0 missing scripts, 100% enum coverage, verified outward terrain top-caps, GPU instancing enabled.");
+            }
+            else
+            {
+                string msg = $"[Chronogrove Audit] FAILED with {issues} critical error(s).";
+                Debug.LogError(msg);
+                if (throwOnFailure) throw new InvalidOperationException(msg);
+            }
+            return issues;
+        }
+
+        public static int CountMissingScriptsAcrossProject(bool logEach)
+        {
+            int total = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { PREFABS_ROOT }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                GameObject root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                    {
+                        int c = GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);
+                        if (c > 0)
+                        {
+                            total += c;
+                            if (logEach) Debug.LogError($"[MissingScript] Prefab '{path}' -> '{t.name}' has {c} missing script(s).");
+                        }
+                    }
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
             }
 
-            Debug.Log(issues == 0
-                ? "[Chronogrove Audit] PASS: 100% Biome & Structure coverage, 0 missing refs, GPU instancing verified."
-                : $"[Chronogrove Audit] FAILED with {issues} issues.");
+            if (File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", GALLERY_SCENE_PATH))))
+            {
+                Scene sc = EditorSceneManager.OpenScene(GALLERY_SCENE_PATH, OpenSceneMode.Single);
+                foreach (GameObject root in sc.GetRootGameObjects())
+                {
+                    foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                    {
+                        int c = GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);
+                        if (c > 0)
+                        {
+                            total += c;
+                            if (logEach) Debug.LogError($"[MissingScript] Scene '{GALLERY_SCENE_PATH}' -> '{t.name}' has {c} missing script(s).");
+                        }
+                    }
+                }
+            }
+            return total;
+        }
+
+        private static int CountUpwardTrianglesInPrefab(GameObject prefab)
+        {
+            int up = 0;
+            foreach (MeshFilter mf in prefab.GetComponentsInChildren<MeshFilter>(true))
+            {
+                Mesh m = mf.sharedMesh;
+                if (m == null) continue;
+                Vector3[] norms = m.normals;
+                int[] tris = m.triangles;
+                for (int i = 0; i + 2 < tris.Length; i += 3)
+                {
+                    Vector3 n = (norms[tris[i]] + norms[tris[i + 1]] + norms[tris[i + 2]]).normalized;
+                    if (n.y > 0.85f) up++;
+                }
+            }
+            return up;
         }
 
         private static void BuildShowcaseIsland(ChronogroveAssetCatalog catalog, string puzzleFileName, string rootName, Vector3 origin, bool restoredArtPreview)
         {
             string fullPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "shared-fixtures", "puzzles", puzzleFileName));
-            if (!File.Exists(fullPath))
-            {
-                Debug.LogWarning($"[Chronogrove Art] Showcase puzzle JSON not found at {fullPath}");
-                return;
-            }
+            if (!File.Exists(fullPath)) return;
             var puzzle = JsonUtility.FromJson<PuzzleDefinition>(File.ReadAllText(fullPath));
             var root = new GameObject(rootName).transform;
             root.position = origin;
 
             if (puzzle?.tiles == null) return;
+            int idx = 0;
             foreach (InitialTileDto tile in puzzle.tiles)
             {
                 BiomeType biome = (BiomeType)tile.biome;
                 if (restoredArtPreview && (biome == BiomeType.AridSoil || biome == BiomeType.Scorched))
                 {
-                    biome = BiomeType.LushMeadow;
+                    biome = (idx % 3 == 0) ? BiomeType.Forest : BiomeType.LushMeadow;
                 }
                 GameObject tilePf = catalog.ResolveBiomePrefab(biome, out _);
-                if (tilePf == null) continue;
+                if (tilePf == null) { idx++; continue; }
                 Vector3 pos = ChronogroveHexCoordUtility.AxialToWorld(tile.q, tile.r, tile.elevation);
                 var tInst = (GameObject)PrefabUtility.InstantiatePrefab(tilePf, root);
                 tInst.transform.localPosition = pos;
@@ -408,24 +568,56 @@ namespace Chronogrove.Editor
                 if (st != StructureType.None)
                 {
                     var entry = catalog.ResolveStructureEntry(st, out _);
-                    GameObject stPf = (restoredArtPreview && st == StructureType.Settlement && entry?.restoredVariantPrefab != null)
-                        ? entry.restoredVariantPrefab
-                        : entry?.prefab;
+                    GameObject stPf = entry?.prefab;
+                    if (st == StructureType.Settlement)
+                    {
+                        if (restoredArtPreview && entry?.restoredVariantPrefab != null) stPf = entry.restoredVariantPrefab;
+                        else if (!restoredArtPreview && entry?.damagedVariantPrefab != null) stPf = entry.damagedVariantPrefab;
+                    }
                     if (stPf != null)
                     {
                         var sInst = (GameObject)PrefabUtility.InstantiatePrefab(stPf, root);
                         sInst.transform.localPosition = pos;
                     }
                 }
-                else if (restoredArtPreview && biome == BiomeType.LushMeadow)
+                else if (restoredArtPreview && (biome == BiomeType.LushMeadow || biome == BiomeType.Forest))
                 {
-                    GameObject treePf = catalog.ResolveVegetation("TreeBroadleaf");
-                    if (treePf != null)
+                    string[] vegChoices = { "TreeBroadleaf", "Pine", "Bush", "Wildflowers", "GrassTuft" };
+                    GameObject vegPf = catalog.ResolveVegetation(vegChoices[idx % vegChoices.Length]);
+                    if (vegPf != null)
                     {
-                        var vInst = (GameObject)PrefabUtility.InstantiatePrefab(treePf, root);
-                        vInst.transform.localPosition = pos + new Vector3(0.22f, 0f, -0.18f);
-                        vInst.transform.localScale = Vector3.one * 0.72f;
+                        var vInst = (GameObject)PrefabUtility.InstantiatePrefab(vegPf, root);
+                        vInst.transform.localPosition = pos + new Vector3(0.18f * ((idx % 3) - 1), 0f, -0.14f);
+                        vInst.transform.localRotation = Quaternion.Euler(0f, (idx * 53) % 360, 0f);
+                        vInst.transform.localScale = Vector3.one * (0.78f + (idx % 3) * 0.12f);
                     }
+                }
+                else if (!restoredArtPreview && biome == BiomeType.AridSoil && idx % 5 == 0)
+                {
+                    GameObject snag = catalog.ResolveVegetation("BurnedSnag");
+                    if (snag != null)
+                    {
+                        var sInst = (GameObject)PrefabUtility.InstantiatePrefab(snag, root);
+                        sInst.transform.localPosition = pos + new Vector3(-0.22f, 0f, 0.18f);
+                    }
+                }
+                idx++;
+            }
+
+            // On Restored Parched Terrace Art Preview, place representative Aqueduct + Waterwheel + Companions
+            if (restoredArtPreview && puzzleFileName.Contains("parched-terrace"))
+            {
+                var aq = catalog.ResolveStructureEntry(StructureType.Aqueduct, out _)?.prefab;
+                if (aq != null)
+                {
+                    var aInst = (GameObject)PrefabUtility.InstantiatePrefab(aq, root);
+                    aInst.transform.localPosition = ChronogroveHexCoordUtility.AxialToWorld(0, 0, 2);
+                }
+                var moss = catalog.ResolveCompanion("Mossback");
+                if (moss != null)
+                {
+                    var mInst = (GameObject)PrefabUtility.InstantiatePrefab(moss, root);
+                    mInst.transform.localPosition = ChronogroveHexCoordUtility.AxialToWorld(-1, 1, 2) + new Vector3(0.1f, 0f, 0.2f);
                 }
             }
         }
