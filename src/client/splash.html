@@ -7,32 +7,30 @@
       name="viewport"
       content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
     />
-    <title>devvit</title>
+    <title>CHRONOGROVE — The World We Make</title>
   </head>
-  <body class="app">
-    <img class="snoo" src="/Snoo_Yes.png" alt="Snoo" /><img
-      class="logo"
-      src="/TemplateData/unity-logo-light.png"
-      alt="Logo"
-    />
+  <body class="cg-splash">
+    <main class="cg-card">
+      <div class="cg-badge" id="cg-day-badge">DAILY RESTORATION CRISIS</div>
+      <h1 class="cg-title">CHRONOGROVE</h1>
+      <p class="cg-tagline">Solve today. Shape tomorrow. Build forever.</p>
 
-    <div class="content">
-      <h1 class="title" id="title"></h1>
-      <p class="description">
-        Edit <span class="code">src/client/splash/splash.ts</span> to modify
-        this screen.
-      </p>
-    </div>
-    <div>
-      <button class="start-button" id="start-button">Launch Unity Game</button>
-    </div>
-    <footer class="footer">
-      <div class="docs-link" tabindex="0" id="docs-link">Docs</div>
-      <span class="divider">|</span>
-      <div class="docs-link" tabindex="0" id="playtest-link">r/Devvit</div>
-      <span class="divider">|</span>
-      <div class="docs-link" tabindex="0" id="discord-link">Discord</div>
-    </footer>
+      <section class="cg-mission-box">
+        <div class="cg-mission-title" id="cg-mission-title">The Parched Terrace</div>
+        <p class="cg-mission-dispatch" id="cg-mission-dispatch">
+          Channel ancient water, balance renewable energy, and restore our floating archipelago.
+        </p>
+        <div class="cg-meta-row">
+          <span class="cg-pill" id="cg-difficulty-pill">Explorer</span>
+          <span class="cg-pill cg-pill-water" id="cg-family-pill">Drought</span>
+          <span class="cg-pill cg-pill-gold" id="cg-user-pill">Worldkeeper</span>
+        </div>
+      </section>
+
+      <button class="cg-play-btn" id="start-button" type="button">
+        Play Today's Crisis
+      </button>
+    </main>
     <script type="module" src="splash.ts" defer></script>
   </body>
 </html>

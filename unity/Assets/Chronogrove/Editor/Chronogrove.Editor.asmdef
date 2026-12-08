@@ -5,6 +5,10 @@
     "Chronogrove.Shared",
     "Chronogrove.Simulation",
     "Chronogrove.Presentation",
+    "Chronogrove.Application",
+    "Chronogrove.Bridge",
+    "Chronogrove.UI",
+    "Unity.InputSystem",
     "Unity.RenderPipelines.Universal.Runtime"
   ],
   "includePlatforms": [

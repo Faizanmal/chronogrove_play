@@ -1,3 +1,6 @@
+import { showToast } from '@devvit/web/client';
+import { attachChronogroveBridgeHost } from './bridgeHost';
+
 // Type definitions for Unity WebGL
 type UnityBannerType = 'error' | 'warning' | 'info';
 
@@ -74,23 +77,17 @@ function unityShowBanner(msg: string, type: UnityBannerType): void {
 }
 
 const buildUrl = "Build";
-const loaderUrl = buildUrl + "/SampleGame.loader.js";
+const loaderUrl = buildUrl + "/Chronogrove.loader.js";
 const config: UnityConfig = {
   arguments: [],
-  dataUrl: buildUrl + "/SampleGame.data.unityweb",
-  frameworkUrl: buildUrl + "/SampleGame.framework.js",
-  codeUrl: buildUrl + "/SampleGame.wasm.unityweb",
+  dataUrl: buildUrl + "/Chronogrove.data.unityweb",
+  frameworkUrl: buildUrl + "/Chronogrove.framework.js",
+  codeUrl: buildUrl + "/Chronogrove.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
-  companyName: "DefaultCompany",
-  productName: "SampleGame",
-  productVersion: "0.1.0",
+  companyName: "Chronogrove",
+  productName: "CHRONOGROVE",
+  productVersion: "1.0.0",
   showBanner: unityShowBanner,
-  // errorHandler: function(err, url, line) {
-  //    alert("error " + err + " occurred at line " + line);
-  //    // Return 'true' if you handled this error and don't want Unity
-  //    // to process it further, 'false' otherwise.
-  //    return true;
-  // },
 };
 
       // By default, Unity keeps WebGL canvas render target size matched with
@@ -157,6 +154,8 @@ script.onload = () => {
       progressBarFull.style.width = 100 * progress + "%";
     }
   }).then((unityInstance: UnityInstance) => {
+    attachChronogroveBridgeHost(unityInstance);
+
     const loadingBar = document.querySelector<HTMLElement>("#unity-loading-bar");
     if (loadingBar) {
       loadingBar.style.display = "none";
@@ -169,7 +168,9 @@ script.onload = () => {
       };
     }
   }).catch((message: unknown) => {
-    alert(message);
+    const errText = message instanceof Error ? message.message : String(message);
+    unityShowBanner(errText, 'error');
+    showToast(`Chronogrove load error: ${errText}`);
   });
 };
 

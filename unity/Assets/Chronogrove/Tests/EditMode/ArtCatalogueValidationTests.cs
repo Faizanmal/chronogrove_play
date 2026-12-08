@@ -17,7 +17,7 @@ namespace Chronogrove.Tests.EditMode
         [Test]
         public void ArtManifest_ExistsAndCoversAllBiomesAndStructures()
         {
-            string manifestPath = Path.Combine(Application.dataPath, "Chronogrove", "Art", "asset_manifest.json");
+            string manifestPath = Path.Combine(UnityEngine.Application.dataPath, "Chronogrove", "Art", "asset_manifest.json");
             Assert.IsTrue(File.Exists(manifestPath), $"Missing asset_manifest.json at {manifestPath}");
             string json = File.ReadAllText(manifestPath);
 
@@ -38,8 +38,8 @@ namespace Chronogrove.Tests.EditMode
         [Test]
         public void SimulationAssemblies_RemainFreeOfUnityEngineDependencies()
         {
-            string simAsmdef = File.ReadAllText(Path.Combine(Application.dataPath, "Chronogrove", "Simulation", "Chronogrove.Simulation.asmdef"));
-            string sharedAsmdef = File.ReadAllText(Path.Combine(Application.dataPath, "Chronogrove", "Shared", "Chronogrove.Shared.asmdef"));
+            string simAsmdef = File.ReadAllText(Path.Combine(UnityEngine.Application.dataPath, "Chronogrove", "Simulation", "Chronogrove.Simulation.asmdef"));
+            string sharedAsmdef = File.ReadAllText(Path.Combine(UnityEngine.Application.dataPath, "Chronogrove", "Shared", "Chronogrove.Shared.asmdef"));
             Assert.IsTrue(simAsmdef.Contains("\"noEngineReferences\": true"));
             Assert.IsTrue(sharedAsmdef.Contains("\"noEngineReferences\": true"));
         }

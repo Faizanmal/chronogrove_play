@@ -22,7 +22,9 @@ namespace Chronogrove.Editor
     {
         private const string ART_ROOT = "Assets/Chronogrove/Art";
         private const string MODELS_ROOT = ART_ROOT + "/Models";
+        private const string QUATERNIUS_ROOT = MODELS_ROOT + "/ThirdParty_Quaternius";
         private const string MATERIALS_ROOT = ART_ROOT + "/Materials";
+        private const string QUATERNIUS_MAT_ROOT = MATERIALS_ROOT + "/Quaternius";
         private const string PREFABS_ROOT = ART_ROOT + "/Prefabs";
         private const string CATALOG_PATH = ART_ROOT + "/Catalogues/ChronogroveAssetCatalog.asset";
         private const string GALLERY_SCENE_PATH = "Assets/Chronogrove/Scenes/ChronogroveArtGallery.unity";
@@ -33,7 +35,7 @@ namespace Chronogrove.Editor
             ConfigureImportsAndBuildMaterials();
             BuildPrefabsAndCatalog();
             BuildArtGalleryScene();
-            int failures = RunArtAuditInternal(throwOnFailure: Application.isBatchMode);
+            int failures = RunArtAuditInternal(throwOnFailure: UnityEngine.Application.isBatchMode);
             if (failures > 0)
             {
                 Debug.LogError($"[Chronogrove Art] Run All FAILED with {failures} critical audit error(s).");
@@ -128,6 +130,7 @@ namespace Chronogrove.Editor
             EnsureFolder(PREFABS_ROOT + "/Landmarks");
             EnsureFolder(PREFABS_ROOT + "/Vegetation");
             EnsureFolder(PREFABS_ROOT + "/Companions");
+            EnsureFolder(QUATERNIUS_MAT_ROOT);
             EnsureFolder(ART_ROOT + "/Catalogues");
 
             var catalog = AssetDatabase.LoadAssetAtPath<ChronogroveAssetCatalog>(CATALOG_PATH);
@@ -173,12 +176,27 @@ namespace Chronogrove.Editor
                 StructureType.SeedShrine, StructureType.MistCondenser, StructureType.ThermalSpire,
                 StructureType.StoneBarrier, StructureType.SkyBridge
             };
+            var quaterniusStructs = new Dictionary<StructureType, (string fbx, float targetDiag)>
+            {
+                [StructureType.Cistern] = ("Wonder_FirstAge_Level1.fbx", 1.24f),
+                [StructureType.WindTurbine] = ("Windmill_SecondAge.fbx", 1.26f),
+                [StructureType.SeedShrine] = ("Temple_FirstAge_Level2.fbx", 1.18f),
+                [StructureType.StoneBarrier] = ("Wall_SecondAge.fbx", 1.32f),
+            };
             foreach (StructureType st in playerStructs)
             {
                 string rotor = st == StructureType.Waterwheel ? "wheel_rotor" : st == StructureType.WindTurbine ? "blade_rotor" : null;
-                string modelPath = $"{MODELS_ROOT}/Structures/SM_Struct_{st}_v01.obj";
                 string prefabPath = $"{PREFABS_ROOT}/Structures/PF_Struct_{st}.prefab";
-                GameObject pf = BuildModelPrefab(modelPath, prefabPath, catalog, addCollider: true, rotorGroup: rotor);
+                GameObject pf;
+                if (quaterniusStructs.TryGetValue(st, out var qInfo) && AssetDatabase.LoadAssetAtPath<GameObject>($"{QUATERNIUS_ROOT}/{qInfo.fbx}") != null)
+                {
+                    pf = BuildQuaterniusPrefab($"{QUATERNIUS_ROOT}/{qInfo.fbx}", prefabPath, qInfo.targetDiag, addCollider: true, ensureRotor: st == StructureType.WindTurbine);
+                }
+                else
+                {
+                    string modelPath = $"{MODELS_ROOT}/Structures/SM_Struct_{st}_v01.obj";
+                    pf = BuildModelPrefab(modelPath, prefabPath, catalog, addCollider: true, rotorGroup: rotor);
+                }
                 Sprite icon = AssetDatabase.LoadAssetAtPath<Sprite>($"{ART_ROOT}/Icons/ICON_Struct_{st}.png");
                 catalog.structures.Add(new StructureAssetEntry
                 {
@@ -193,6 +211,14 @@ namespace Chronogrove.Editor
                 if (st == StructureType.StoneBarrier) catalog.explicitFallbackStructurePrefab = pf;
             }
 
+            // Note: In Quaternius pack, TownCenter_SecondAge_Level3 is the sculpted fountain courtyard & Wonder_SecondAge_Level2 is the grand stone citadel!
+            var quaterniusLandmarks = new Dictionary<StructureType, (string fbx, float targetDiag)>
+            {
+                [StructureType.AncientSpring] = ("TownCenter_SecondAge_Level3.fbx", 1.38f),
+                [StructureType.Settlement] = ("Houses_SecondAge_1_Level3.fbx", 1.38f),
+                [StructureType.AncientMonolith] = ("Temple_SecondAge_Level3.fbx", 1.28f),
+                [StructureType.WildlifeHabitat] = ("Farm_SecondAge_Level2.fbx", 1.34f),
+            };
             StructureType[] landmarks =
             {
                 StructureType.AncientSpring, StructureType.Settlement, StructureType.AncientMonolith,
@@ -200,9 +226,11 @@ namespace Chronogrove.Editor
             };
             foreach (StructureType lm in landmarks)
             {
-                string modelPath = $"{MODELS_ROOT}/Landmarks/SM_Landmark_{lm}_v01.obj";
                 string prefabPath = $"{PREFABS_ROOT}/Landmarks/PF_Landmark_{lm}.prefab";
-                GameObject pf = BuildModelPrefab(modelPath, prefabPath, catalog, addCollider: true, rotorGroup: null);
+                GameObject pf = (quaterniusLandmarks.TryGetValue(lm, out var qLm) && AssetDatabase.LoadAssetAtPath<GameObject>($"{QUATERNIUS_ROOT}/{qLm.fbx}") != null)
+                    ? BuildQuaterniusPrefab($"{QUATERNIUS_ROOT}/{qLm.fbx}", prefabPath, qLm.targetDiag, addCollider: true, ensureRotor: false)
+                    : BuildModelPrefab($"{MODELS_ROOT}/Landmarks/SM_Landmark_{lm}_v01.obj", prefabPath, catalog, addCollider: true, rotorGroup: null);
+
                 var entry = new StructureAssetEntry
                 {
                     structureType = lm,
@@ -212,22 +240,29 @@ namespace Chronogrove.Editor
                 };
                 if (lm == StructureType.Settlement)
                 {
-                    entry.damagedVariantPrefab = BuildModelPrefab(
-                        $"{MODELS_ROOT}/Landmarks/SM_Landmark_Settlement_Damaged_v01.obj",
-                        $"{PREFABS_ROOT}/Landmarks/PF_Landmark_Settlement_Damaged.prefab",
-                        catalog, true, null);
-                    entry.restoredVariantPrefab = BuildModelPrefab(
-                        $"{MODELS_ROOT}/Landmarks/SM_Landmark_Settlement_Restored_v01.obj",
-                        $"{PREFABS_ROOT}/Landmarks/PF_Landmark_Settlement_Restored.prefab",
-                        catalog, true, null);
+                    entry.damagedVariantPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{QUATERNIUS_ROOT}/TownCenter_FirstAge_Level1.fbx") != null
+                        ? BuildQuaterniusPrefab($"{QUATERNIUS_ROOT}/TownCenter_FirstAge_Level1.fbx", $"{PREFABS_ROOT}/Landmarks/PF_Landmark_Settlement_Damaged.prefab", 1.30f, true, false)
+                        : BuildModelPrefab($"{MODELS_ROOT}/Landmarks/SM_Landmark_Settlement_Damaged_v01.obj", $"{PREFABS_ROOT}/Landmarks/PF_Landmark_Settlement_Damaged.prefab", catalog, true, null);
+                    entry.restoredVariantPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{QUATERNIUS_ROOT}/Wonder_SecondAge_Level2.fbx") != null
+                        ? BuildQuaterniusPrefab($"{QUATERNIUS_ROOT}/Wonder_SecondAge_Level2.fbx", $"{PREFABS_ROOT}/Landmarks/PF_Landmark_Settlement_Restored.prefab", 1.42f, true, false)
+                        : BuildModelPrefab($"{MODELS_ROOT}/Landmarks/SM_Landmark_Settlement_Restored_v01.obj", $"{PREFABS_ROOT}/Landmarks/PF_Landmark_Settlement_Restored.prefab", catalog, true, null);
                 }
                 catalog.structures.Add(entry);
             }
 
+            var quaterniusVeg = new Dictionary<string, (string fbx, float targetDiag)>
+            {
+                ["TreeBroadleaf"] = ("Resource_Tree1.fbx", 0.56f),
+                ["Pine"] = ("Resource_PineTree.fbx", 0.48f),
+                ["Bush"] = ("Resource_Tree_Group.fbx", 0.64f),
+            };
             string[] vegIds = { "Sapling", "TreeBroadleaf", "Pine", "PineSnow", "Bush", "GrassTuft", "Wildflowers", "WetlandReeds", "BlightFungi", "BurnedSnag" };
             foreach (string v in vegIds)
             {
-                GameObject pf = BuildModelPrefab($"{MODELS_ROOT}/Vegetation/SM_Foliage_{v}_v01.obj", $"{PREFABS_ROOT}/Vegetation/PF_Foliage_{v}.prefab", catalog, false, null);
+                string prefabPath = $"{PREFABS_ROOT}/Vegetation/PF_Foliage_{v}.prefab";
+                GameObject pf = (quaterniusVeg.TryGetValue(v, out var qv) && AssetDatabase.LoadAssetAtPath<GameObject>($"{QUATERNIUS_ROOT}/{qv.fbx}") != null)
+                    ? BuildQuaterniusPrefab($"{QUATERNIUS_ROOT}/{qv.fbx}", prefabPath, qv.targetDiag, addCollider: false, ensureRotor: false)
+                    : BuildModelPrefab($"{MODELS_ROOT}/Vegetation/SM_Foliage_{v}_v01.obj", prefabPath, catalog, false, null);
                 catalog.vegetation.Add(new NamedPrefabEntry { id = v, prefab = pf, stage = AssetProductionStage.ProductionProcedural });
             }
 
@@ -381,7 +416,7 @@ namespace Chronogrove.Editor
         [MenuItem("Chronogrove/Art/6. Capture Verification Screenshots", priority = 24)]
         public static void CaptureVerificationScreenshots()
         {
-            if (!File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", GALLERY_SCENE_PATH))))
+            if (!File.Exists(Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", GALLERY_SCENE_PATH))))
             {
                 BuildArtGalleryScene();
             }
@@ -394,7 +429,7 @@ namespace Chronogrove.Editor
                 return;
             }
 
-            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "docs", "screenshots"));
+            string outDir = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", "..", "docs", "screenshots"));
             Directory.CreateDirectory(outDir);
 
             RenderPresetToPng(cam, ctrl, 0, 1280, 720, Path.Combine(outDir, "parched_terrace_before_after_desktop.png"));
@@ -504,7 +539,7 @@ namespace Chronogrove.Editor
                 }
             }
 
-            if (File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", GALLERY_SCENE_PATH))))
+            if (File.Exists(Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", GALLERY_SCENE_PATH))))
             {
                 Scene sc = EditorSceneManager.OpenScene(GALLERY_SCENE_PATH, OpenSceneMode.Single);
                 foreach (GameObject root in sc.GetRootGameObjects())
@@ -543,7 +578,7 @@ namespace Chronogrove.Editor
 
         private static void BuildShowcaseIsland(ChronogroveAssetCatalog catalog, string puzzleFileName, string rootName, Vector3 origin, bool restoredArtPreview)
         {
-            string fullPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "shared-fixtures", "puzzles", puzzleFileName));
+            string fullPath = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", "..", "shared-fixtures", "puzzles", puzzleFileName));
             if (!File.Exists(fullPath)) return;
             var puzzle = JsonUtility.FromJson<PuzzleDefinition>(File.ReadAllText(fullPath));
             var root = new GameObject(rootName).transform;
@@ -620,6 +655,99 @@ namespace Chronogrove.Editor
                     mInst.transform.localPosition = ChronogroveHexCoordUtility.AxialToWorld(-1, 1, 2) + new Vector3(0.1f, 0f, 0.2f);
                 }
             }
+        }
+
+        private static GameObject BuildQuaterniusPrefab(string modelPath, string prefabPath, float targetMaxXZ, bool addCollider, bool ensureRotor)
+        {
+            GameObject modelAsset = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+            if (modelAsset == null) return null;
+
+            GameObject root = new GameObject(Path.GetFileNameWithoutExtension(prefabPath));
+            GameObject visual = (GameObject)PrefabUtility.InstantiatePrefab(modelAsset, root.transform);
+            visual.name = "Visual";
+            visual.transform.localPosition = Vector3.zero;
+            // Preserve the FBX importer's native Z-up -> Y-up localRotation (do NOT zero it to Quaternion.identity!)
+            visual.transform.localScale = Vector3.one;
+
+            // Convert embedded Built-in materials to GPU-instanced URP Simple Lit (zero magenta!)
+            Shader urpLit = Shader.Find("Universal Render Pipeline/Simple Lit") ?? Shader.Find("Universal Render Pipeline/Lit");
+            Bounds combined = new Bounds();
+            bool hasBounds = false;
+
+            foreach (Renderer r in visual.GetComponentsInChildren<Renderer>(true))
+            {
+                Material[] srcMats = r.sharedMaterials;
+                Material[] urpMats = new Material[srcMats.Length];
+                for (int i = 0; i < srcMats.Length; i++)
+                {
+                    Material src = srcMats[i];
+                    string matName = src != null ? src.name.Replace(" ", "_") : "Default";
+                    string matPath = $"{QUATERNIUS_MAT_ROOT}/MAT_Q_{matName}.mat";
+                    Material urpMat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+                    if (urpMat == null)
+                    {
+                        urpMat = new Material(urpLit);
+                        Color col = Color.white;
+                        if (src != null)
+                        {
+                            if (src.HasProperty("_BaseColor")) col = src.GetColor("_BaseColor");
+                            else if (src.HasProperty("_Color")) col = src.GetColor("_Color");
+                        }
+                        urpMat.SetColor("_BaseColor", col);
+                        urpMat.enableInstancing = true;
+                        AssetDatabase.CreateAsset(urpMat, matPath);
+                    }
+                    urpMats[i] = urpMat;
+                }
+                r.sharedMaterials = urpMats;
+
+                if (!hasBounds) { combined = r.bounds; hasBounds = true; }
+                else combined.Encapsulate(r.bounds);
+            }
+
+            // Auto-normalize scale using exact XZ diagonal so square/rectangular buildings NEVER overhang the 1.73m hex!
+            if (hasBounds)
+            {
+                float diagXZ = Mathf.Max(0.01f, Mathf.Sqrt(combined.size.x * combined.size.x + combined.size.z * combined.size.z));
+                float scale = targetMaxXZ / diagXZ;
+                visual.transform.localScale = Vector3.one * scale;
+                visual.transform.localPosition = new Vector3(
+                    -combined.center.x * scale,
+                    -combined.min.y * scale,
+                    -combined.center.z * scale
+                );
+            }
+
+            root.AddComponent<TileVisualStateDriver>();
+
+            if (addCollider)
+            {
+                var bc = root.AddComponent<BoxCollider>();
+                bc.center = new Vector3(0f, 0.35f, 0f);
+                bc.size = new Vector3(1.5f, 0.7f, 1.5f);
+            }
+
+            if (ensureRotor)
+            {
+                var anim = root.AddComponent<StructureRotorAnimator>();
+                Transform foundRotor = visual.transform;
+                foreach (Transform t in visual.GetComponentsInChildren<Transform>(true))
+                {
+                    string ln = t.name.ToLowerInvariant();
+                    if (ln.Contains("blade") || ln.Contains("fan") || ln.Contains("sail") || ln.Contains("mill") || ln.Contains("wing"))
+                    {
+                        foundRotor = t;
+                        break;
+                    }
+                }
+                anim.rotorTransform = foundRotor;
+                anim.localSpinAxis = Vector3.forward;
+                anim.degreesPerSecond = 60f;
+            }
+
+            GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+            UnityEngine.Object.DestroyImmediate(root);
+            return saved;
         }
 
         private static GameObject BuildModelPrefab(string modelPath, string prefabPath, ChronogroveAssetCatalog catalog, bool addCollider, string rotorGroup)

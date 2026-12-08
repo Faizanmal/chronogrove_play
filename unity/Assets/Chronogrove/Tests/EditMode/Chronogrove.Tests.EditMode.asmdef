@@ -5,6 +5,8 @@
     "Chronogrove.Shared",
     "Chronogrove.Simulation",
     "Chronogrove.Presentation",
+    "Chronogrove.Application",
+    "Chronogrove.Bridge",
     "Chronogrove.Editor",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"

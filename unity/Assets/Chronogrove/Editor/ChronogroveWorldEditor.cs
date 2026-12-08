@@ -1,10 +1,15 @@
 using System;
 using System.IO;
+using Chronogrove.Application;
+using Chronogrove.Bridge;
 using Chronogrove.Presentation;
 using Chronogrove.Simulation;
+using Chronogrove.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 
 namespace Chronogrove.Editor
@@ -75,6 +80,7 @@ namespace Chronogrove.Editor
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
+            camGo.AddComponent<AudioListener>();
             cam.orthographic = true;
             cam.nearClipPlane = 0.3f;
             cam.farClipPlane = 220f;
@@ -111,6 +117,36 @@ namespace Chronogrove.Editor
             controller.atmosphereController = atmo;
             controller.defaultPuzzleFileName = "01-the-parched-terrace.json";
 
+            // Phase 07 Playable Session + Audio + Devvit Bridge + Responsive HUD + EventSystem
+            var audioCtrl = worldGo.AddComponent<AudioFeedbackController>();
+            audioCtrl.catalog = catalog;
+
+            var session = worldGo.AddComponent<GameSessionController>();
+            session.worldRenderer = renderer;
+            session.strategyCamera = strategyCam;
+            session.interactionController = interaction;
+            session.overlayController = overlays;
+            session.timelineAnimator = animator;
+            session.audioController = audioCtrl;
+
+            var bridgeGo = new GameObject("ChronogroveBridge");
+            var bridge = bridgeGo.AddComponent<ChronogroveDevvitBridge>();
+
+            var hudGo = new GameObject("ChronogroveHUD");
+            var hud = hudGo.AddComponent<ChronogroveHudController>();
+            hud.session = session;
+            hud.catalog = catalog;
+
+            var bootstrap = worldGo.AddComponent<ChronogrovePlayableBootstrap>();
+            bootstrap.session = session;
+            bootstrap.hud = hud;
+            bootstrap.bridge = bridge;
+            hud.bootstrap = bootstrap;
+
+            var esGo = new GameObject("EventSystem");
+            esGo.AddComponent<EventSystem>();
+            esGo.AddComponent<InputSystemUIInputModule>();
+
             // Pre-populate Parched Terrace in-Editor so opening the scene shows the live world immediately
             controller.LoadPuzzleFromSharedFixtures("01-the-parched-terrace.json");
 
@@ -129,7 +165,7 @@ namespace Chronogrove.Editor
                 return;
             }
 
-            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "docs", "screenshots"));
+            string outDir = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", "..", "docs", "screenshots"));
             Directory.CreateDirectory(outDir);
 
             // 1. Parched Terrace — Authoritative Initial Drought Crisis (Desktop 1280x720)
@@ -182,9 +218,25 @@ namespace Chronogrove.Editor
             int activeTiles = renderer != null ? renderer.ActiveTileCount : 0;
 
             Debug.Log($"[Chronogrove World Audit] missingScripts={missing} islands={islands} activeTiles={activeTiles} activeMeshRenderers={totalRenderers} totalSceneTriangles={totalTris}");
-            if (missing > 0 && Application.isBatchMode)
+            if (missing > 0 && UnityEngine.Application.isBatchMode)
             {
                 throw new InvalidOperationException($"ChronogroveWorld.unity has {missing} missing scripts!");
+            }
+        }
+
+        [MenuItem("Chronogrove/World/4. Preview Restored Parched Terrace (Live in Scene)", priority = 23)]
+        public static void PreviewRestoredParchedTerrace()
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ChronogroveWorldController>();
+            if (controller == null)
+            {
+                EditorSceneManager.OpenScene(WORLD_SCENE_PATH, OpenSceneMode.Single);
+                controller = UnityEngine.Object.FindAnyObjectByType<ChronogroveWorldController>();
+            }
+            if (controller != null)
+            {
+                controller.RunParchedTerraceRestorationDemo(skipToFinal: true);
+                Debug.Log("[Chronogrove World] Loaded live restored Parched Terrace snapshot in Scene view.");
             }
         }
 

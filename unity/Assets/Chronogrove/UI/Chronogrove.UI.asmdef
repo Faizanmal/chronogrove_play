@@ -1,0 +1,22 @@
+{
+  "name": "Chronogrove.UI",
+  "rootNamespace": "Chronogrove.UI",
+  "references": [
+    "Chronogrove.Shared",
+    "Chronogrove.Simulation",
+    "Chronogrove.Presentation",
+    "Chronogrove.Application",
+    "Chronogrove.Bridge",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -46,3 +46,7 @@ unity/*.pidb
 unity/*.pdb
 unity/*.mdb
 unity/Assets/InitTestScene*.unity*
+
+# Raw downloaded third-party asset archives (only cherry-picked CC0 assets belong in unity/Assets/)
+Ultimate Fantasy RTS/
+temp_e/

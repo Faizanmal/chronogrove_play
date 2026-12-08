@@ -58,8 +58,8 @@ namespace Chronogrove.Tests.EditMode
 
         private static string GetFixturesRoot()
         {
-            // Application.dataPath is <repo>/unity/Assets
-            string repoRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
+            // UnityEngine.Application.dataPath is <repo>/unity/Assets
+            string repoRoot = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", ".."));
             return Path.Combine(repoRoot, "shared-fixtures");
         }
 

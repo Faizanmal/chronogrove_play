@@ -1,0 +1,18 @@
+{
+  "name": "Chronogrove.Application",
+  "rootNamespace": "Chronogrove.Application",
+  "references": [
+    "Chronogrove.Shared",
+    "Chronogrove.Simulation",
+    "Chronogrove.Presentation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
